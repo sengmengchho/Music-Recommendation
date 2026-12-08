@@ -1,0 +1,29 @@
+# Project metadata and tooling configuration.
+# Runtime dependencies are installed from requirements.txt; the repository is
+# run from its root and is not packaged as a distribution.
+
+[project]
+name = "music-recommendation"
+version = "0.1.0"
+description = "Implicit-feedback music recommendation using prepared ListenBrainz data"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas==3.0.6",
+    "pyarrow==26.0.1",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "scikit-learn==1.9.1",
+    "implicit==0.7.3",
+    "matplotlib==3.11.2",
+    "streamlit==1.68.0",
+    "PyYAML==6.0.4",
+    "joblib==1.6.0",
+    "pytest==9.2.0",
+    "jupyter==1.1.1",
+]
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

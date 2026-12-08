@@ -1,0 +1,65 @@
+# Data, path and resource configuration (P01.6).
+# Provisional settings only; cleaning, identity and split policies are finalized
+# after the Phase 02 audit and owner approval.
+
+version: 1
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  quarantine_dir: data/quarantine
+  reports_dir: reports
+  manifest: reports/dataset_manifest.json
+
+sources:
+  expected_files:
+    - listenbrainz_2022_prepared.parquet
+    - listenbrainz_2023_prepared.parquet
+    - listenbrainz_2024_prepared.parquet
+    - listenbrainz_2025_prepared.parquet
+    - listenbrainz_2026_prepared.parquet
+  expected_rows:
+    listenbrainz_2022_prepared.parquet: 1060932
+    listenbrainz_2023_prepared.parquet: 1260390
+    listenbrainz_2024_prepared.parquet: 1461927
+    listenbrainz_2025_prepared.parquet: 1500880
+    listenbrainz_2026_prepared.parquet: 2810946
+  expected_total_rows: 8095075
+  expected_fields_per_file: 30
+
+# Selected columns used by planned features and audits; this is not an exhaustive
+# list of the 30 dataset fields. Every models.content.text_fields entry must be
+# mapped here, and the loader enforces that cross-file relationship.
+columns:
+  user_id: user_id
+  recording_mbid: recording_mbid
+  recording_msid: recording_msid
+  timestamp: timestamp
+  timestamp_utc: timestamp_utc
+  title: title
+  artist: artist
+  album: album
+  genre: genre
+  tags: tags
+
+processing:
+  batch_size: 50000
+  hash_chunk_bytes: 1048576
+  max_workers: 4
+  low_memory: true
+
+split:
+  strategy: chronological
+  group_equal_timestamps: true
+  train_fraction: 0.8
+  validation_fraction: 0.1
+  test_fraction: 0.1
+  cutoffs: null  # determined from actual timestamps in Phase 03
+
+identity:
+  mbid_field: recording_mbid
+  msid_field: recording_msid
+  fallback: namespaced_msid
+  allow_title_only_merge: false

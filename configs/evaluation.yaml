@@ -1,0 +1,36 @@
+# Evaluation contract defaults (P01.6).
+# Provisional until the Phase 06 freeze; no test scoring is permitted before then.
+
+version: 1
+seed: 42
+
+split:
+  train: train
+  validation: validation
+  test: test
+  test_scoring: frozen
+
+ranking:
+  k_values: [5, 10, 20]
+  primary_metric: ndcg@10
+  metrics:
+    - precision
+    - recall
+    - ndcg
+    - map
+    - hit_rate
+  relevance: unique_recording_in_held_out_window
+  repeat_allowed: true
+  novel_item_discovery: true
+  candidate_policy: full_eligible_catalog
+  exclude_history_for_discovery: true
+
+cohorts:
+  warm_start: true
+  cold_start: true
+  cold_start_min_interactions: 1
+
+reporting:
+  report_coverage: true
+  report_latency: true
+  report_runtime: true

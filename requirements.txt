@@ -1,0 +1,18 @@
+# Direct dependencies for the Music_Recommendation project.
+# Verified 2026-12-06 in WSL Ubuntu 26.04 with CPython 3.12.9.
+# Windows-native installation is not supported for implicit ALS because
+# Smart App Control blocks the unsigned _als extension (decision D-004).
+# For the exact resolved environment, use requirements.lock.
+
+pandas==3.0.6
+pyarrow==26.0.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+implicit==0.7.3
+matplotlib==3.11.2
+streamlit==1.68.0
+PyYAML==6.0.4
+joblib==1.6.0
+pytest==9.2.0
+jupyter==1.1.1

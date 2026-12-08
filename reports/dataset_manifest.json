@@ -1,0 +1,1033 @@
+{
+  "manifest_version": "1.0",
+  "generated_at_utc": "2026-12-06T12:33:25.115160+00:00",
+  "source_baseline": {
+    "description": "Five owner-authorized prepared ListenBrainz Parquet files extracted in data/raw/; count baseline confirmed 2026-12-06.",
+    "archive": {
+      "required": false,
+      "checked": false,
+      "note": "data.zip is not part of the authorized baseline and was not recreated, downloaded or hashed."
+    }
+  },
+  "expected": {
+    "file_count": 5,
+    "total_rows": 8095075,
+    "fields_per_file": 30,
+    "rows_by_file": {
+      "listenbrainz_2022_prepared.parquet": 1060932,
+      "listenbrainz_2023_prepared.parquet": 1260390,
+      "listenbrainz_2024_prepared.parquet": 1461927,
+      "listenbrainz_2025_prepared.parquet": 1500880,
+      "listenbrainz_2026_prepared.parquet": 2810946
+    }
+  },
+  "files": [
+    {
+      "name": "listenbrainz_2022_prepared.parquet",
+      "relative_path": "data/raw/listenbrainz_2022_prepared.parquet",
+      "size_bytes": 31084367,
+      "sha256": "31dac56587bbfe974bec44269479532598db4adb2f02d3843d405e7131dbc522",
+      "num_rows": 1060932,
+      "num_columns": 30,
+      "num_row_groups": 2,
+      "format_version": "2.6",
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "compression": [
+        "ZSTD"
+      ],
+      "schema_arrow": [
+        {
+          "name": "user_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "user_name",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "timestamp",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "recording_msid",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "title",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "artist",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "artist_names",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "artist_mbids",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "recording_mbid",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "spotify_reference",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "played_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "played_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "genre",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "tags",
+          "type": "null",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "music_service_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "timestamp[ms, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "user_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "recording_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "possible_duplicate_event",
+          "type": "bool",
+          "nullable": true
+        }
+      ],
+      "parquet_schema_text": "<pyarrow._parquet.ParquetSchema object at 0x73e95c5cc400>\nrequired group field_id=-1 schema {\n  optional int64 field_id=-1 user_id;\n  optional binary field_id=-1 user_name (String);\n  optional int64 field_id=-1 timestamp;\n  optional binary field_id=-1 recording_msid (String);\n  optional binary field_id=-1 title (String);\n  optional binary field_id=-1 artist (String);\n  optional binary field_id=-1 album (String);\n  optional double field_id=-1 duration_ms;\n  optional group field_id=-1 artist_names (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional group field_id=-1 artist_mbids (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional binary field_id=-1 recording_mbid (String);\n  optional binary field_id=-1 spotify_reference (String);\n  optional binary field_id=-1 submission_client (String);\n  optional binary field_id=-1 album_source (String);\n  optional binary field_id=-1 duration_source (String);\n  optional binary field_id=-1 submission_client_source (String);\n  optional double field_id=-1 played_ms;\n  optional binary field_id=-1 played_source (String);\n  optional binary field_id=-1 music_service (String);\n  optional binary field_id=-1 music_service_source (String);\n  optional binary field_id=-1 genre (String);\n  optional int32 field_id=-1 tags (Null);\n  optional boolean field_id=-1 album_conflict;\n  optional boolean field_id=-1 album_conflict_title_mismatch;\n  optional boolean field_id=-1 music_service_conflict;\n  optional int64 field_id=-1 timestamp_utc (Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional boolean field_id=-1 timestamp_issue;\n  optional boolean field_id=-1 user_id_issue;\n  optional boolean field_id=-1 recording_id_issue;\n  optional boolean field_id=-1 possible_duplicate_event;\n}\n",
+      "tags_arrow_type": "null",
+      "tags_parquet_columns": [
+        {
+          "path": "tags",
+          "physical_type": "INT32",
+          "logical_type": "Null",
+          "converted_type": "NONE"
+        }
+      ],
+      "readability_check": {
+        "first_batch_rows": 5,
+        "status": "ok"
+      },
+      "expected_rows": 1060932,
+      "rows_match_expected": true,
+      "fields_match_expected": true
+    },
+    {
+      "name": "listenbrainz_2023_prepared.parquet",
+      "relative_path": "data/raw/listenbrainz_2023_prepared.parquet",
+      "size_bytes": 36557752,
+      "sha256": "82ced82ca638f577fb30a362e4d14d2cb5b7c8aa96d6a01f8608b2bd7237a242",
+      "num_rows": 1260390,
+      "num_columns": 30,
+      "num_row_groups": 2,
+      "format_version": "2.6",
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "compression": [
+        "ZSTD"
+      ],
+      "schema_arrow": [
+        {
+          "name": "user_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "user_name",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "timestamp",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "recording_msid",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "title",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "artist",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "artist_names",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "artist_mbids",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "recording_mbid",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "spotify_reference",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "played_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "played_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "genre",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "tags",
+          "type": "null",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "music_service_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "timestamp[ms, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "user_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "recording_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "possible_duplicate_event",
+          "type": "bool",
+          "nullable": true
+        }
+      ],
+      "parquet_schema_text": "<pyarrow._parquet.ParquetSchema object at 0x73e95c187fc0>\nrequired group field_id=-1 schema {\n  optional int64 field_id=-1 user_id;\n  optional binary field_id=-1 user_name (String);\n  optional int64 field_id=-1 timestamp;\n  optional binary field_id=-1 recording_msid (String);\n  optional binary field_id=-1 title (String);\n  optional binary field_id=-1 artist (String);\n  optional binary field_id=-1 album (String);\n  optional double field_id=-1 duration_ms;\n  optional group field_id=-1 artist_names (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional group field_id=-1 artist_mbids (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional binary field_id=-1 recording_mbid (String);\n  optional binary field_id=-1 spotify_reference (String);\n  optional binary field_id=-1 submission_client (String);\n  optional binary field_id=-1 album_source (String);\n  optional binary field_id=-1 duration_source (String);\n  optional binary field_id=-1 submission_client_source (String);\n  optional double field_id=-1 played_ms;\n  optional binary field_id=-1 played_source (String);\n  optional binary field_id=-1 music_service (String);\n  optional binary field_id=-1 music_service_source (String);\n  optional binary field_id=-1 genre (String);\n  optional int32 field_id=-1 tags (Null);\n  optional boolean field_id=-1 album_conflict;\n  optional boolean field_id=-1 album_conflict_title_mismatch;\n  optional boolean field_id=-1 music_service_conflict;\n  optional int64 field_id=-1 timestamp_utc (Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional boolean field_id=-1 timestamp_issue;\n  optional boolean field_id=-1 user_id_issue;\n  optional boolean field_id=-1 recording_id_issue;\n  optional boolean field_id=-1 possible_duplicate_event;\n}\n",
+      "tags_arrow_type": "null",
+      "tags_parquet_columns": [
+        {
+          "path": "tags",
+          "physical_type": "INT32",
+          "logical_type": "Null",
+          "converted_type": "NONE"
+        }
+      ],
+      "readability_check": {
+        "first_batch_rows": 5,
+        "status": "ok"
+      },
+      "expected_rows": 1260390,
+      "rows_match_expected": true,
+      "fields_match_expected": true
+    },
+    {
+      "name": "listenbrainz_2024_prepared.parquet",
+      "relative_path": "data/raw/listenbrainz_2024_prepared.parquet",
+      "size_bytes": 39505942,
+      "sha256": "3ca92ce73e0f55bed766b473eb519a5f5c137e7f5692ffea759600a320de8325",
+      "num_rows": 1461927,
+      "num_columns": 30,
+      "num_row_groups": 2,
+      "format_version": "2.6",
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "compression": [
+        "ZSTD"
+      ],
+      "schema_arrow": [
+        {
+          "name": "user_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "user_name",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "timestamp",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "recording_msid",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "title",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "artist",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "artist_names",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "artist_mbids",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "recording_mbid",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "spotify_reference",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "played_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "played_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "genre",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "tags",
+          "type": "null",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "music_service_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "timestamp[ms, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "user_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "recording_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "possible_duplicate_event",
+          "type": "bool",
+          "nullable": true
+        }
+      ],
+      "parquet_schema_text": "<pyarrow._parquet.ParquetSchema object at 0x73e95c193500>\nrequired group field_id=-1 schema {\n  optional int64 field_id=-1 user_id;\n  optional binary field_id=-1 user_name (String);\n  optional int64 field_id=-1 timestamp;\n  optional binary field_id=-1 recording_msid (String);\n  optional binary field_id=-1 title (String);\n  optional binary field_id=-1 artist (String);\n  optional binary field_id=-1 album (String);\n  optional double field_id=-1 duration_ms;\n  optional group field_id=-1 artist_names (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional group field_id=-1 artist_mbids (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional binary field_id=-1 recording_mbid (String);\n  optional binary field_id=-1 spotify_reference (String);\n  optional binary field_id=-1 submission_client (String);\n  optional binary field_id=-1 album_source (String);\n  optional binary field_id=-1 duration_source (String);\n  optional binary field_id=-1 submission_client_source (String);\n  optional double field_id=-1 played_ms;\n  optional binary field_id=-1 played_source (String);\n  optional binary field_id=-1 music_service (String);\n  optional binary field_id=-1 music_service_source (String);\n  optional binary field_id=-1 genre (String);\n  optional int32 field_id=-1 tags (Null);\n  optional boolean field_id=-1 album_conflict;\n  optional boolean field_id=-1 album_conflict_title_mismatch;\n  optional boolean field_id=-1 music_service_conflict;\n  optional int64 field_id=-1 timestamp_utc (Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional boolean field_id=-1 timestamp_issue;\n  optional boolean field_id=-1 user_id_issue;\n  optional boolean field_id=-1 recording_id_issue;\n  optional boolean field_id=-1 possible_duplicate_event;\n}\n",
+      "tags_arrow_type": "null",
+      "tags_parquet_columns": [
+        {
+          "path": "tags",
+          "physical_type": "INT32",
+          "logical_type": "Null",
+          "converted_type": "NONE"
+        }
+      ],
+      "readability_check": {
+        "first_batch_rows": 5,
+        "status": "ok"
+      },
+      "expected_rows": 1461927,
+      "rows_match_expected": true,
+      "fields_match_expected": true
+    },
+    {
+      "name": "listenbrainz_2025_prepared.parquet",
+      "relative_path": "data/raw/listenbrainz_2025_prepared.parquet",
+      "size_bytes": 40687740,
+      "sha256": "1ccceb8fcda0a503e9a0e7c6189db6408a8bda53c53a86090eb44f58d914d36d",
+      "num_rows": 1500880,
+      "num_columns": 30,
+      "num_row_groups": 2,
+      "format_version": "2.6",
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "compression": [
+        "ZSTD"
+      ],
+      "schema_arrow": [
+        {
+          "name": "user_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "user_name",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "timestamp",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "recording_msid",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "title",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "artist",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "artist_names",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "artist_mbids",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "recording_mbid",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "spotify_reference",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "played_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "played_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "genre",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "tags",
+          "type": "null",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "music_service_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "timestamp[ms, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "user_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "recording_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "possible_duplicate_event",
+          "type": "bool",
+          "nullable": true
+        }
+      ],
+      "parquet_schema_text": "<pyarrow._parquet.ParquetSchema object at 0x73e95c19a940>\nrequired group field_id=-1 schema {\n  optional int64 field_id=-1 user_id;\n  optional binary field_id=-1 user_name (String);\n  optional int64 field_id=-1 timestamp;\n  optional binary field_id=-1 recording_msid (String);\n  optional binary field_id=-1 title (String);\n  optional binary field_id=-1 artist (String);\n  optional binary field_id=-1 album (String);\n  optional double field_id=-1 duration_ms;\n  optional group field_id=-1 artist_names (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional group field_id=-1 artist_mbids (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional binary field_id=-1 recording_mbid (String);\n  optional binary field_id=-1 spotify_reference (String);\n  optional binary field_id=-1 submission_client (String);\n  optional binary field_id=-1 album_source (String);\n  optional binary field_id=-1 duration_source (String);\n  optional binary field_id=-1 submission_client_source (String);\n  optional double field_id=-1 played_ms;\n  optional binary field_id=-1 played_source (String);\n  optional binary field_id=-1 music_service (String);\n  optional binary field_id=-1 music_service_source (String);\n  optional binary field_id=-1 genre (String);\n  optional int32 field_id=-1 tags (Null);\n  optional boolean field_id=-1 album_conflict;\n  optional boolean field_id=-1 album_conflict_title_mismatch;\n  optional boolean field_id=-1 music_service_conflict;\n  optional int64 field_id=-1 timestamp_utc (Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional boolean field_id=-1 timestamp_issue;\n  optional boolean field_id=-1 user_id_issue;\n  optional boolean field_id=-1 recording_id_issue;\n  optional boolean field_id=-1 possible_duplicate_event;\n}\n",
+      "tags_arrow_type": "null",
+      "tags_parquet_columns": [
+        {
+          "path": "tags",
+          "physical_type": "INT32",
+          "logical_type": "Null",
+          "converted_type": "NONE"
+        }
+      ],
+      "readability_check": {
+        "first_batch_rows": 5,
+        "status": "ok"
+      },
+      "expected_rows": 1500880,
+      "rows_match_expected": true,
+      "fields_match_expected": true
+    },
+    {
+      "name": "listenbrainz_2026_prepared.parquet",
+      "relative_path": "data/raw/listenbrainz_2026_prepared.parquet",
+      "size_bytes": 128362548,
+      "sha256": "0dbf3fc3104f04982869bc1fc9b635594d3d78b51604e8763bb53cb458a52304",
+      "num_rows": 2810946,
+      "num_columns": 30,
+      "num_row_groups": 3,
+      "format_version": "2.6",
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "compression": [
+        "ZSTD"
+      ],
+      "schema_arrow": [
+        {
+          "name": "user_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "user_name",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "timestamp",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "recording_msid",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "title",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "artist",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "artist_names",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "artist_mbids",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "recording_mbid",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "spotify_reference",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "album_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "duration_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "submission_client_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "played_ms",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "played_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "music_service_source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "genre",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "tags",
+          "type": "list<element: string>",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "music_service_conflict",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "timestamp[ms, tz=UTC]",
+          "nullable": true
+        },
+        {
+          "name": "timestamp_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "user_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "recording_id_issue",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "possible_duplicate_event",
+          "type": "bool",
+          "nullable": true
+        }
+      ],
+      "parquet_schema_text": "<pyarrow._parquet.ParquetSchema object at 0x73e95c19c540>\nrequired group field_id=-1 schema {\n  optional int64 field_id=-1 user_id;\n  optional binary field_id=-1 user_name (String);\n  optional int64 field_id=-1 timestamp;\n  optional binary field_id=-1 recording_msid (String);\n  optional binary field_id=-1 title (String);\n  optional binary field_id=-1 artist (String);\n  optional binary field_id=-1 album (String);\n  optional double field_id=-1 duration_ms;\n  optional group field_id=-1 artist_names (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional group field_id=-1 artist_mbids (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional binary field_id=-1 recording_mbid (String);\n  optional binary field_id=-1 spotify_reference (String);\n  optional binary field_id=-1 submission_client (String);\n  optional binary field_id=-1 album_source (String);\n  optional binary field_id=-1 duration_source (String);\n  optional binary field_id=-1 submission_client_source (String);\n  optional double field_id=-1 played_ms;\n  optional binary field_id=-1 played_source (String);\n  optional binary field_id=-1 music_service (String);\n  optional binary field_id=-1 music_service_source (String);\n  optional binary field_id=-1 genre (String);\n  optional group field_id=-1 tags (List) {\n    repeated group field_id=-1 list {\n      optional binary field_id=-1 element (String);\n    }\n  }\n  optional boolean field_id=-1 album_conflict;\n  optional boolean field_id=-1 album_conflict_title_mismatch;\n  optional boolean field_id=-1 music_service_conflict;\n  optional int64 field_id=-1 timestamp_utc (Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional boolean field_id=-1 timestamp_issue;\n  optional boolean field_id=-1 user_id_issue;\n  optional boolean field_id=-1 recording_id_issue;\n  optional boolean field_id=-1 possible_duplicate_event;\n}\n",
+      "tags_arrow_type": "list<element: string>",
+      "tags_parquet_columns": [
+        {
+          "path": "tags.list.element",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "converted_type": "UTF8"
+        }
+      ],
+      "readability_check": {
+        "first_batch_rows": 5,
+        "status": "ok"
+      },
+      "expected_rows": 2810946,
+      "rows_match_expected": true,
+      "fields_match_expected": true
+    }
+  ],
+  "totals": {
+    "file_count": 5,
+    "size_bytes": 276198349,
+    "num_rows": 8095075
+  },
+  "schema_comparison": {
+    "field_names_identical": true,
+    "common_field_count": 30,
+    "differences": [
+      {
+        "field": "recording_mbid",
+        "types_by_file": {
+          "listenbrainz_2026_prepared.parquet": "large_string",
+          "listenbrainz_2022_prepared.parquet": "string",
+          "listenbrainz_2023_prepared.parquet": "string",
+          "listenbrainz_2024_prepared.parquet": "string",
+          "listenbrainz_2025_prepared.parquet": "string"
+        },
+        "types_by_type": {
+          "large_string": [
+            "listenbrainz_2026_prepared.parquet"
+          ],
+          "string": [
+            "listenbrainz_2022_prepared.parquet",
+            "listenbrainz_2023_prepared.parquet",
+            "listenbrainz_2024_prepared.parquet",
+            "listenbrainz_2025_prepared.parquet"
+          ]
+        }
+      },
+      {
+        "field": "spotify_reference",
+        "types_by_file": {
+          "listenbrainz_2026_prepared.parquet": "large_string",
+          "listenbrainz_2022_prepared.parquet": "string",
+          "listenbrainz_2023_prepared.parquet": "string",
+          "listenbrainz_2024_prepared.parquet": "string",
+          "listenbrainz_2025_prepared.parquet": "string"
+        },
+        "types_by_type": {
+          "large_string": [
+            "listenbrainz_2026_prepared.parquet"
+          ],
+          "string": [
+            "listenbrainz_2022_prepared.parquet",
+            "listenbrainz_2023_prepared.parquet",
+            "listenbrainz_2024_prepared.parquet",
+            "listenbrainz_2025_prepared.parquet"
+          ]
+        }
+      },
+      {
+        "field": "tags",
+        "types_by_file": {
+          "listenbrainz_2026_prepared.parquet": "list<element: string>",
+          "listenbrainz_2022_prepared.parquet": "null",
+          "listenbrainz_2023_prepared.parquet": "null",
+          "listenbrainz_2024_prepared.parquet": "null",
+          "listenbrainz_2025_prepared.parquet": "null"
+        },
+        "types_by_type": {
+          "list<element: string>": [
+            "listenbrainz_2026_prepared.parquet"
+          ],
+          "null": [
+            "listenbrainz_2022_prepared.parquet",
+            "listenbrainz_2023_prepared.parquet",
+            "listenbrainz_2024_prepared.parquet",
+            "listenbrainz_2025_prepared.parquet"
+          ]
+        }
+      }
+    ]
+  },
+  "checks": {
+    "file_count_matches": true,
+    "all_expected_names_present": true,
+    "all_row_counts_match": true,
+    "total_rows_match": true,
+    "all_field_counts_match": true,
+    "field_names_identical_across_files": true,
+    "all_sha256_recorded": true,
+    "all_files_readable": true,
+    "known_tags_difference_documented": true
+  },
+  "all_checks_passed": true,
+  "tool_versions": {
+    "python": "3.12.9",
+    "pyarrow": "26.0.1",
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "privacy_note": "Only file metadata, schema information, counts and hashes are recorded; no event values, usernames or listening histories are included."
+}

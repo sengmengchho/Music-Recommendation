@@ -1,0 +1,50 @@
+# Candidate model defaults (P01.6).
+# These are starting points, not tuned results. Validation tuning happens in
+# Phase 05 and the hybrid is finalized in Phase 06.
+
+version: 1
+seed: 42
+
+popularity:
+  score: unique_users
+  min_listens: 1
+
+# text_fields must be keys in data.columns. `genre` is an available dataset
+# field (nullable large_string) in all five authorized files; no external
+# metadata enrichment is assumed.
+content:
+  text_fields:
+    - title
+    - artist
+    - album
+    - genre
+  vectorizer: tfidf
+  max_features: 50000
+  ngram_range: [1, 2]
+  min_df: 2
+  max_df: 0.95
+  similarity: cosine
+
+item_knn:
+  similarity: cosine
+  k_neighbors: 50
+  shrink: 0.0
+
+als:
+  factors: 64
+  regularization: 0.05
+  alpha: 40.0
+  iterations: 15
+  confidence_input: log1p_play_count
+  confidence_note: "implicit applies 1 + alpha * value; verify the convention in P04/P05"
+  use_gpu: false
+  random_state: 42
+
+hybrid:
+  normalize_scores: true
+  fallback: popularity
+  weights:
+    popularity: 0.2
+    content: 0.2
+    item_knn: 0.3
+    als: 0.3

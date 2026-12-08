@@ -1,0 +1,80 @@
+# Music_Recommendation — local data, private artifacts and generated files
+# Track code, configs, notebooks (sanitized), aggregate reports and project controls.
+
+# Raw source archive and actual datasets (keep directory placeholders)
+/data.zip
+/data/raw/**
+!/data/raw/.gitkeep
+/data/interim/**
+!/data/interim/.gitkeep
+/data/processed/**
+!/data/processed/.gitkeep
+/data/quarantine/**
+!/data/quarantine/.gitkeep
+
+# Generated artifacts: private mappings, trained models, evaluation outputs
+/artifacts/**
+!/artifacts/**/
+!/artifacts/**/.gitkeep
+/models/
+/checkpoints/
+/mlruns/
+/wandb/
+/runs/
+/outputs/
+
+# Python environments, caches, packages, coverage
+.venv/
+.venv-win/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+.tox/
+.nox/
+
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+secrets/
+# Keep the shared OpenCode configuration and agent instructions tracked.
+# Local overrides must not contain shared credentials.
+opencode.local.json
+opencode.local.jsonc
+.opencode/node_modules/
+.opencode/.cache/
+.opencode/logs/
+
+# Logs, temporary files and OS/editor noise
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
