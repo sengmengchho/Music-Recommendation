@@ -1,0 +1,15 @@
+# Music_Recommendation: Codex project settings.
+# Load only in a trusted local project. Keep user/account/model selection unchanged.
+# These settings are not a substitute for AGENTS.md or owner phase authorization.
+
+approval_policy = "on-request"
+approvals_reviewer = "user"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
+# No additional writable roots requested here.
+
+[agents]
+# Keep orchestration small: the active agent and at most one reviewer at a time.
+max_concurrent_threads_per_session = 2

@@ -1,0 +1,1429 @@
+{
+  "report_version": "1.0",
+  "generated_at_utc": "2026-12-09T12:11:14+00:00",
+  "source_dir": "data/raw",
+  "files": [
+    {
+      "name": "listenbrainz_2022_prepared.parquet",
+      "nominal_year": 2022,
+      "rows": 1060932,
+      "rows_without_key": 0,
+      "users": 107,
+      "items": 345528,
+      "user_item_pairs": 379455,
+      "sparsity": 0.9897365527215886,
+      "average_events_per_user": 9915.252336448599,
+      "average_items_per_user": 3546.308411214953,
+      "top_user_event_share": 0.043606941820964966,
+      "events_per_user": {
+        "field": "events_per_user",
+        "unit": "events",
+        "population": 107,
+        "total": 1060932,
+        "min_value": 2,
+        "p50": 7253.0,
+        "p90": 24542.600000000006,
+        "p99": 42627.94,
+        "max_value": 46264,
+        "mean": 9915.252336448599,
+        "gini": 0.5268797341332507,
+        "top_1pct_event_share": 0.08379801910018739,
+        "top_5pct_event_share": 0.2147677702246704,
+        "top_10pct_event_share": 0.3451898896441996,
+        "singletons": 0,
+        "doubletons": 1,
+        "le_10_entities": 3,
+        "le_10_events": 16
+      },
+      "items_per_user": {
+        "field": "items_per_user",
+        "unit": "items",
+        "population": 107,
+        "total": 379455,
+        "min_value": 2,
+        "p50": 2515.0,
+        "p90": 7547.200000000001,
+        "p99": 18895.559999999998,
+        "max_value": 22630,
+        "mean": 3546.308411214953,
+        "gini": 0.5253530241417321,
+        "top_1pct_event_share": 0.10952550368291365,
+        "top_5pct_event_share": 0.25155815577604723,
+        "top_10pct_event_share": 0.36025879221515067,
+        "singletons": 0,
+        "doubletons": 1,
+        "le_10_entities": 3,
+        "le_10_events": 13
+      },
+      "item_popularity": {
+        "field": "item_popularity",
+        "unit": "events",
+        "population": 345528,
+        "total": 1060932,
+        "min_value": 1,
+        "p50": 1.0,
+        "p90": 6.0,
+        "p99": 29.0,
+        "max_value": 889,
+        "mean": 3.0704660693199974,
+        "gini": 0.563729270956872,
+        "top_1pct_event_share": 0.1722193316819551,
+        "top_5pct_event_share": 0.3815758220130979,
+        "top_10pct_event_share": 0.5070975331123955,
+        "singletons": 202259,
+        "doubletons": 54926,
+        "le_10_entities": 328901,
+        "le_10_events": 662606
+      },
+      "item_rank_points": [
+        [
+          1,
+          889
+        ],
+        [
+          2,
+          810
+        ],
+        [
+          4,
+          749
+        ],
+        [
+          6,
+          632
+        ],
+        [
+          9,
+          508
+        ],
+        [
+          14,
+          474
+        ],
+        [
+          22,
+          300
+        ],
+        [
+          34,
+          214
+        ],
+        [
+          52,
+          161
+        ],
+        [
+          81,
+          135
+        ],
+        [
+          126,
+          114
+        ],
+        [
+          196,
+          99
+        ],
+        [
+          304,
+          85
+        ],
+        [
+          472,
+          72
+        ],
+        [
+          732,
+          60
+        ],
+        [
+          1137,
+          50
+        ],
+        [
+          1765,
+          41
+        ],
+        [
+          2740,
+          33
+        ],
+        [
+          4253,
+          26
+        ],
+        [
+          6602,
+          20
+        ],
+        [
+          10248,
+          15
+        ],
+        [
+          15908,
+          11
+        ],
+        [
+          24694,
+          8
+        ],
+        [
+          38333,
+          6
+        ],
+        [
+          59505,
+          4
+        ],
+        [
+          92371,
+          2
+        ],
+        [
+          143390,
+          1
+        ],
+        [
+          222588,
+          1
+        ],
+        [
+          345528,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "listenbrainz_2023_prepared.parquet",
+      "nominal_year": 2023,
+      "rows": 1260390,
+      "rows_without_key": 0,
+      "users": 117,
+      "items": 382714,
+      "user_item_pairs": 425064,
+      "sparsity": 0.9905072047507391,
+      "average_events_per_user": 10772.564102564103,
+      "average_items_per_user": 3633.025641025641,
+      "top_user_event_share": 0.04118090432326502,
+      "events_per_user": {
+        "field": "events_per_user",
+        "unit": "events",
+        "population": 117,
+        "total": 1260390,
+        "min_value": 4,
+        "p50": 7474.0,
+        "p90": 24796.800000000007,
+        "p99": 50270.400000000016,
+        "max_value": 51904,
+        "mean": 10772.564102564103,
+        "gini": 0.5205682300343477,
+        "top_1pct_event_share": 0.08156840343068415,
+        "top_5pct_event_share": 0.21182332452653543,
+        "top_10pct_event_share": 0.35040344655225764,
+        "singletons": 0,
+        "doubletons": 0,
+        "le_10_entities": 1,
+        "le_10_events": 4
+      },
+      "items_per_user": {
+        "field": "items_per_user",
+        "unit": "items",
+        "population": 117,
+        "total": 425064,
+        "min_value": 4,
+        "p50": 2579.0,
+        "p90": 7723.800000000001,
+        "p99": 17622.48,
+        "max_value": 25437,
+        "mean": 3633.025641025641,
+        "gini": 0.5241118843682222,
+        "top_1pct_event_share": 0.10130944987107823,
+        "top_5pct_event_share": 0.24581710048369187,
+        "top_10pct_event_share": 0.3722474733216645,
+        "singletons": 0,
+        "doubletons": 0,
+        "le_10_entities": 1,
+        "le_10_events": 4
+      },
+      "item_popularity": {
+        "field": "item_popularity",
+        "unit": "events",
+        "population": 382714,
+        "total": 1260390,
+        "min_value": 1,
+        "p50": 1.0,
+        "p90": 6.0,
+        "p99": 34.0,
+        "max_value": 1072,
+        "mean": 3.293294731836306,
+        "gini": 0.5921720271102573,
+        "top_1pct_event_share": 0.19588619395583906,
+        "top_5pct_event_share": 0.41762787708566396,
+        "top_10pct_event_share": 0.5427843762644896,
+        "singletons": 225541,
+        "doubletons": 60805,
+        "le_10_entities": 362107,
+        "le_10_events": 717835
+      },
+      "item_rank_points": [
+        [
+          1,
+          1072
+        ],
+        [
+          2,
+          991
+        ],
+        [
+          4,
+          706
+        ],
+        [
+          6,
+          663
+        ],
+        [
+          9,
+          595
+        ],
+        [
+          14,
+          500
+        ],
+        [
+          22,
+          438
+        ],
+        [
+          35,
+          334
+        ],
+        [
+          54,
+          264
+        ],
+        [
+          84,
+          196
+        ],
+        [
+          131,
+          156
+        ],
+        [
+          204,
+          131
+        ],
+        [
+          318,
+          109
+        ],
+        [
+          496,
+          93
+        ],
+        [
+          772,
+          76
+        ],
+        [
+          1203,
+          61
+        ],
+        [
+          1874,
+          49
+        ],
+        [
+          2919,
+          39
+        ],
+        [
+          4547,
+          30
+        ],
+        [
+          7084,
+          23
+        ],
+        [
+          11035,
+          17
+        ],
+        [
+          17190,
+          12
+        ],
+        [
+          26779,
+          8
+        ],
+        [
+          41717,
+          6
+        ],
+        [
+          64986,
+          4
+        ],
+        [
+          101236,
+          2
+        ],
+        [
+          157706,
+          1
+        ],
+        [
+          245675,
+          1
+        ],
+        [
+          382714,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "listenbrainz_2024_prepared.parquet",
+      "nominal_year": 2024,
+      "rows": 1461927,
+      "rows_without_key": 0,
+      "users": 125,
+      "items": 396597,
+      "user_item_pairs": 444705,
+      "sparsity": 0.991029584187475,
+      "average_events_per_user": 11695.416,
+      "average_items_per_user": 3557.64,
+      "top_user_event_share": 0.09307304673899586,
+      "events_per_user": {
+        "field": "events_per_user",
+        "unit": "events",
+        "population": 125,
+        "total": 1461927,
+        "min_value": 1,
+        "p50": 8073.0,
+        "p90": 26490.20000000001,
+        "p99": 74961.52000000015,
+        "max_value": 136066,
+        "mean": 11695.416,
+        "gini": 0.5553018721181016,
+        "top_1pct_event_share": 0.14897871097530863,
+        "top_5pct_event_share": 0.29766602573179096,
+        "top_10pct_event_share": 0.4219410408317242,
+        "singletons": 2,
+        "doubletons": 0,
+        "le_10_entities": 2,
+        "le_10_events": 2
+      },
+      "items_per_user": {
+        "field": "items_per_user",
+        "unit": "items",
+        "population": 125,
+        "total": 444705,
+        "min_value": 1,
+        "p50": 2299.0,
+        "p90": 7138.800000000004,
+        "p99": 20413.800000000025,
+        "max_value": 30802,
+        "mean": 3557.64,
+        "gini": 0.5226291406662844,
+        "top_1pct_event_share": 0.11758581531577113,
+        "top_5pct_event_share": 0.2726526573796112,
+        "top_10pct_event_share": 0.3838881955453615,
+        "singletons": 2,
+        "doubletons": 0,
+        "le_10_entities": 2,
+        "le_10_events": 2
+      },
+      "item_popularity": {
+        "field": "item_popularity",
+        "unit": "events",
+        "population": 396597,
+        "total": 1461927,
+        "min_value": 1,
+        "p50": 1.0,
+        "p90": 7.0,
+        "p99": 37.0,
+        "max_value": 2171,
+        "mean": 3.6861776564119246,
+        "gini": 0.6144969014361916,
+        "top_1pct_event_share": 0.20218930220181994,
+        "top_5pct_event_share": 0.42524216325438957,
+        "top_10pct_event_share": 0.5536275067086113,
+        "singletons": 224645,
+        "doubletons": 58881,
+        "le_10_entities": 371200,
+        "le_10_events": 775266
+      },
+      "item_rank_points": [
+        [
+          1,
+          2171
+        ],
+        [
+          2,
+          2089
+        ],
+        [
+          4,
+          1726
+        ],
+        [
+          6,
+          1407
+        ],
+        [
+          9,
+          1126
+        ],
+        [
+          14,
+          566
+        ],
+        [
+          22,
+          448
+        ],
+        [
+          35,
+          403
+        ],
+        [
+          55,
+          358
+        ],
+        [
+          85,
+          263
+        ],
+        [
+          133,
+          180
+        ],
+        [
+          207,
+          151
+        ],
+        [
+          323,
+          126
+        ],
+        [
+          504,
+          102
+        ],
+        [
+          786,
+          85
+        ],
+        [
+          1227,
+          70
+        ],
+        [
+          1913,
+          55
+        ],
+        [
+          2984,
+          43
+        ],
+        [
+          4655,
+          34
+        ],
+        [
+          7260,
+          26
+        ],
+        [
+          11323,
+          19
+        ],
+        [
+          17661,
+          14
+        ],
+        [
+          27547,
+          10
+        ],
+        [
+          42965,
+          7
+        ],
+        [
+          67014,
+          4
+        ],
+        [
+          104523,
+          3
+        ],
+        [
+          163026,
+          2
+        ],
+        [
+          254275,
+          1
+        ],
+        [
+          396597,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "listenbrainz_2025_prepared.parquet",
+      "nominal_year": 2025,
+      "rows": 1500880,
+      "rows_without_key": 0,
+      "users": 135,
+      "items": 433381,
+      "user_item_pairs": 486902,
+      "sparsity": 0.9916778043304125,
+      "average_events_per_user": 11117.62962962963,
+      "average_items_per_user": 3606.6814814814816,
+      "top_user_event_share": 0.059591706199029905,
+      "events_per_user": {
+        "field": "events_per_user",
+        "unit": "events",
+        "population": 135,
+        "total": 1500880,
+        "min_value": 3,
+        "p50": 7951.0,
+        "p90": 26931.800000000007,
+        "p99": 56655.93999999997,
+        "max_value": 89440,
+        "mean": 11117.62962962963,
+        "gini": 0.5549412295403982,
+        "top_1pct_event_share": 0.09891663557379671,
+        "top_5pct_event_share": 0.24295146847182986,
+        "top_10pct_event_share": 0.3853412664570119,
+        "singletons": 0,
+        "doubletons": 0,
+        "le_10_entities": 4,
+        "le_10_events": 23
+      },
+      "items_per_user": {
+        "field": "items_per_user",
+        "unit": "items",
+        "population": 135,
+        "total": 486902,
+        "min_value": 3,
+        "p50": 2608.0,
+        "p90": 8215.800000000007,
+        "p99": 17890.039999999986,
+        "max_value": 33380,
+        "mean": 3606.6814814814816,
+        "gini": 0.5255640004825675,
+        "top_1pct_event_share": 0.10836677606582022,
+        "top_5pct_event_share": 0.24203022374112243,
+        "top_10pct_event_share": 0.372834779894106,
+        "singletons": 0,
+        "doubletons": 0,
+        "le_10_entities": 4,
+        "le_10_events": 22
+      },
+      "item_popularity": {
+        "field": "item_popularity",
+        "unit": "events",
+        "population": 433381,
+        "total": 1500880,
+        "min_value": 1,
+        "p50": 1.0,
+        "p90": 6.0,
+        "p99": 33.0,
+        "max_value": 4524,
+        "mean": 3.463188280058424,
+        "gini": 0.6046946020842563,
+        "top_1pct_event_share": 0.21761300037311443,
+        "top_5pct_event_share": 0.4290163104312137,
+        "top_10pct_event_share": 0.5523499546932467,
+        "singletons": 250470,
+        "doubletons": 67193,
+        "le_10_entities": 408921,
+        "le_10_events": 826189
+      },
+      "item_rank_points": [
+        [
+          1,
+          4524
+        ],
+        [
+          2,
+          2279
+        ],
+        [
+          4,
+          2132
+        ],
+        [
+          6,
+          1386
+        ],
+        [
+          9,
+          1370
+        ],
+        [
+          15,
+          1355
+        ],
+        [
+          23,
+          1076
+        ],
+        [
+          36,
+          467
+        ],
+        [
+          56,
+          286
+        ],
+        [
+          88,
+          249
+        ],
+        [
+          137,
+          213
+        ],
+        [
+          215,
+          171
+        ],
+        [
+          336,
+          129
+        ],
+        [
+          526,
+          106
+        ],
+        [
+          823,
+          85
+        ],
+        [
+          1288,
+          67
+        ],
+        [
+          2015,
+          52
+        ],
+        [
+          3153,
+          40
+        ],
+        [
+          4933,
+          31
+        ],
+        [
+          7718,
+          23
+        ],
+        [
+          12075,
+          18
+        ],
+        [
+          18891,
+          13
+        ],
+        [
+          29554,
+          9
+        ],
+        [
+          46238,
+          6
+        ],
+        [
+          72339,
+          4
+        ],
+        [
+          113174,
+          3
+        ],
+        [
+          177060,
+          2
+        ],
+        [
+          277010,
+          1
+        ],
+        [
+          433381,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "listenbrainz_2026_prepared.parquet",
+      "nominal_year": 2026,
+      "rows": 2810946,
+      "rows_without_key": 0,
+      "users": 28458,
+      "items": 1207043,
+      "user_item_pairs": 1504029,
+      "sparsity": 0.9999562146230033,
+      "average_events_per_user": 98.775247733502,
+      "average_items_per_user": 52.850832806240774,
+      "top_user_event_share": 0.023637593891878392,
+      "events_per_user": {
+        "field": "events_per_user",
+        "unit": "events",
+        "population": 28458,
+        "total": 2810946,
+        "min_value": 1,
+        "p50": 22.0,
+        "p90": 112.0,
+        "p99": 699.0,
+        "max_value": 66444,
+        "mean": 98.775247733502,
+        "gini": 0.817162942397325,
+        "top_1pct_event_share": 0.5444939177059965,
+        "top_5pct_event_share": 0.6747724787313595,
+        "top_10pct_event_share": 0.7466400990983106,
+        "singletons": 1565,
+        "doubletons": 1056,
+        "le_10_entities": 8615,
+        "le_10_events": 40950
+      },
+      "items_per_user": {
+        "field": "items_per_user",
+        "unit": "items",
+        "population": 28458,
+        "total": 1504029,
+        "min_value": 1,
+        "p50": 20.0,
+        "p90": 89.0,
+        "p99": 337.4300000000003,
+        "max_value": 32990,
+        "mean": 52.850832806240774,
+        "gini": 0.7120133709359016,
+        "top_1pct_event_share": 0.3521953366590671,
+        "top_5pct_event_share": 0.49775370022785465,
+        "top_10pct_event_share": 0.5987038813746277,
+        "singletons": 1823,
+        "doubletons": 1132,
+        "le_10_entities": 9379,
+        "le_10_events": 44071
+      },
+      "item_popularity": {
+        "field": "item_popularity",
+        "unit": "events",
+        "population": 1207043,
+        "total": 2810946,
+        "min_value": 1,
+        "p50": 1.0,
+        "p90": 3.0,
+        "p99": 21.0,
+        "max_value": 5454,
+        "mean": 2.3287869611935945,
+        "gini": 0.5219280972934,
+        "top_1pct_event_share": 0.2530600018641411,
+        "top_5pct_event_share": 0.4329923093506599,
+        "top_10pct_event_share": 0.5286764669260812,
+        "singletons": 894738,
+        "doubletons": 144673,
+        "le_10_entities": 1176008,
+        "le_10_events": 1821833
+      },
+      "item_rank_points": [
+        [
+          1,
+          5454
+        ],
+        [
+          2,
+          4958
+        ],
+        [
+          3,
+          4391
+        ],
+        [
+          4,
+          4091
+        ],
+        [
+          7,
+          3478
+        ],
+        [
+          11,
+          3187
+        ],
+        [
+          18,
+          2519
+        ],
+        [
+          29,
+          2117
+        ],
+        [
+          48,
+          1312
+        ],
+        [
+          77,
+          727
+        ],
+        [
+          125,
+          384
+        ],
+        [
+          203,
+          268
+        ],
+        [
+          329,
+          165
+        ],
+        [
+          532,
+          136
+        ],
+        [
+          863,
+          103
+        ],
+        [
+          1399,
+          76
+        ],
+        [
+          2267,
+          57
+        ],
+        [
+          3674,
+          43
+        ],
+        [
+          5955,
+          33
+        ],
+        [
+          9651,
+          24
+        ],
+        [
+          15642,
+          18
+        ],
+        [
+          25352,
+          12
+        ],
+        [
+          41089,
+          8
+        ],
+        [
+          66594,
+          6
+        ],
+        [
+          107932,
+          4
+        ],
+        [
+          174930,
+          2
+        ],
+        [
+          283517,
+          2
+        ],
+        [
+          459509,
+          1
+        ],
+        [
+          744746,
+          1
+        ],
+        [
+          1207043,
+          1
+        ]
+      ]
+    }
+  ],
+  "global": {
+    "rows": 8095075,
+    "rows_without_key": 0,
+    "users": 28459,
+    "items": 2130618,
+    "user_item_pairs": 2704231,
+    "repeated_events": 5390844,
+    "sparsity": 0.9999554016738071,
+    "average_events_per_user": 284.44692364454124,
+    "average_items_per_user": 95.02199655644964,
+    "top_user_event_share": 0.043821212280306235,
+    "dense_float32_bytes": 242541030648,
+    "csr_float32_bytes": 21747688,
+    "csr_float64_bytes": 32564612,
+    "events_per_user": {
+      "field": "events_per_user",
+      "unit": "events",
+      "population": 28459,
+      "total": 8095075,
+      "min_value": 1,
+      "p50": 22.0,
+      "p90": 113.0,
+      "p99": 748.0,
+      "max_value": 354736,
+      "mean": 284.44692364454124,
+      "gini": 0.9348077231485752,
+      "top_1pct_event_share": 0.8403880136996877,
+      "top_5pct_event_share": 0.886839714270714,
+      "top_10pct_event_share": 0.9119148371077476,
+      "singletons": 1565,
+      "doubletons": 1055,
+      "le_10_entities": 8614,
+      "le_10_events": 40948
+    },
+    "item_popularity": {
+      "field": "item_popularity",
+      "unit": "events",
+      "population": 2130618,
+      "total": 8095075,
+      "min_value": 1,
+      "p50": 1.0,
+      "p90": 6.0,
+      "p99": 46.0,
+      "max_value": 5454,
+      "mean": 3.7994023330320124,
+      "gini": 0.6590366590938908,
+      "top_1pct_event_share": 0.27184022383980383,
+      "top_5pct_event_share": 0.512016503861916,
+      "top_10pct_event_share": 0.6316132957384583,
+      "singletons": 1376421,
+      "doubletons": 279736,
+      "le_10_entities": 1998302,
+      "le_10_events": 3649608
+    },
+    "item_rank_points": [
+      [
+        1,
+        5454
+      ],
+      [
+        2,
+        4958
+      ],
+      [
+        3,
+        4546
+      ],
+      [
+        5,
+        4091
+      ],
+      [
+        7,
+        3617
+      ],
+      [
+        12,
+        3187
+      ],
+      [
+        20,
+        2519
+      ],
+      [
+        34,
+        2159
+      ],
+      [
+        56,
+        1670
+      ],
+      [
+        92,
+        1224
+      ],
+      [
+        152,
+        687
+      ],
+      [
+        251,
+        465
+      ],
+      [
+        416,
+        364
+      ],
+      [
+        687,
+        283
+      ],
+      [
+        1135,
+        219
+      ],
+      [
+        1877,
+        171
+      ],
+      [
+        3102,
+        134
+      ],
+      [
+        5126,
+        104
+      ],
+      [
+        8473,
+        81
+      ],
+      [
+        14004,
+        60
+      ],
+      [
+        23147,
+        44
+      ],
+      [
+        38257,
+        30
+      ],
+      [
+        63232,
+        20
+      ],
+      [
+        104510,
+        13
+      ],
+      [
+        172736,
+        8
+      ],
+      [
+        285501,
+        5
+      ],
+      [
+        471881,
+        3
+      ],
+      [
+        779932,
+        1
+      ],
+      [
+        1289084,
+        1
+      ],
+      [
+        2130618,
+        1
+      ]
+    ],
+    "lorenz_points": [
+      [
+        4.6934739122639535e-07,
+        1.2353190056917324e-07
+      ],
+      [
+        0.10000056321686947,
+        0.026320077330969756
+      ],
+      [
+        0.2000001877389565,
+        0.05263990759813837
+      ],
+      [
+        0.3000002816084347,
+        0.07895986139720756
+      ],
+      [
+        0.400000375477913,
+        0.10527981519627674
+      ],
+      [
+        0.5,
+        0.13159964546344535
+      ],
+      [
+        0.6000000938694783,
+        0.15791959926251456
+      ],
+      [
+        0.7000001877389564,
+        0.1984472040098455
+      ],
+      [
+        0.8000002816084347,
+        0.2570583966176966
+      ],
+      [
+        0.8999999061305217,
+        0.36838670426154174
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "top_items": [
+      {
+        "rank": 1,
+        "title": "SWIM",
+        "artist": "BTS",
+        "recording_msid": "b301e372-af31-462b-94c8-b460765943ad",
+        "events": 5454
+      },
+      {
+        "rank": 2,
+        "title": "SWIM",
+        "artist": "BTS",
+        "recording_msid": "8c97a9ec-aee1-458e-be2e-a952bf2dc1e2",
+        "events": 4958
+      },
+      {
+        "rank": 3,
+        "title": "Emotional Overdose (Sessions)",
+        "artist": "Juice WRLD",
+        "recording_msid": "3ac04245-7ff4-4fa1-af73-90ee678fc347",
+        "events": 4546
+      },
+      {
+        "rank": 4,
+        "title": "Haegeum",
+        "artist": "Agust D",
+        "recording_msid": "e184fda3-935a-42df-aa43-8c46c3498ce9",
+        "events": 4392
+      },
+      {
+        "rank": 5,
+        "title": "2.0",
+        "artist": "BTS",
+        "recording_msid": "3f801496-ac2e-45b6-b168-38ed38209dec",
+        "events": 4091
+      },
+      {
+        "rank": 6,
+        "title": "Aliens",
+        "artist": "BTS",
+        "recording_msid": "f4f0b428-882e-41bb-bf01-26741ce4a6c7",
+        "events": 3643
+      },
+      {
+        "rank": 7,
+        "title": "Body to Body",
+        "artist": "BTS",
+        "recording_msid": "512f5ba2-b6dc-477a-ae2d-e4d133843a78",
+        "events": 3617
+      },
+      {
+        "rank": 8,
+        "title": "Haegeum",
+        "artist": "Agust D",
+        "recording_msid": "bc4e33fe-594a-40a0-9cbc-0802b1195ff4",
+        "events": 3501
+      },
+      {
+        "rank": 9,
+        "title": "One More Night",
+        "artist": "BTS",
+        "recording_msid": "95972e7d-f797-46e7-9e07-32c99b444840",
+        "events": 3430
+      },
+      {
+        "rank": 10,
+        "title": "Please",
+        "artist": "BTS",
+        "recording_msid": "d7359243-02da-4fa7-af03-d2bbecafac26",
+        "events": 3335
+      },
+      {
+        "rank": 11,
+        "title": "Come Over",
+        "artist": "BTS",
+        "recording_msid": "8d3edbc2-d693-4c75-bc8f-b397357148fc",
+        "events": 3218
+      },
+      {
+        "rank": 12,
+        "title": "No. 29",
+        "artist": "BTS",
+        "recording_msid": "a8472087-aaf2-4da5-a7ba-5dc84f1ed7da",
+        "events": 3187
+      },
+      {
+        "rank": 13,
+        "title": "Wild Flower (with youjeen)",
+        "artist": "RM, Youjeen",
+        "recording_msid": "7d38bc9b-a9a0-4abb-acd4-cdfdf1e535cb",
+        "events": 3119
+      },
+      {
+        "rank": 14,
+        "title": "NORMAL",
+        "artist": "BTS",
+        "recording_msid": "37673002-cd9b-474a-91ef-ccbfe94a9ba2",
+        "events": 2884
+      },
+      {
+        "rank": 15,
+        "title": "Come Over",
+        "artist": "BTS",
+        "recording_msid": "25a2ab9f-0227-4384-996d-0fc94301cc1c",
+        "events": 2833
+      },
+      {
+        "rank": 16,
+        "title": "His",
+        "artist": "Selin",
+        "recording_msid": "9f045c5f-4e6d-4f88-b5b4-59c3ede1ae31",
+        "events": 2697
+      },
+      {
+        "rank": 17,
+        "title": "Killin' It Girl (feat. GloRilla)",
+        "artist": "j-hope, GloRilla",
+        "recording_msid": "c3f595cd-8ff3-492d-ab3a-6413dfe26199",
+        "events": 2680
+      },
+      {
+        "rank": 18,
+        "title": "NORMAL",
+        "artist": "BTS",
+        "recording_msid": "ce8c7f9a-5d7c-4ae2-b6f6-c95045f85dde",
+        "events": 2634
+      },
+      {
+        "rank": 19,
+        "title": "Hooligan",
+        "artist": "BTS",
+        "recording_msid": "12943bd9-1c72-433e-8716-904fca1b77eb",
+        "events": 2623
+      },
+      {
+        "rank": 20,
+        "title": "Into the Sun",
+        "artist": "BTS",
+        "recording_msid": "ec2aea43-3923-4025-afcf-6ba69eda6177",
+        "events": 2519
+      }
+    ],
+    "user_overlap": [
+      {
+        "file_a": "listenbrainz_2022_prepared.parquet",
+        "file_b": "listenbrainz_2023_prepared.parquet",
+        "users_a": 107,
+        "users_b": 117,
+        "shared_users": 106
+      },
+      {
+        "file_a": "listenbrainz_2022_prepared.parquet",
+        "file_b": "listenbrainz_2024_prepared.parquet",
+        "users_a": 107,
+        "users_b": 125,
+        "shared_users": 105
+      },
+      {
+        "file_a": "listenbrainz_2022_prepared.parquet",
+        "file_b": "listenbrainz_2025_prepared.parquet",
+        "users_a": 107,
+        "users_b": 135,
+        "shared_users": 104
+      },
+      {
+        "file_a": "listenbrainz_2022_prepared.parquet",
+        "file_b": "listenbrainz_2026_prepared.parquet",
+        "users_a": 107,
+        "users_b": 28458,
+        "shared_users": 106
+      },
+      {
+        "file_a": "listenbrainz_2023_prepared.parquet",
+        "file_b": "listenbrainz_2024_prepared.parquet",
+        "users_a": 117,
+        "users_b": 125,
+        "shared_users": 115
+      },
+      {
+        "file_a": "listenbrainz_2023_prepared.parquet",
+        "file_b": "listenbrainz_2025_prepared.parquet",
+        "users_a": 117,
+        "users_b": 135,
+        "shared_users": 115
+      },
+      {
+        "file_a": "listenbrainz_2023_prepared.parquet",
+        "file_b": "listenbrainz_2026_prepared.parquet",
+        "users_a": 117,
+        "users_b": 28458,
+        "shared_users": 116
+      },
+      {
+        "file_a": "listenbrainz_2024_prepared.parquet",
+        "file_b": "listenbrainz_2025_prepared.parquet",
+        "users_a": 125,
+        "users_b": 135,
+        "shared_users": 124
+      },
+      {
+        "file_a": "listenbrainz_2024_prepared.parquet",
+        "file_b": "listenbrainz_2026_prepared.parquet",
+        "users_a": 125,
+        "users_b": 28458,
+        "shared_users": 124
+      },
+      {
+        "file_a": "listenbrainz_2025_prepared.parquet",
+        "file_b": "listenbrainz_2026_prepared.parquet",
+        "users_a": 135,
+        "users_b": 28458,
+        "shared_users": 134
+      }
+    ],
+    "checks": {
+      "rows_reconcile": true,
+      "key_rows_reconcile": true,
+      "user_events_reconcile": true,
+      "item_events_reconcile": true,
+      "pair_bounds_valid": true,
+      "items_per_user_reconcile": true,
+      "sparsity_range_valid": true,
+      "distribution_monotonic": true,
+      "lorenz_monotonic": true,
+      "top_items_ordered": true,
+      "item_rank_points_valid": true,
+      "top_user_share_valid": true,
+      "user_overlap_valid": true
+    }
+  },
+  "limitations": [
+    "This is a raw Phase 02 audit; no cleaning, duplicate removal or split was applied.",
+    "Item identity uses recording_msid provisionally; MBID/MSID resolution is deferred to Phase 03.",
+    "Users, items and unique user-item pairs use exact 64-bit hash unions; collision risk is negligible but not zero.",
+    "The item universe is the number of distinct MSIDs observed in the files, not a complete catalog.",
+    "Sparsity uses observed users and items only; cold users or items absent from the source are not counted.",
+    "Global items-per-user is reported as an average; the distribution is computed per file.",
+    "Exact user overlap between files compares user IDs observed in each nominal-year file; a shared ID is not proof of the same person.",
+    "Top item labels are public metadata aligned to a hash; a collision could mislabel an item.",
+    "No usernames, raw listener histories or host paths are included."
+  ]
+}

@@ -38,7 +38,7 @@ The third independent read-only audit returned **PASS WITH WARNINGS** and found 
 | P01.6 | Set portable paths, seed, batch/resource settings and provisional split/model/evaluation defaults. | 🟢 VERIFIED | `configs/data.yaml`, `configs/models.yaml`, `configs/evaluation.yaml`, `src/config.py`; loader enforces chronological splitting, equal-timestamp grouping, frozen test scoring and content-field mappings; positive/negative tests pass; U-0011/U-0016. |
 | P01.7 | Establish agent rules, setup docs and ignore rules; reconcile README with Plan/Tracking/UPDATE. | 🟢 VERIFIED | `docs/environment_setup.md`; README status/next action and roadmap reconciled; `AGENTS.md` WSL rule; `.gitignore` covers `.venv` and `.venv-win/`; Phase 01 reports redacted; U-0012/U-0015. |
 | P01.8 | Implement and run foundation tests for paths, imports, config, manifest, metadata, counts and checksums. | 🟢 VERIFIED | `tests/test_foundation.py` → **32 passed in 31.13s** (final run); 0 failed, 0 skipped; exact interpreter, five-file inventory, live schemas, archive absence, `pip check`, leakage-policy, Git ignore and privacy-path checks; U-0013/U-0019/U-0020. |
-| P01.9 | Write the phase report, update ledgers and request approval. | 🟢 VERIFIED | This updated report; `Tracking.md` and `UPDATE.md` reconciled; REV2-01/REV2-02 remediated; third independent audit requested; owner decision pending. |
+| P01.9 | Write the phase report, update ledgers and request approval. | 🟢 VERIFIED | This updated report; `Tracking.md` and `UPDATE.md` reconciled; REV2-01/REV2-02 remediated; third independent audit completed with PASS WITH WARNINGS; owner decision pending. |
 
 **Verified tasks:** 9 / 9 for Phase 01; **9 / 55** project-wide.  
 **Phase state:** IN_REVIEW. No phase is approved.

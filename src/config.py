@@ -136,6 +136,75 @@ def validate_data_config(config: dict[str, Any]) -> None:
     for key, value in columns.items():
         _require_str(value, f"data.columns.{key}")
 
+    audit = _require_mapping(_get(config, "audit", "data"), "data.audit")
+    _require_int(
+        _get(audit, "batch_size", "data.audit"), "data.audit.batch_size", minimum=1
+    )
+    projected = _require_list(
+        _get(audit, "projected_columns", "data.audit"), "data.audit.projected_columns"
+    )
+    declared_columns = set(columns.values())
+    seen_columns: set[str] = set()
+    for index, name in enumerate(projected):
+        _require_str(name, f"data.audit.projected_columns[{index}]")
+        if name in seen_columns:
+            raise ConfigError("data.audit.projected_columns must be unique")
+        if name not in declared_columns:
+            raise ConfigError(
+                f"data.audit.projected_columns entry '{name}' must be mapped in data.columns"
+            )
+        seen_columns.add(name)
+
+    counts = _require_mapping(_get(audit, "counts", "data.audit"), "data.audit.counts")
+    mode = _require_str(_get(counts, "mode", "data.audit.counts"), "data.audit.counts.mode")
+    if mode not in {"auto", "exact", "approximate"}:
+        raise ConfigError(
+            "data.audit.counts.mode must be one of: auto, exact, approximate"
+        )
+    exact_max_rows = _require_int(
+        _get(counts, "exact_max_rows", "data.audit.counts"),
+        "data.audit.counts.exact_max_rows",
+        minimum=1,
+    )
+    sample_rows = _require_int(
+        _get(counts, "approximate_sample_rows", "data.audit.counts"),
+        "data.audit.counts.approximate_sample_rows",
+        minimum=1,
+    )
+    if sample_rows > exact_max_rows:
+        raise ConfigError(
+            "data.audit.counts.approximate_sample_rows must be <= exact_max_rows"
+        )
+    _require_int(
+        _get(counts, "sample_seed", "data.audit.counts"),
+        "data.audit.counts.sample_seed",
+        minimum=0,
+    )
+
+    budget = _require_mapping(
+        _get(audit, "resource_budget", "data.audit"), "data.audit.resource_budget"
+    )
+    _require_int(
+        _get(budget, "max_batch_memory_mb", "data.audit.resource_budget"),
+        "data.audit.resource_budget.max_batch_memory_mb",
+        minimum=1,
+    )
+    _require_int(
+        _get(budget, "io_threads", "data.audit.resource_budget"),
+        "data.audit.resource_budget.io_threads",
+        minimum=1,
+    )
+    _require_int(
+        _get(budget, "assumed_string_bytes", "data.audit.resource_budget"),
+        "data.audit.resource_budget.assumed_string_bytes",
+        minimum=1,
+    )
+    _require_int(
+        _get(budget, "assumed_list_items", "data.audit.resource_budget"),
+        "data.audit.resource_budget.assumed_list_items",
+        minimum=1,
+    )
+
     processing = _require_mapping(_get(config, "processing", "data"), "data.processing")
     _require_int(_get(processing, "batch_size", "data.processing"), "data.processing.batch_size", minimum=1)
     _require_int(

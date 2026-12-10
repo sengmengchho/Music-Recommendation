@@ -463,7 +463,7 @@ def test_setup_documentation_is_present() -> None:
     assert "Windows PowerShell" not in readme
     assert "Ready for authorization" not in readme
     assert "await explicit owner authorization" not in readme
-    assert "Phase 02 remains LOCKED" in readme
+    assert "Phase approval workflow" in readme
     assert "third independent audit" in readme
     tracking = (PROJECT_ROOT / "Tracking.md").read_text(encoding="utf-8")
     assert "P01.9 report is pending" not in tracking

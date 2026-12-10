@@ -44,6 +44,34 @@ columns:
   genre: genre
   tags: tags
 
+# Phase 02 audit contract (P02.1). The audit is read-only: it projects these
+# columns, reads bounded batches and never writes to data/raw.
+audit:
+  batch_size: 100000
+  projected_columns:
+    - user_id
+    - recording_mbid
+    - recording_msid
+    - timestamp
+    - timestamp_utc
+    - title
+    - artist
+    - album
+    - genre
+    - tags
+  counts:
+    # auto: exact when rows <= exact_max_rows, otherwise approximate.
+    # exact/approximate force one method and must be justified in the report.
+    mode: auto
+    exact_max_rows: 2000000
+    approximate_sample_rows: 1000000
+    sample_seed: 42
+  resource_budget:
+    max_batch_memory_mb: 256
+    io_threads: 1
+    assumed_string_bytes: 64
+    assumed_list_items: 8
+
 processing:
   batch_size: 50000
   hash_chunk_bytes: 1048576

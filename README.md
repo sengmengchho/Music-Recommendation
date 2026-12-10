@@ -3,7 +3,7 @@
 A personalized music recommendation system built with Python and machine learning using prepared ListenBrainz listening-event data from 2022–2026. The project compares popularity-based, content-based, collaborative filtering and hybrid approaches to recommend relevant songs from user listening history and track metadata.
 
 **Project name:** `Music_Recommendation`  
-**Project status:** Phase 01 — foundation complete and in owner review. The second audit returned PASS WITH WARNINGS with no P0/P1 issues; the two P3 privacy residuals were remediated under owner authorization and a third independent audit is requested. No phase is approved and Phase 02 remains LOCKED. Full data audit remains Phase 02.  
+**Project status** — Phase 01 was approved after its third independent audit. Phase 02 and its proposed preprocessing policy are approved. The audit reconciled 8,095,075 rows across five Parquet files. The [EDA notebook](notebooks/01_dataset_exploration.ipynb) compares two chronological holdouts and quantifies the effect of the November 29 burst on coverage. See the [completion report](reports/phase02_completion_report.md) for the proposed preprocessing policy and open provenance questions. Phase 03 is paused at the P03.5 owner decision on provisional split cutoffs.
 **Dataset:** Five authorized extracted Parquet files in `data/raw/` (prepared ListenBrainz data; extracted from the supplied `data.zip`; the archive is not required).
 
 ## Table of contents
@@ -458,4 +458,4 @@ Background reading for the planned implementation (these links are not a verific
 
 ---
 
-**Next action:** third independent read-only audit of the privacy remediation, then owner decision on Phase 01. Phase 02 remains LOCKED until explicit owner approval; do not start Phase 02 work.
+**Next action** — Review the [P03.5 provisional split comparison](reports/phase03_split_comparison.md) and decide which cutoff policy to use.
