@@ -1,0 +1,1853 @@
+{
+  "report_version": "1.0",
+  "generated_at_utc": "2026-12-09T01:14:22+00:00",
+  "source_dir": "data/raw",
+  "files": [
+    {
+      "name": "listenbrainz_2022_prepared.parquet",
+      "rows": 1060932,
+      "row_groups": 2,
+      "row_group_rows": [
+        1048576,
+        12356
+      ],
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "format_version": "2.6",
+      "columns": [
+        {
+          "name": "user_id",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_name",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_msid",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "title",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "artist",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 67482,
+          "null_fraction": 0.06360633857777878,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 696904,
+          "null_fraction": 0.6568790459709011,
+          "method": "statistics"
+        },
+        {
+          "name": "artist_names",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "artist_mbids",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "recording_mbid",
+          "arrow_type": "string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1055494,
+          "null_fraction": 0.9948743180524293,
+          "method": "statistics"
+        },
+        {
+          "name": "spotify_reference",
+          "arrow_type": "string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1056157,
+          "null_fraction": 0.9954992402906124,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 58925,
+          "null_fraction": 0.055540788665060535,
+          "method": "statistics"
+        },
+        {
+          "name": "album_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 67482,
+          "null_fraction": 0.06360633857777878,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 696904,
+          "null_fraction": 0.6568790459709011,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 58925,
+          "null_fraction": 0.055540788665060535,
+          "method": "statistics"
+        },
+        {
+          "name": "played_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 1060932,
+          "null_fraction": 1.0,
+          "method": "statistics"
+        },
+        {
+          "name": "played_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1060932,
+          "null_fraction": 1.0,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 699258,
+          "null_fraction": 0.6590978498150682,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 699258,
+          "null_fraction": 0.6590978498150682,
+          "method": "statistics"
+        },
+        {
+          "name": "genre",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1060932,
+          "null_fraction": 1.0,
+          "method": "statistics"
+        },
+        {
+          "name": "tags",
+          "arrow_type": "null",
+          "physical_type": "INT32",
+          "logical_type": "Null",
+          "nullable": true,
+          "null_count": 1060932,
+          "null_fraction": 1.0,
+          "method": "scan"
+        },
+        {
+          "name": "album_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_utc",
+          "arrow_type": "timestamp[ms, tz=UTC]",
+          "physical_type": "INT64",
+          "logical_type": "Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false)",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "possible_duplicate_event",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        }
+      ],
+      "tags": {
+        "rows": 1060932,
+        "null_rows": 1060932,
+        "empty_list_rows": 0,
+        "non_empty_rows": 0,
+        "element_count": 0,
+        "null_element_count": 0,
+        "distinct_tags": 0,
+        "top_tags": [],
+        "length_histogram": {},
+        "arrow_type": "null",
+        "physical_type": "INT32",
+        "logical_type": "Null",
+        "method": "exact scan (null type)"
+      },
+      "reconciliation": {
+        "footer_rows": 1060932,
+        "row_group_sum": 1060932,
+        "scanned_rows": 1060932,
+        "matches": true
+      }
+    },
+    {
+      "name": "listenbrainz_2023_prepared.parquet",
+      "rows": 1260390,
+      "row_groups": 2,
+      "row_group_rows": [
+        1048576,
+        211814
+      ],
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "format_version": "2.6",
+      "columns": [
+        {
+          "name": "user_id",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_name",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_msid",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "title",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "artist",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 60745,
+          "null_fraction": 0.048195399836558524,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 823230,
+          "null_fraction": 0.6531549758408112,
+          "method": "statistics"
+        },
+        {
+          "name": "artist_names",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "artist_mbids",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "recording_mbid",
+          "arrow_type": "string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1250746,
+          "null_fraction": 0.9923484000983822,
+          "method": "statistics"
+        },
+        {
+          "name": "spotify_reference",
+          "arrow_type": "string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1246870,
+          "null_fraction": 0.9892731614817636,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 59791,
+          "null_fraction": 0.04743849126064155,
+          "method": "statistics"
+        },
+        {
+          "name": "album_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 60745,
+          "null_fraction": 0.048195399836558524,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 823230,
+          "null_fraction": 0.6531549758408112,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 59791,
+          "null_fraction": 0.04743849126064155,
+          "method": "statistics"
+        },
+        {
+          "name": "played_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 1249905,
+          "null_fraction": 0.9916811463118559,
+          "method": "statistics"
+        },
+        {
+          "name": "played_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1249905,
+          "null_fraction": 0.9916811463118559,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 804560,
+          "null_fraction": 0.6383421004609684,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 804560,
+          "null_fraction": 0.6383421004609684,
+          "method": "statistics"
+        },
+        {
+          "name": "genre",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1260390,
+          "null_fraction": 1.0,
+          "method": "statistics"
+        },
+        {
+          "name": "tags",
+          "arrow_type": "null",
+          "physical_type": "INT32",
+          "logical_type": "Null",
+          "nullable": true,
+          "null_count": 1260390,
+          "null_fraction": 1.0,
+          "method": "scan"
+        },
+        {
+          "name": "album_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_utc",
+          "arrow_type": "timestamp[ms, tz=UTC]",
+          "physical_type": "INT64",
+          "logical_type": "Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false)",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "possible_duplicate_event",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        }
+      ],
+      "tags": {
+        "rows": 1260390,
+        "null_rows": 1260390,
+        "empty_list_rows": 0,
+        "non_empty_rows": 0,
+        "element_count": 0,
+        "null_element_count": 0,
+        "distinct_tags": 0,
+        "top_tags": [],
+        "length_histogram": {},
+        "arrow_type": "null",
+        "physical_type": "INT32",
+        "logical_type": "Null",
+        "method": "exact scan (null type)"
+      },
+      "reconciliation": {
+        "footer_rows": 1260390,
+        "row_group_sum": 1260390,
+        "scanned_rows": 1260390,
+        "matches": true
+      }
+    },
+    {
+      "name": "listenbrainz_2024_prepared.parquet",
+      "rows": 1461927,
+      "row_groups": 2,
+      "row_group_rows": [
+        1048576,
+        413351
+      ],
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "format_version": "2.6",
+      "columns": [
+        {
+          "name": "user_id",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_name",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_msid",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "title",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "artist",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 72685,
+          "null_fraction": 0.04971862480137517,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 1009580,
+          "null_fraction": 0.6905816774708997,
+          "method": "statistics"
+        },
+        {
+          "name": "artist_names",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "artist_mbids",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "recording_mbid",
+          "arrow_type": "string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1446684,
+          "null_fraction": 0.9895733507897453,
+          "method": "statistics"
+        },
+        {
+          "name": "spotify_reference",
+          "arrow_type": "string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1451195,
+          "null_fraction": 0.9926590041773632,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 48295,
+          "null_fraction": 0.03303516523054845,
+          "method": "statistics"
+        },
+        {
+          "name": "album_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 72685,
+          "null_fraction": 0.04971862480137517,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1009580,
+          "null_fraction": 0.6905816774708997,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 48295,
+          "null_fraction": 0.03303516523054845,
+          "method": "statistics"
+        },
+        {
+          "name": "played_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 1449290,
+          "null_fraction": 0.9913559295368374,
+          "method": "statistics"
+        },
+        {
+          "name": "played_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1449290,
+          "null_fraction": 0.9913559295368374,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 980972,
+          "null_fraction": 0.6710129849164835,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 980972,
+          "null_fraction": 0.6710129849164835,
+          "method": "statistics"
+        },
+        {
+          "name": "genre",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1461927,
+          "null_fraction": 1.0,
+          "method": "statistics"
+        },
+        {
+          "name": "tags",
+          "arrow_type": "null",
+          "physical_type": "INT32",
+          "logical_type": "Null",
+          "nullable": true,
+          "null_count": 1461927,
+          "null_fraction": 1.0,
+          "method": "scan"
+        },
+        {
+          "name": "album_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_utc",
+          "arrow_type": "timestamp[ms, tz=UTC]",
+          "physical_type": "INT64",
+          "logical_type": "Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false)",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "possible_duplicate_event",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        }
+      ],
+      "tags": {
+        "rows": 1461927,
+        "null_rows": 1461927,
+        "empty_list_rows": 0,
+        "non_empty_rows": 0,
+        "element_count": 0,
+        "null_element_count": 0,
+        "distinct_tags": 0,
+        "top_tags": [],
+        "length_histogram": {},
+        "arrow_type": "null",
+        "physical_type": "INT32",
+        "logical_type": "Null",
+        "method": "exact scan (null type)"
+      },
+      "reconciliation": {
+        "footer_rows": 1461927,
+        "row_group_sum": 1461927,
+        "scanned_rows": 1461927,
+        "matches": true
+      }
+    },
+    {
+      "name": "listenbrainz_2025_prepared.parquet",
+      "rows": 1500880,
+      "row_groups": 2,
+      "row_group_rows": [
+        1048576,
+        452304
+      ],
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "format_version": "2.6",
+      "columns": [
+        {
+          "name": "user_id",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_name",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_msid",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "title",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "artist",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 84272,
+          "null_fraction": 0.056148392942806886,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 1090946,
+          "null_fraction": 0.726870902403923,
+          "method": "statistics"
+        },
+        {
+          "name": "artist_names",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "artist_mbids",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "recording_mbid",
+          "arrow_type": "string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1486863,
+          "null_fraction": 0.990660812323437,
+          "method": "statistics"
+        },
+        {
+          "name": "spotify_reference",
+          "arrow_type": "string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1490009,
+          "null_fraction": 0.992756915942647,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 108196,
+          "null_fraction": 0.07208837482010554,
+          "method": "statistics"
+        },
+        {
+          "name": "album_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 84272,
+          "null_fraction": 0.056148392942806886,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1090946,
+          "null_fraction": 0.726870902403923,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 108196,
+          "null_fraction": 0.07208837482010554,
+          "method": "statistics"
+        },
+        {
+          "name": "played_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 1481642,
+          "null_fraction": 0.9871821864506156,
+          "method": "statistics"
+        },
+        {
+          "name": "played_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1481642,
+          "null_fraction": 0.9871821864506156,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1073400,
+          "null_fraction": 0.7151804274825436,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1073400,
+          "null_fraction": 0.7151804274825436,
+          "method": "statistics"
+        },
+        {
+          "name": "genre",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1500880,
+          "null_fraction": 1.0,
+          "method": "statistics"
+        },
+        {
+          "name": "tags",
+          "arrow_type": "null",
+          "physical_type": "INT32",
+          "logical_type": "Null",
+          "nullable": true,
+          "null_count": 1500880,
+          "null_fraction": 1.0,
+          "method": "scan"
+        },
+        {
+          "name": "album_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_utc",
+          "arrow_type": "timestamp[ms, tz=UTC]",
+          "physical_type": "INT64",
+          "logical_type": "Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false)",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "possible_duplicate_event",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        }
+      ],
+      "tags": {
+        "rows": 1500880,
+        "null_rows": 1500880,
+        "empty_list_rows": 0,
+        "non_empty_rows": 0,
+        "element_count": 0,
+        "null_element_count": 0,
+        "distinct_tags": 0,
+        "top_tags": [],
+        "length_histogram": {},
+        "arrow_type": "null",
+        "physical_type": "INT32",
+        "logical_type": "Null",
+        "method": "exact scan (null type)"
+      },
+      "reconciliation": {
+        "footer_rows": 1500880,
+        "row_group_sum": 1500880,
+        "scanned_rows": 1500880,
+        "matches": true
+      }
+    },
+    {
+      "name": "listenbrainz_2026_prepared.parquet",
+      "rows": 2810946,
+      "row_groups": 3,
+      "row_group_rows": [
+        1048576,
+        1048576,
+        713794
+      ],
+      "created_by": "parquet-cpp-arrow version 26.0.1",
+      "format_version": "2.6",
+      "columns": [
+        {
+          "name": "user_id",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_name",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp",
+          "arrow_type": "int64",
+          "physical_type": "INT64",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_msid",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "title",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "artist",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 132651,
+          "null_fraction": 0.04719087453120764,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 1534938,
+          "null_fraction": 0.5460574482754205,
+          "method": "statistics"
+        },
+        {
+          "name": "artist_names",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "artist_mbids",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": null,
+          "null_fraction": null,
+          "method": "nested_leaf_statistics_not_row_level"
+        },
+        {
+          "name": "recording_mbid",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 2618277,
+          "null_fraction": 0.9314575947029933,
+          "method": "statistics"
+        },
+        {
+          "name": "spotify_reference",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 2469843,
+          "null_fraction": 0.8786518844545573,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 111224,
+          "null_fraction": 0.03956817384610021,
+          "method": "statistics"
+        },
+        {
+          "name": "album_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 132651,
+          "null_fraction": 0.04719087453120764,
+          "method": "statistics"
+        },
+        {
+          "name": "duration_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 1534938,
+          "null_fraction": 0.5460574482754205,
+          "method": "statistics"
+        },
+        {
+          "name": "submission_client_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 111224,
+          "null_fraction": 0.03956817384610021,
+          "method": "statistics"
+        },
+        {
+          "name": "played_ms",
+          "arrow_type": "double",
+          "physical_type": "DOUBLE",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 2763904,
+          "null_fraction": 0.9832647087492965,
+          "method": "statistics"
+        },
+        {
+          "name": "played_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 2763904,
+          "null_fraction": 0.9832647087492965,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 2028290,
+          "null_fraction": 0.7215684684088559,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_source",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 2028290,
+          "null_fraction": 0.7215684684088559,
+          "method": "statistics"
+        },
+        {
+          "name": "genre",
+          "arrow_type": "large_string",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 2810323,
+          "null_fraction": 0.9997783664289531,
+          "method": "statistics"
+        },
+        {
+          "name": "tags",
+          "arrow_type": "list<element: string>",
+          "physical_type": "BYTE_ARRAY",
+          "logical_type": "String",
+          "nullable": true,
+          "null_count": 2806276,
+          "null_fraction": 0.9983386375974495,
+          "method": "scan"
+        },
+        {
+          "name": "album_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "music_service_conflict",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_utc",
+          "arrow_type": "timestamp[ms, tz=UTC]",
+          "physical_type": "INT64",
+          "logical_type": "Timestamp(isAdjustedToUTC=true, timeUnit=milliseconds, is_from_converted_type=false, force_set_converted_type=false)",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "timestamp_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "user_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "recording_id_issue",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        },
+        {
+          "name": "possible_duplicate_event",
+          "arrow_type": "bool",
+          "physical_type": "BOOLEAN",
+          "logical_type": "None",
+          "nullable": true,
+          "null_count": 0,
+          "null_fraction": 0.0,
+          "method": "statistics"
+        }
+      ],
+      "tags": {
+        "rows": 2810946,
+        "null_rows": 2806276,
+        "empty_list_rows": 0,
+        "non_empty_rows": 4670,
+        "element_count": 6798,
+        "null_element_count": 0,
+        "distinct_tags": 581,
+        "top_tags": [
+          [
+            "jungle",
+            738
+          ],
+          [
+            "pop",
+            527
+          ],
+          [
+            "rock",
+            405
+          ],
+          [
+            "electronic",
+            290
+          ],
+          [
+            "alternative rock",
+            171
+          ],
+          [
+            "pop rock",
+            137
+          ],
+          [
+            "hip-hop",
+            134
+          ],
+          [
+            "j-pop",
+            131
+          ],
+          [
+            "melodic death metal",
+            125
+          ],
+          [
+            "nu metal",
+            123
+          ],
+          [
+            "alternative metal",
+            111
+          ],
+          [
+            "alternative",
+            106
+          ],
+          [
+            "soundtrack",
+            99
+          ],
+          [
+            "indie",
+            90
+          ],
+          [
+            "metalcore",
+            89
+          ],
+          [
+            "music",
+            76
+          ],
+          [
+            "genre:electronic",
+            75
+          ],
+          [
+            "soul",
+            74
+          ],
+          [
+            "heavy metal",
+            73
+          ],
+          [
+            "hip hop",
+            71
+          ]
+        ],
+        "length_histogram": {
+          "1": 3899,
+          "2": 439,
+          "3": 128,
+          "4": 32,
+          "5": 38,
+          "6": 17,
+          "7": 12,
+          "8": 1,
+          "9": 42,
+          "10": 2,
+          "11": 7,
+          "12": 49,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1
+        },
+        "arrow_type": "list<element: string>",
+        "physical_type": "BYTE_ARRAY",
+        "logical_type": "String",
+        "method": "exact scan"
+      },
+      "reconciliation": {
+        "footer_rows": 2810946,
+        "row_group_sum": 2810946,
+        "scanned_rows": 2810946,
+        "matches": true
+      }
+    }
+  ],
+  "schema_differences": [
+    {
+      "field": "recording_mbid",
+      "types_by_file": {
+        "listenbrainz_2022_prepared.parquet": "string",
+        "listenbrainz_2023_prepared.parquet": "string",
+        "listenbrainz_2024_prepared.parquet": "string",
+        "listenbrainz_2025_prepared.parquet": "string",
+        "listenbrainz_2026_prepared.parquet": "large_string"
+      },
+      "proposed_common_type": "large_string",
+      "rationale": "Widening string to large_string is lossless."
+    },
+    {
+      "field": "spotify_reference",
+      "types_by_file": {
+        "listenbrainz_2022_prepared.parquet": "string",
+        "listenbrainz_2023_prepared.parquet": "string",
+        "listenbrainz_2024_prepared.parquet": "string",
+        "listenbrainz_2025_prepared.parquet": "string",
+        "listenbrainz_2026_prepared.parquet": "large_string"
+      },
+      "proposed_common_type": "large_string",
+      "rationale": "Widening string to large_string is lossless."
+    },
+    {
+      "field": "tags",
+      "types_by_file": {
+        "listenbrainz_2022_prepared.parquet": "null",
+        "listenbrainz_2023_prepared.parquet": "null",
+        "listenbrainz_2024_prepared.parquet": "null",
+        "listenbrainz_2025_prepared.parquet": "null",
+        "listenbrainz_2026_prepared.parquet": "list<element: string>"
+      },
+      "proposed_common_type": "list<element: string>",
+      "rationale": "2022–2025 are null-only; 2026 is list<string>. Preserve null versus empty; do not cast null to an empty list."
+    }
+  ],
+  "common_representation": {
+    "user_id": "int64",
+    "user_name": "large_string",
+    "timestamp": "int64",
+    "recording_msid": "large_string",
+    "title": "large_string",
+    "artist": "large_string",
+    "album": "large_string",
+    "duration_ms": "double",
+    "artist_names": "list<element: string>",
+    "artist_mbids": "list<element: string>",
+    "recording_mbid": "large_string",
+    "spotify_reference": "large_string",
+    "submission_client": "large_string",
+    "album_source": "large_string",
+    "duration_source": "large_string",
+    "submission_client_source": "large_string",
+    "played_ms": "double",
+    "played_source": "large_string",
+    "music_service": "large_string",
+    "music_service_source": "large_string",
+    "genre": "large_string",
+    "tags": "list<element: string>",
+    "album_conflict": "bool",
+    "album_conflict_title_mismatch": "bool",
+    "music_service_conflict": "bool",
+    "timestamp_utc": "timestamp[ms, tz=UTC]",
+    "timestamp_issue": "bool",
+    "user_id_issue": "bool",
+    "recording_id_issue": "bool",
+    "possible_duplicate_event": "bool"
+  },
+  "limitations": [
+    "Scalar null counts come from Parquet footer statistics.",
+    "Nested list columns artist_names and artist_mbids expose leaf statistics, not row-level null counts; those are deferred to P02.4/P02.5.",
+    "The tags profile is an exact bounded scan; top tags are aggregate values.",
+    "No cleaning, identity resolution or temporal splitting was applied.",
+    "No usernames or raw listener histories are included."
+  ]
+}

@@ -1,0 +1,2318 @@
+{
+  "report_version": "1.0",
+  "generated_at_utc": "2026-12-09T11:53:21+00:00",
+  "source_dir": "data/raw",
+  "files": [
+    {
+      "name": "listenbrainz_2022_prepared.parquet",
+      "nominal_year": 2022,
+      "rows": 1060932,
+      "flags": [
+        {
+          "name": "possible_duplicate_event",
+          "rows": 1060932,
+          "true_rows": 0,
+          "false_rows": 1060932,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict",
+          "rows": 1060932,
+          "true_rows": 0,
+          "false_rows": 1060932,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "rows": 1060932,
+          "true_rows": 0,
+          "false_rows": 1060932,
+          "null_rows": 0
+        },
+        {
+          "name": "music_service_conflict",
+          "rows": 1060932,
+          "true_rows": 0,
+          "false_rows": 1060932,
+          "null_rows": 0
+        },
+        {
+          "name": "timestamp_issue",
+          "rows": 1060932,
+          "true_rows": 0,
+          "false_rows": 1060932,
+          "null_rows": 0
+        },
+        {
+          "name": "user_id_issue",
+          "rows": 1060932,
+          "true_rows": 0,
+          "false_rows": 1060932,
+          "null_rows": 0
+        },
+        {
+          "name": "recording_id_issue",
+          "rows": 1060932,
+          "true_rows": 0,
+          "false_rows": 1060932,
+          "null_rows": 0
+        }
+      ],
+      "duration": {
+        "field": "duration_ms",
+        "rows": 1060932,
+        "null_rows": 696904,
+        "non_null_rows": 364028,
+        "zero_or_negative_rows": 0,
+        "min_value": 2000.0,
+        "max_value": 10828190.0,
+        "mean_value": 233569.56330831695,
+        "quantiles": {
+          "p50": 217603.0,
+          "p90": 337906.0,
+          "p99": 577242.0
+        },
+        "thresholds": {
+          "under_1s": 0,
+          "over_1h": 4,
+          "over_6h": 0,
+          "over_24h": 0
+        },
+        "sample_rows": 121344,
+        "sample_fraction": 0.11437490809967085,
+        "method": "systematic_sample"
+      },
+      "played": {
+        "field": "played_ms",
+        "rows": 1060932,
+        "null_rows": 1060932,
+        "positive_rows": 0,
+        "zero_or_negative_rows": 0,
+        "rows_with_duration": 0,
+        "over_duration_rows": 0,
+        "over_1_5x_duration_rows": 0,
+        "over_2x_duration_rows": 0,
+        "over_10x_duration_rows": 0,
+        "over_24h_rows": 0,
+        "min_value": null,
+        "max_value": null,
+        "mean_value": null,
+        "quantiles": {
+          "p50": null,
+          "p90": null,
+          "p99": null
+        },
+        "sample_rows": 0,
+        "sample_fraction": 0.0,
+        "method": "no_values"
+      },
+      "provenance": [
+        {
+          "field": "duration_source",
+          "rows": 1060932,
+          "null_rows": 696904,
+          "empty_rows": 0,
+          "non_empty_rows": 364028,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "duration_ms",
+              343098
+            ],
+            [
+              "track_metadata.additional_info.duration",
+              20930
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "played_source",
+          "rows": 1060932,
+          "null_rows": 1060932,
+          "empty_rows": 0,
+          "non_empty_rows": 0,
+          "distinct_values": 0,
+          "top_values": [],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "album_source",
+          "rows": 1060932,
+          "null_rows": 67482,
+          "empty_rows": 0,
+          "non_empty_rows": 993450,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "album",
+              989388
+            ],
+            [
+              "track_metadata.additional_info.release_name",
+              4062
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client",
+          "rows": 1060932,
+          "null_rows": 58925,
+          "empty_rows": 0,
+          "non_empty_rows": 1002007,
+          "distinct_values": 15,
+          "top_values": [
+            [
+              "ListenBrainz lastfm importer v2",
+              592304
+            ],
+            [
+              "Spotify Extended Streaming History Importer",
+              333039
+            ],
+            [
+              "maloja-backfill",
+              20773
+            ],
+            [
+              "Libre.fm Archive Importer",
+              17998
+            ],
+            [
+              "ListenBrainz Archive Importer",
+              11852
+            ],
+            [
+              "true-scrobble",
+              8800
+            ],
+            [
+              "spotify-history-import",
+              4062
+            ],
+            [
+              "homelab history import",
+              3968
+            ],
+            [
+              "import-deezer",
+              3930
+            ],
+            [
+              "musicbee-history-import",
+              2009
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client_source",
+          "rows": 1060932,
+          "null_rows": 58925,
+          "empty_rows": 0,
+          "non_empty_rows": 1002007,
+          "distinct_values": 1,
+          "top_values": [
+            [
+              "track_metadata.additional_info.submission_client",
+              1002007
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service",
+          "rows": 1060932,
+          "null_rows": 699258,
+          "empty_rows": 0,
+          "non_empty_rows": 361674,
+          "distinct_values": 7,
+          "top_values": [
+            [
+              "spotify",
+              333754
+            ],
+            [
+              "libre.fm",
+              17998
+            ],
+            [
+              "apple music",
+              3966
+            ],
+            [
+              "deezer",
+              3930
+            ],
+            [
+              "last.fm",
+              1267
+            ],
+            [
+              "youtube music",
+              740
+            ],
+            [
+              "youtube",
+              19
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service_source",
+          "rows": 1060932,
+          "null_rows": 699258,
+          "empty_rows": 0,
+          "non_empty_rows": 361674,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "track_metadata.additional_info.music_service",
+              356439
+            ],
+            [
+              "track_metadata.additional_info.music_service_name",
+              5235
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "spotify_reference",
+          "rows": 1060932,
+          "null_rows": 1056157,
+          "empty_rows": 0,
+          "non_empty_rows": 4775,
+          "distinct_values": null,
+          "top_values": [],
+          "method": "coverage_only"
+        }
+      ],
+      "genre": {
+        "field": "genre",
+        "rows": 1060932,
+        "null_rows": 1060932,
+        "empty_rows": 0,
+        "non_empty_rows": 0,
+        "distinct_values": 0,
+        "top_values": [],
+        "method": "exact_value_counts"
+      },
+      "tags": {
+        "field": "tags",
+        "rows": 1060932,
+        "null_rows": 1060932,
+        "empty_rows": 0,
+        "non_empty_rows": 0,
+        "element_count": 0,
+        "null_elements": 0,
+        "empty_elements": 0,
+        "distinct_values": 0,
+        "top_values": [],
+        "method": "exact_value_counts"
+      },
+      "duplicates": [
+        {
+          "key": "user_id+recording_msid+timestamp",
+          "scope": "file",
+          "rows": 1060932,
+          "rows_with_key": 1060932,
+          "rows_without_key": 0,
+          "distinct_keys": 1060932,
+          "groups_with_multiple": 0,
+          "excess_events": 0,
+          "max_group": 1,
+          "method": "exact_64bit_hash"
+        },
+        {
+          "key": "user_id+timestamp+title+artist",
+          "scope": "file",
+          "rows": 1060932,
+          "rows_with_key": 1060932,
+          "rows_without_key": 0,
+          "distinct_keys": 1060835,
+          "groups_with_multiple": 97,
+          "excess_events": 97,
+          "max_group": 2,
+          "method": "exact_64bit_hash_normalized_metadata"
+        }
+      ]
+    },
+    {
+      "name": "listenbrainz_2023_prepared.parquet",
+      "nominal_year": 2023,
+      "rows": 1260390,
+      "flags": [
+        {
+          "name": "possible_duplicate_event",
+          "rows": 1260390,
+          "true_rows": 0,
+          "false_rows": 1260390,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict",
+          "rows": 1260390,
+          "true_rows": 0,
+          "false_rows": 1260390,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "rows": 1260390,
+          "true_rows": 0,
+          "false_rows": 1260390,
+          "null_rows": 0
+        },
+        {
+          "name": "music_service_conflict",
+          "rows": 1260390,
+          "true_rows": 0,
+          "false_rows": 1260390,
+          "null_rows": 0
+        },
+        {
+          "name": "timestamp_issue",
+          "rows": 1260390,
+          "true_rows": 0,
+          "false_rows": 1260390,
+          "null_rows": 0
+        },
+        {
+          "name": "user_id_issue",
+          "rows": 1260390,
+          "true_rows": 0,
+          "false_rows": 1260390,
+          "null_rows": 0
+        },
+        {
+          "name": "recording_id_issue",
+          "rows": 1260390,
+          "true_rows": 0,
+          "false_rows": 1260390,
+          "null_rows": 0
+        }
+      ],
+      "duration": {
+        "field": "duration_ms",
+        "rows": 1260390,
+        "null_rows": 823230,
+        "non_null_rows": 437160,
+        "zero_or_negative_rows": 0,
+        "min_value": 1040.0,
+        "max_value": 4452124.0,
+        "mean_value": 220635.1941440205,
+        "quantiles": {
+          "p50": 210493.0,
+          "p90": 314000.0,
+          "p99": 529973.5999999999
+        },
+        "thresholds": {
+          "under_1s": 0,
+          "over_1h": 6,
+          "over_6h": 0,
+          "over_24h": 0
+        },
+        "sample_rows": 145723,
+        "sample_fraction": 0.11561738826871047,
+        "method": "systematic_sample"
+      },
+      "played": {
+        "field": "played_ms",
+        "rows": 1260390,
+        "null_rows": 1249905,
+        "positive_rows": 10485,
+        "zero_or_negative_rows": 0,
+        "rows_with_duration": 10485,
+        "over_duration_rows": 0,
+        "over_1_5x_duration_rows": 0,
+        "over_2x_duration_rows": 0,
+        "over_10x_duration_rows": 0,
+        "over_24h_rows": 0,
+        "min_value": 15789.0,
+        "max_value": 491485.0,
+        "mean_value": 184076.04806866954,
+        "quantiles": {
+          "p50": 180962.0,
+          "p90": 252256.0,
+          "p99": 352505.03999999986
+        },
+        "sample_rows": 10485,
+        "sample_fraction": 0.008318853688144145,
+        "method": "exact_values"
+      },
+      "provenance": [
+        {
+          "field": "duration_source",
+          "rows": 1260390,
+          "null_rows": 823230,
+          "empty_rows": 0,
+          "non_empty_rows": 437160,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "duration_ms",
+              428498
+            ],
+            [
+              "track_metadata.additional_info.duration",
+              8662
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "played_source",
+          "rows": 1260390,
+          "null_rows": 1249905,
+          "empty_rows": 0,
+          "non_empty_rows": 10485,
+          "distinct_values": 1,
+          "top_values": [
+            [
+              "track_metadata.additional_info.duration_played_ms",
+              10485
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "album_source",
+          "rows": 1260390,
+          "null_rows": 60745,
+          "empty_rows": 0,
+          "non_empty_rows": 1199645,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "album",
+              1196261
+            ],
+            [
+              "track_metadata.additional_info.release_name",
+              3384
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client",
+          "rows": 1260390,
+          "null_rows": 59791,
+          "empty_rows": 0,
+          "non_empty_rows": 1200599,
+          "distinct_values": 19,
+          "top_values": [
+            [
+              "ListenBrainz lastfm importer v2",
+              695845
+            ],
+            [
+              "Spotify Extended Streaming History Importer",
+              410657
+            ],
+            [
+              "ListenBrainz Archive Importer",
+              21062
+            ],
+            [
+              "true-scrobble",
+              15075
+            ],
+            [
+              "Libre.fm Archive Importer",
+              12741
+            ],
+            [
+              "AppleMusicHistoryMac",
+              10485
+            ],
+            [
+              "maloja-backfill",
+              8022
+            ],
+            [
+              "ytm-history-to-listenbrainz",
+              5588
+            ],
+            [
+              "kerdisk-spotify-import",
+              4509
+            ],
+            [
+              "import-deezer",
+              3733
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client_source",
+          "rows": 1260390,
+          "null_rows": 59791,
+          "empty_rows": 0,
+          "non_empty_rows": 1200599,
+          "distinct_values": 1,
+          "top_values": [
+            [
+              "track_metadata.additional_info.submission_client",
+              1200599
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service",
+          "rows": 1260390,
+          "null_rows": 804560,
+          "empty_rows": 0,
+          "non_empty_rows": 455830,
+          "distinct_values": 7,
+          "top_values": [
+            [
+              "spotify",
+              420762
+            ],
+            [
+              "apple music",
+              13821
+            ],
+            [
+              "libre.fm",
+              12741
+            ],
+            [
+              "deezer",
+              3733
+            ],
+            [
+              "youtube music",
+              2624
+            ],
+            [
+              "last.fm",
+              2129
+            ],
+            [
+              "youtube",
+              20
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service_source",
+          "rows": 1260390,
+          "null_rows": 804560,
+          "empty_rows": 0,
+          "non_empty_rows": 455830,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "track_metadata.additional_info.music_service",
+              450357
+            ],
+            [
+              "track_metadata.additional_info.music_service_name",
+              5473
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "spotify_reference",
+          "rows": 1260390,
+          "null_rows": 1246870,
+          "empty_rows": 0,
+          "non_empty_rows": 13520,
+          "distinct_values": null,
+          "top_values": [],
+          "method": "coverage_only"
+        }
+      ],
+      "genre": {
+        "field": "genre",
+        "rows": 1260390,
+        "null_rows": 1260390,
+        "empty_rows": 0,
+        "non_empty_rows": 0,
+        "distinct_values": 0,
+        "top_values": [],
+        "method": "exact_value_counts"
+      },
+      "tags": {
+        "field": "tags",
+        "rows": 1260390,
+        "null_rows": 1260390,
+        "empty_rows": 0,
+        "non_empty_rows": 0,
+        "element_count": 0,
+        "null_elements": 0,
+        "empty_elements": 0,
+        "distinct_values": 0,
+        "top_values": [],
+        "method": "exact_value_counts"
+      },
+      "duplicates": [
+        {
+          "key": "user_id+recording_msid+timestamp",
+          "scope": "file",
+          "rows": 1260390,
+          "rows_with_key": 1260390,
+          "rows_without_key": 0,
+          "distinct_keys": 1260390,
+          "groups_with_multiple": 0,
+          "excess_events": 0,
+          "max_group": 1,
+          "method": "exact_64bit_hash"
+        },
+        {
+          "key": "user_id+timestamp+title+artist",
+          "scope": "file",
+          "rows": 1260390,
+          "rows_with_key": 1260390,
+          "rows_without_key": 0,
+          "distinct_keys": 1259618,
+          "groups_with_multiple": 772,
+          "excess_events": 772,
+          "max_group": 2,
+          "method": "exact_64bit_hash_normalized_metadata"
+        }
+      ]
+    },
+    {
+      "name": "listenbrainz_2024_prepared.parquet",
+      "nominal_year": 2024,
+      "rows": 1461927,
+      "flags": [
+        {
+          "name": "possible_duplicate_event",
+          "rows": 1461927,
+          "true_rows": 0,
+          "false_rows": 1461927,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict",
+          "rows": 1461927,
+          "true_rows": 0,
+          "false_rows": 1461927,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "rows": 1461927,
+          "true_rows": 0,
+          "false_rows": 1461927,
+          "null_rows": 0
+        },
+        {
+          "name": "music_service_conflict",
+          "rows": 1461927,
+          "true_rows": 0,
+          "false_rows": 1461927,
+          "null_rows": 0
+        },
+        {
+          "name": "timestamp_issue",
+          "rows": 1461927,
+          "true_rows": 0,
+          "false_rows": 1461927,
+          "null_rows": 0
+        },
+        {
+          "name": "user_id_issue",
+          "rows": 1461927,
+          "true_rows": 0,
+          "false_rows": 1461927,
+          "null_rows": 0
+        },
+        {
+          "name": "recording_id_issue",
+          "rows": 1461927,
+          "true_rows": 0,
+          "false_rows": 1461927,
+          "null_rows": 0
+        }
+      ],
+      "duration": {
+        "field": "duration_ms",
+        "rows": 1461927,
+        "null_rows": 1009580,
+        "non_null_rows": 452347,
+        "zero_or_negative_rows": 0,
+        "min_value": 2099.0,
+        "max_value": 5596182.0,
+        "mean_value": 223104.81615662313,
+        "quantiles": {
+          "p50": 210873.0,
+          "p90": 324640.0,
+          "p99": 557871.44
+        },
+        "thresholds": {
+          "under_1s": 0,
+          "over_1h": 26,
+          "over_6h": 0,
+          "over_24h": 0
+        },
+        "sample_rows": 150767,
+        "sample_fraction": 0.10312895240323217,
+        "method": "systematic_sample"
+      },
+      "played": {
+        "field": "played_ms",
+        "rows": 1461927,
+        "null_rows": 1449290,
+        "positive_rows": 12637,
+        "zero_or_negative_rows": 0,
+        "rows_with_duration": 12637,
+        "over_duration_rows": 1268,
+        "over_1_5x_duration_rows": 0,
+        "over_2x_duration_rows": 0,
+        "over_10x_duration_rows": 0,
+        "over_24h_rows": 0,
+        "min_value": 4000.0,
+        "max_value": 723627.0,
+        "mean_value": 201223.11474242303,
+        "quantiles": {
+          "p50": 191564.0,
+          "p90": 306954.8,
+          "p99": 470874.35999999905
+        },
+        "sample_rows": 12637,
+        "sample_fraction": 0.008644070463162661,
+        "method": "exact_values"
+      },
+      "provenance": [
+        {
+          "field": "duration_source",
+          "rows": 1461927,
+          "null_rows": 1009580,
+          "empty_rows": 0,
+          "non_empty_rows": 452347,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "duration_ms",
+              440267
+            ],
+            [
+              "track_metadata.additional_info.duration",
+              12080
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "played_source",
+          "rows": 1461927,
+          "null_rows": 1449290,
+          "empty_rows": 0,
+          "non_empty_rows": 12637,
+          "distinct_values": 1,
+          "top_values": [
+            [
+              "track_metadata.additional_info.duration_played_ms",
+              12637
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "album_source",
+          "rows": 1461927,
+          "null_rows": 72685,
+          "empty_rows": 0,
+          "non_empty_rows": 1389242,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "album",
+              1386224
+            ],
+            [
+              "track_metadata.additional_info.release_name",
+              3018
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client",
+          "rows": 1461927,
+          "null_rows": 48295,
+          "empty_rows": 0,
+          "non_empty_rows": 1413632,
+          "distinct_values": 21,
+          "top_values": [
+            [
+              "ListenBrainz lastfm importer v2",
+              847917
+            ],
+            [
+              "Spotify Extended Streaming History Importer",
+              420349
+            ],
+            [
+              "Audioscrobbler Archive Importer",
+              40274
+            ],
+            [
+              "Libre.fm Archive Importer",
+              19513
+            ],
+            [
+              "ListenBrainz Archive Importer",
+              15613
+            ],
+            [
+              "AppleMusicHistoryMac",
+              12637
+            ],
+            [
+              "true-scrobble",
+              12316
+            ],
+            [
+              "lastfm-to-listenbrainz-script",
+              9813
+            ],
+            [
+              "maloja-backfill",
+              9220
+            ],
+            [
+              "takeout-backfill",
+              6037
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client_source",
+          "rows": 1461927,
+          "null_rows": 48295,
+          "empty_rows": 0,
+          "non_empty_rows": 1413632,
+          "distinct_values": 1,
+          "top_values": [
+            [
+              "track_metadata.additional_info.submission_client",
+              1413632
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service",
+          "rows": 1461927,
+          "null_rows": 980972,
+          "empty_rows": 0,
+          "non_empty_rows": 480955,
+          "distinct_values": 7,
+          "top_values": [
+            [
+              "spotify",
+              428160
+            ],
+            [
+              "libre.fm",
+              19513
+            ],
+            [
+              "apple music",
+              16192
+            ],
+            [
+              "last.fm",
+              9830
+            ],
+            [
+              "youtube music",
+              4251
+            ],
+            [
+              "deezer",
+              3001
+            ],
+            [
+              "youtube",
+              8
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service_source",
+          "rows": 1461927,
+          "null_rows": 980972,
+          "empty_rows": 0,
+          "non_empty_rows": 480955,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "track_metadata.additional_info.music_service",
+              477287
+            ],
+            [
+              "track_metadata.additional_info.music_service_name",
+              3668
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "spotify_reference",
+          "rows": 1461927,
+          "null_rows": 1451195,
+          "empty_rows": 0,
+          "non_empty_rows": 10732,
+          "distinct_values": null,
+          "top_values": [],
+          "method": "coverage_only"
+        }
+      ],
+      "genre": {
+        "field": "genre",
+        "rows": 1461927,
+        "null_rows": 1461927,
+        "empty_rows": 0,
+        "non_empty_rows": 0,
+        "distinct_values": 0,
+        "top_values": [],
+        "method": "exact_value_counts"
+      },
+      "tags": {
+        "field": "tags",
+        "rows": 1461927,
+        "null_rows": 1461927,
+        "empty_rows": 0,
+        "non_empty_rows": 0,
+        "element_count": 0,
+        "null_elements": 0,
+        "empty_elements": 0,
+        "distinct_values": 0,
+        "top_values": [],
+        "method": "exact_value_counts"
+      },
+      "duplicates": [
+        {
+          "key": "user_id+recording_msid+timestamp",
+          "scope": "file",
+          "rows": 1461927,
+          "rows_with_key": 1461927,
+          "rows_without_key": 0,
+          "distinct_keys": 1461927,
+          "groups_with_multiple": 0,
+          "excess_events": 0,
+          "max_group": 1,
+          "method": "exact_64bit_hash"
+        },
+        {
+          "key": "user_id+timestamp+title+artist",
+          "scope": "file",
+          "rows": 1461927,
+          "rows_with_key": 1461927,
+          "rows_without_key": 0,
+          "distinct_keys": 1461677,
+          "groups_with_multiple": 250,
+          "excess_events": 250,
+          "max_group": 2,
+          "method": "exact_64bit_hash_normalized_metadata"
+        }
+      ]
+    },
+    {
+      "name": "listenbrainz_2025_prepared.parquet",
+      "nominal_year": 2025,
+      "rows": 1500880,
+      "flags": [
+        {
+          "name": "possible_duplicate_event",
+          "rows": 1500880,
+          "true_rows": 0,
+          "false_rows": 1500880,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict",
+          "rows": 1500880,
+          "true_rows": 0,
+          "false_rows": 1500880,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "rows": 1500880,
+          "true_rows": 0,
+          "false_rows": 1500880,
+          "null_rows": 0
+        },
+        {
+          "name": "music_service_conflict",
+          "rows": 1500880,
+          "true_rows": 0,
+          "false_rows": 1500880,
+          "null_rows": 0
+        },
+        {
+          "name": "timestamp_issue",
+          "rows": 1500880,
+          "true_rows": 0,
+          "false_rows": 1500880,
+          "null_rows": 0
+        },
+        {
+          "name": "user_id_issue",
+          "rows": 1500880,
+          "true_rows": 0,
+          "false_rows": 1500880,
+          "null_rows": 0
+        },
+        {
+          "name": "recording_id_issue",
+          "rows": 1500880,
+          "true_rows": 0,
+          "false_rows": 1500880,
+          "null_rows": 0
+        }
+      ],
+      "duration": {
+        "field": "duration_ms",
+        "rows": 1500880,
+        "null_rows": 1090946,
+        "non_null_rows": 409934,
+        "zero_or_negative_rows": 0,
+        "min_value": 2866.0,
+        "max_value": 5750870.0,
+        "mean_value": 229873.47449589445,
+        "quantiles": {
+          "p50": 215906.0,
+          "p90": 335508.7000000002,
+          "p99": 560586.0
+        },
+        "thresholds": {
+          "under_1s": 0,
+          "over_1h": 44,
+          "over_6h": 0,
+          "over_24h": 0
+        },
+        "sample_rows": 102480,
+        "sample_fraction": 0.06827994243377218,
+        "method": "systematic_sample"
+      },
+      "played": {
+        "field": "played_ms",
+        "rows": 1500880,
+        "null_rows": 1481642,
+        "positive_rows": 19238,
+        "zero_or_negative_rows": 0,
+        "rows_with_duration": 19238,
+        "over_duration_rows": 3615,
+        "over_1_5x_duration_rows": 48,
+        "over_2x_duration_rows": 36,
+        "over_10x_duration_rows": 3,
+        "over_24h_rows": 0,
+        "min_value": 8078.0,
+        "max_value": 10836031.0,
+        "mean_value": 179416.70033267493,
+        "quantiles": {
+          "p50": 172320.5,
+          "p90": 267677.6,
+          "p99": 410459.0
+        },
+        "sample_rows": 19238,
+        "sample_fraction": 0.012817813549384362,
+        "method": "exact_values"
+      },
+      "provenance": [
+        {
+          "field": "duration_source",
+          "rows": 1500880,
+          "null_rows": 1090946,
+          "empty_rows": 0,
+          "non_empty_rows": 409934,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "duration_ms",
+              392544
+            ],
+            [
+              "track_metadata.additional_info.duration",
+              17390
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "played_source",
+          "rows": 1500880,
+          "null_rows": 1481642,
+          "empty_rows": 0,
+          "non_empty_rows": 19238,
+          "distinct_values": 1,
+          "top_values": [
+            [
+              "track_metadata.additional_info.duration_played_ms",
+              19238
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "album_source",
+          "rows": 1500880,
+          "null_rows": 84272,
+          "empty_rows": 0,
+          "non_empty_rows": 1416608,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "album",
+              1412424
+            ],
+            [
+              "track_metadata.additional_info.release_name",
+              4184
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client",
+          "rows": 1500880,
+          "null_rows": 108196,
+          "empty_rows": 0,
+          "non_empty_rows": 1392684,
+          "distinct_values": 23,
+          "top_values": [
+            [
+              "ListenBrainz lastfm importer v2",
+              839821
+            ],
+            [
+              "Spotify Extended Streaming History Importer",
+              365913
+            ],
+            [
+              "Audioscrobbler Archive Importer",
+              65650
+            ],
+            [
+              "Libre.fm Archive Importer",
+              19240
+            ],
+            [
+              "AppleMusicHistoryMac",
+              19238
+            ],
+            [
+              "maloja-backfill",
+              15762
+            ],
+            [
+              "ListenBrainz Archive Importer",
+              11870
+            ],
+            [
+              "true-scrobble",
+              11628
+            ],
+            [
+              "PanoScrobbler Archive Importer",
+              11265
+            ],
+            [
+              "lastfm-to-listenbrainz-script",
+              9068
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client_source",
+          "rows": 1500880,
+          "null_rows": 108196,
+          "empty_rows": 0,
+          "non_empty_rows": 1392684,
+          "distinct_values": 1,
+          "top_values": [
+            [
+              "track_metadata.additional_info.submission_client",
+              1392684
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service",
+          "rows": 1500880,
+          "null_rows": 1073400,
+          "empty_rows": 0,
+          "non_empty_rows": 427480,
+          "distinct_values": 7,
+          "top_values": [
+            [
+              "spotify",
+              372617
+            ],
+            [
+              "apple music",
+              21100
+            ],
+            [
+              "libre.fm",
+              19240
+            ],
+            [
+              "last.fm",
+              9164
+            ],
+            [
+              "youtube music",
+              3559
+            ],
+            [
+              "deezer",
+              1797
+            ],
+            [
+              "youtube",
+              3
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service_source",
+          "rows": 1500880,
+          "null_rows": 1073400,
+          "empty_rows": 0,
+          "non_empty_rows": 427480,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "track_metadata.additional_info.music_service",
+              425588
+            ],
+            [
+              "track_metadata.additional_info.music_service_name",
+              1892
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "spotify_reference",
+          "rows": 1500880,
+          "null_rows": 1490009,
+          "empty_rows": 0,
+          "non_empty_rows": 10871,
+          "distinct_values": null,
+          "top_values": [],
+          "method": "coverage_only"
+        }
+      ],
+      "genre": {
+        "field": "genre",
+        "rows": 1500880,
+        "null_rows": 1500880,
+        "empty_rows": 0,
+        "non_empty_rows": 0,
+        "distinct_values": 0,
+        "top_values": [],
+        "method": "exact_value_counts"
+      },
+      "tags": {
+        "field": "tags",
+        "rows": 1500880,
+        "null_rows": 1500880,
+        "empty_rows": 0,
+        "non_empty_rows": 0,
+        "element_count": 0,
+        "null_elements": 0,
+        "empty_elements": 0,
+        "distinct_values": 0,
+        "top_values": [],
+        "method": "exact_value_counts"
+      },
+      "duplicates": [
+        {
+          "key": "user_id+recording_msid+timestamp",
+          "scope": "file",
+          "rows": 1500880,
+          "rows_with_key": 1500880,
+          "rows_without_key": 0,
+          "distinct_keys": 1500880,
+          "groups_with_multiple": 0,
+          "excess_events": 0,
+          "max_group": 1,
+          "method": "exact_64bit_hash"
+        },
+        {
+          "key": "user_id+timestamp+title+artist",
+          "scope": "file",
+          "rows": 1500880,
+          "rows_with_key": 1500880,
+          "rows_without_key": 0,
+          "distinct_keys": 1500842,
+          "groups_with_multiple": 38,
+          "excess_events": 38,
+          "max_group": 2,
+          "method": "exact_64bit_hash_normalized_metadata"
+        }
+      ]
+    },
+    {
+      "name": "listenbrainz_2026_prepared.parquet",
+      "nominal_year": 2026,
+      "rows": 2810946,
+      "flags": [
+        {
+          "name": "possible_duplicate_event",
+          "rows": 2810946,
+          "true_rows": 0,
+          "false_rows": 2810946,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict",
+          "rows": 2810946,
+          "true_rows": 9,
+          "false_rows": 2810937,
+          "null_rows": 0
+        },
+        {
+          "name": "album_conflict_title_mismatch",
+          "rows": 2810946,
+          "true_rows": 4,
+          "false_rows": 2810942,
+          "null_rows": 0
+        },
+        {
+          "name": "music_service_conflict",
+          "rows": 2810946,
+          "true_rows": 6,
+          "false_rows": 2810940,
+          "null_rows": 0
+        },
+        {
+          "name": "timestamp_issue",
+          "rows": 2810946,
+          "true_rows": 0,
+          "false_rows": 2810946,
+          "null_rows": 0
+        },
+        {
+          "name": "user_id_issue",
+          "rows": 2810946,
+          "true_rows": 0,
+          "false_rows": 2810946,
+          "null_rows": 0
+        },
+        {
+          "name": "recording_id_issue",
+          "rows": 2810946,
+          "true_rows": 0,
+          "false_rows": 2810946,
+          "null_rows": 0
+        }
+      ],
+      "duration": {
+        "field": "duration_ms",
+        "rows": 2810946,
+        "null_rows": 1534938,
+        "non_null_rows": 1276008,
+        "zero_or_negative_rows": 0,
+        "min_value": 1.0,
+        "max_value": 1730455161.0,
+        "mean_value": 225931.79858041642,
+        "quantiles": {
+          "p50": 202760.0,
+          "p90": 313000.0,
+          "p99": 580002.8799999999
+        },
+        "thresholds": {
+          "under_1s": 3,
+          "over_1h": 744,
+          "over_6h": 73,
+          "over_24h": 2
+        },
+        "sample_rows": 212695,
+        "sample_fraction": 0.07566669726134903,
+        "method": "systematic_sample"
+      },
+      "played": {
+        "field": "played_ms",
+        "rows": 2810946,
+        "null_rows": 2763904,
+        "positive_rows": 47042,
+        "zero_or_negative_rows": 0,
+        "rows_with_duration": 47026,
+        "over_duration_rows": 6635,
+        "over_1_5x_duration_rows": 486,
+        "over_2x_duration_rows": 418,
+        "over_10x_duration_rows": 249,
+        "over_24h_rows": 2,
+        "min_value": 3000.0,
+        "max_value": 148261322.0,
+        "mean_value": 376228.86835168576,
+        "quantiles": {
+          "p50": 192000.0,
+          "p90": 300000.0,
+          "p99": 691589.9999999965
+        },
+        "sample_rows": 47042,
+        "sample_fraction": 0.0167352912507035,
+        "method": "exact_values"
+      },
+      "provenance": [
+        {
+          "field": "duration_source",
+          "rows": 2810946,
+          "null_rows": 1534938,
+          "empty_rows": 0,
+          "non_empty_rows": 1276008,
+          "distinct_values": 4,
+          "top_values": [
+            [
+              "duration_ms",
+              1156167
+            ],
+            [
+              "track_metadata.additional_info.duration",
+              119748
+            ],
+            [
+              "track_metadata.duration_ms",
+              88
+            ],
+            [
+              "track_metadata.addtional_info.duration_ms",
+              5
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "played_source",
+          "rows": 2810946,
+          "null_rows": 2763904,
+          "empty_rows": 0,
+          "non_empty_rows": 47042,
+          "distinct_values": 2,
+          "top_values": [
+            [
+              "track_metadata.additional_info.duration_played",
+              25599
+            ],
+            [
+              "track_metadata.additional_info.duration_played_ms",
+              21443
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "album_source",
+          "rows": 2810946,
+          "null_rows": 132651,
+          "empty_rows": 0,
+          "non_empty_rows": 2678295,
+          "distinct_values": 3,
+          "top_values": [
+            [
+              "album",
+              2674881
+            ],
+            [
+              "track_metadata.additional_info.release_name",
+              3368
+            ],
+            [
+              "track_metadata.album_name",
+              46
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client",
+          "rows": 2810946,
+          "null_rows": 111224,
+          "empty_rows": 0,
+          "non_empty_rows": 2699722,
+          "distinct_values": 534,
+          "top_values": [
+            [
+              "ListenBrainz lastfm importer v2",
+              1253271
+            ],
+            [
+              "listenbrainz",
+              332548
+            ],
+            [
+              "Spotify Extended Streaming History Importer",
+              288880
+            ],
+            [
+              "navidrome",
+              192191
+            ],
+            [
+              "Pano Scrobbler",
+              106805
+            ],
+            [
+              "ListenBrainz Android",
+              58514
+            ],
+            [
+              "Audioscrobbler Archive Importer",
+              56411
+            ],
+            [
+              "Web Scrobbler",
+              53881
+            ],
+            [
+              "ListenBrainz Archive Importer",
+              31500
+            ],
+            [
+              "Roon",
+              24247
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "submission_client_source",
+          "rows": 2810946,
+          "null_rows": 111224,
+          "empty_rows": 0,
+          "non_empty_rows": 2699722,
+          "distinct_values": 3,
+          "top_values": [
+            [
+              "track_metadata.additional_info.submission_client",
+              2699601
+            ],
+            [
+              "track_metadata.submission_client",
+              116
+            ],
+            [
+              "track_metadata.addtional_info.submission_client",
+              5
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service",
+          "rows": 2810946,
+          "null_rows": 2028290,
+          "empty_rows": 0,
+          "non_empty_rows": 782656,
+          "distinct_values": 109,
+          "top_values": [
+            [
+              "spotify",
+              651178
+            ],
+            [
+              "apple music",
+              26267
+            ],
+            [
+              "youtube music",
+              25618
+            ],
+            [
+              "libre.fm",
+              20629
+            ],
+            [
+              "last.fm",
+              17688
+            ],
+            [
+              "youtube",
+              10782
+            ],
+            [
+              "plex",
+              5332
+            ],
+            [
+              "navidrome",
+              4258
+            ],
+            [
+              "local files",
+              3701
+            ],
+            [
+              "tidal",
+              3119
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "music_service_source",
+          "rows": 2810946,
+          "null_rows": 2028290,
+          "empty_rows": 0,
+          "non_empty_rows": 782656,
+          "distinct_values": 3,
+          "top_values": [
+            [
+              "track_metadata.additional_info.music_service",
+              709365
+            ],
+            [
+              "track_metadata.additional_info.music_service_name",
+              73234
+            ],
+            [
+              "track_metadata.music_service",
+              57
+            ]
+          ],
+          "method": "exact_value_counts"
+        },
+        {
+          "field": "spotify_reference",
+          "rows": 2810946,
+          "null_rows": 2469843,
+          "empty_rows": 0,
+          "non_empty_rows": 341103,
+          "distinct_values": null,
+          "top_values": [],
+          "method": "coverage_only"
+        }
+      ],
+      "genre": {
+        "field": "genre",
+        "rows": 2810946,
+        "null_rows": 2810323,
+        "empty_rows": 0,
+        "non_empty_rows": 623,
+        "distinct_values": 107,
+        "top_values": [
+          [
+            "ambient / electronic / experimental / indie rock / pop",
+            46
+          ],
+          [
+            "chanson française",
+            44
+          ],
+          [
+            "alternative",
+            43
+          ],
+          [
+            "christmas / folk",
+            41
+          ],
+          [
+            "rock",
+            36
+          ],
+          [
+            "pop rock",
+            30
+          ],
+          [
+            "reggae",
+            30
+          ],
+          [
+            "jazz",
+            28
+          ],
+          [
+            "classical",
+            20
+          ],
+          [
+            "hip hop",
+            20
+          ]
+        ],
+        "method": "exact_value_counts"
+      },
+      "tags": {
+        "field": "tags",
+        "rows": 2810946,
+        "null_rows": 2806276,
+        "empty_rows": 0,
+        "non_empty_rows": 4670,
+        "element_count": 6798,
+        "null_elements": 0,
+        "empty_elements": 0,
+        "distinct_values": 581,
+        "top_values": [
+          [
+            "jungle",
+            738
+          ],
+          [
+            "pop",
+            527
+          ],
+          [
+            "rock",
+            405
+          ],
+          [
+            "electronic",
+            290
+          ],
+          [
+            "alternative rock",
+            171
+          ],
+          [
+            "pop rock",
+            137
+          ],
+          [
+            "hip-hop",
+            134
+          ],
+          [
+            "j-pop",
+            131
+          ],
+          [
+            "melodic death metal",
+            125
+          ],
+          [
+            "nu metal",
+            123
+          ]
+        ],
+        "method": "exact_value_counts"
+      },
+      "duplicates": [
+        {
+          "key": "user_id+recording_msid+timestamp",
+          "scope": "file",
+          "rows": 2810946,
+          "rows_with_key": 2810946,
+          "rows_without_key": 0,
+          "distinct_keys": 2810946,
+          "groups_with_multiple": 0,
+          "excess_events": 0,
+          "max_group": 1,
+          "method": "exact_64bit_hash"
+        },
+        {
+          "key": "user_id+timestamp+title+artist",
+          "scope": "file",
+          "rows": 2810946,
+          "rows_with_key": 2810946,
+          "rows_without_key": 0,
+          "distinct_keys": 2729103,
+          "groups_with_multiple": 80991,
+          "excess_events": 81843,
+          "max_group": 4,
+          "method": "exact_64bit_hash_normalized_metadata"
+        }
+      ]
+    }
+  ],
+  "global": {
+    "rows": 8095075,
+    "flags": [
+      {
+        "name": "possible_duplicate_event",
+        "rows": 8095075,
+        "true_rows": 0,
+        "false_rows": 8095075,
+        "null_rows": 0
+      },
+      {
+        "name": "album_conflict",
+        "rows": 8095075,
+        "true_rows": 9,
+        "false_rows": 8095066,
+        "null_rows": 0
+      },
+      {
+        "name": "album_conflict_title_mismatch",
+        "rows": 8095075,
+        "true_rows": 4,
+        "false_rows": 8095071,
+        "null_rows": 0
+      },
+      {
+        "name": "music_service_conflict",
+        "rows": 8095075,
+        "true_rows": 6,
+        "false_rows": 8095069,
+        "null_rows": 0
+      },
+      {
+        "name": "timestamp_issue",
+        "rows": 8095075,
+        "true_rows": 0,
+        "false_rows": 8095075,
+        "null_rows": 0
+      },
+      {
+        "name": "user_id_issue",
+        "rows": 8095075,
+        "true_rows": 0,
+        "false_rows": 8095075,
+        "null_rows": 0
+      },
+      {
+        "name": "recording_id_issue",
+        "rows": 8095075,
+        "true_rows": 0,
+        "false_rows": 8095075,
+        "null_rows": 0
+      }
+    ],
+    "duration": {
+      "field": "duration_ms",
+      "rows": 8095075,
+      "null_rows": 5155598,
+      "non_null_rows": 2939477,
+      "zero_or_negative_rows": 0,
+      "min_value": 1.0,
+      "max_value": 1730455161.0,
+      "mean_value": 226204.61805790622,
+      "quantiles": {
+        "p50": 210496.0,
+        "p90": 324056.4000000005,
+        "p99": 560586.0
+      },
+      "thresholds": {
+        "under_1s": 3,
+        "over_1h": 824,
+        "over_6h": 73,
+        "over_24h": 2
+      },
+      "sample_rows": 733009,
+      "sample_fraction": 0.0905499949043091,
+      "method": "pooled_systematic_sample"
+    },
+    "played": {
+      "field": "played_ms",
+      "rows": 8095075,
+      "null_rows": 8005673,
+      "positive_rows": 89402,
+      "zero_or_negative_rows": 0,
+      "rows_with_duration": 89386,
+      "over_duration_rows": 11518,
+      "over_1_5x_duration_rows": 534,
+      "over_2x_duration_rows": 454,
+      "over_10x_duration_rows": 252,
+      "over_24h_rows": 2,
+      "min_value": 3000.0,
+      "max_value": 148261322.0,
+      "mean_value": 286605.1181293483,
+      "quantiles": {
+        "p50": 185373.0,
+        "p90": 287000.0,
+        "p99": 528990.0000000052
+      },
+      "sample_rows": 89402,
+      "sample_fraction": 0.011043998974685226,
+      "method": "exact_values"
+    },
+    "provenance": [
+      {
+        "field": "duration_source",
+        "rows": 8095075,
+        "null_rows": 5155598,
+        "empty_rows": 0,
+        "non_empty_rows": 2939477,
+        "distinct_values": 4,
+        "top_values": [
+          [
+            "duration_ms",
+            2760574
+          ],
+          [
+            "track_metadata.additional_info.duration",
+            178810
+          ],
+          [
+            "track_metadata.duration_ms",
+            88
+          ],
+          [
+            "track_metadata.addtional_info.duration_ms",
+            5
+          ]
+        ],
+        "method": "exact_value_counts"
+      },
+      {
+        "field": "played_source",
+        "rows": 8095075,
+        "null_rows": 8005673,
+        "empty_rows": 0,
+        "non_empty_rows": 89402,
+        "distinct_values": 2,
+        "top_values": [
+          [
+            "track_metadata.additional_info.duration_played_ms",
+            63803
+          ],
+          [
+            "track_metadata.additional_info.duration_played",
+            25599
+          ]
+        ],
+        "method": "exact_value_counts"
+      },
+      {
+        "field": "album_source",
+        "rows": 8095075,
+        "null_rows": 417835,
+        "empty_rows": 0,
+        "non_empty_rows": 7677240,
+        "distinct_values": 3,
+        "top_values": [
+          [
+            "album",
+            7659178
+          ],
+          [
+            "track_metadata.additional_info.release_name",
+            18016
+          ],
+          [
+            "track_metadata.album_name",
+            46
+          ]
+        ],
+        "method": "exact_value_counts"
+      },
+      {
+        "field": "submission_client",
+        "rows": 8095075,
+        "null_rows": 386431,
+        "empty_rows": 0,
+        "non_empty_rows": 7708644,
+        "distinct_values": 535,
+        "top_values": [
+          [
+            "ListenBrainz lastfm importer v2",
+            4229158
+          ],
+          [
+            "Spotify Extended Streaming History Importer",
+            1818838
+          ],
+          [
+            "listenbrainz",
+            332548
+          ],
+          [
+            "navidrome",
+            192191
+          ],
+          [
+            "Audioscrobbler Archive Importer",
+            166898
+          ],
+          [
+            "Pano Scrobbler",
+            107269
+          ],
+          [
+            "ListenBrainz Archive Importer",
+            91897
+          ],
+          [
+            "Libre.fm Archive Importer",
+            90121
+          ],
+          [
+            "maloja-backfill",
+            64046
+          ],
+          [
+            "AppleMusicHistoryMac",
+            63688
+          ]
+        ],
+        "method": "exact_value_counts"
+      },
+      {
+        "field": "submission_client_source",
+        "rows": 8095075,
+        "null_rows": 386431,
+        "empty_rows": 0,
+        "non_empty_rows": 7708644,
+        "distinct_values": 3,
+        "top_values": [
+          [
+            "track_metadata.additional_info.submission_client",
+            7708523
+          ],
+          [
+            "track_metadata.submission_client",
+            116
+          ],
+          [
+            "track_metadata.addtional_info.submission_client",
+            5
+          ]
+        ],
+        "method": "exact_value_counts"
+      },
+      {
+        "field": "music_service",
+        "rows": 8095075,
+        "null_rows": 5586480,
+        "empty_rows": 0,
+        "non_empty_rows": 2508595,
+        "distinct_values": 109,
+        "top_values": [
+          [
+            "spotify",
+            2206471
+          ],
+          [
+            "libre.fm",
+            90121
+          ],
+          [
+            "apple music",
+            81346
+          ],
+          [
+            "last.fm",
+            40078
+          ],
+          [
+            "youtube music",
+            36792
+          ],
+          [
+            "deezer",
+            13553
+          ],
+          [
+            "youtube",
+            10832
+          ],
+          [
+            "plex",
+            5332
+          ],
+          [
+            "navidrome",
+            4258
+          ],
+          [
+            "local files",
+            3701
+          ]
+        ],
+        "method": "exact_value_counts"
+      },
+      {
+        "field": "music_service_source",
+        "rows": 8095075,
+        "null_rows": 5586480,
+        "empty_rows": 0,
+        "non_empty_rows": 2508595,
+        "distinct_values": 3,
+        "top_values": [
+          [
+            "track_metadata.additional_info.music_service",
+            2419036
+          ],
+          [
+            "track_metadata.additional_info.music_service_name",
+            89502
+          ],
+          [
+            "track_metadata.music_service",
+            57
+          ]
+        ],
+        "method": "exact_value_counts"
+      },
+      {
+        "field": "spotify_reference",
+        "rows": 8095075,
+        "null_rows": 7714074,
+        "empty_rows": 0,
+        "non_empty_rows": 381001,
+        "distinct_values": null,
+        "top_values": [],
+        "method": "coverage_only"
+      }
+    ],
+    "genre": {
+      "field": "genre",
+      "rows": 8095075,
+      "null_rows": 8094452,
+      "empty_rows": 0,
+      "non_empty_rows": 623,
+      "distinct_values": 107,
+      "top_values": [
+        [
+          "ambient / electronic / experimental / indie rock / pop",
+          46
+        ],
+        [
+          "chanson française",
+          44
+        ],
+        [
+          "alternative",
+          43
+        ],
+        [
+          "christmas / folk",
+          41
+        ],
+        [
+          "rock",
+          36
+        ],
+        [
+          "pop rock",
+          30
+        ],
+        [
+          "reggae",
+          30
+        ],
+        [
+          "jazz",
+          28
+        ],
+        [
+          "classical",
+          20
+        ],
+        [
+          "hip hop",
+          20
+        ]
+      ],
+      "method": "exact_value_counts"
+    },
+    "tags": {
+      "field": "tags",
+      "rows": 8095075,
+      "null_rows": 8090405,
+      "empty_rows": 0,
+      "non_empty_rows": 4670,
+      "element_count": 6798,
+      "null_elements": 0,
+      "empty_elements": 0,
+      "distinct_values": 581,
+      "top_values": [
+        [
+          "jungle",
+          738
+        ],
+        [
+          "pop",
+          527
+        ],
+        [
+          "rock",
+          405
+        ],
+        [
+          "electronic",
+          290
+        ],
+        [
+          "alternative rock",
+          171
+        ],
+        [
+          "pop rock",
+          137
+        ],
+        [
+          "hip-hop",
+          134
+        ],
+        [
+          "j-pop",
+          131
+        ],
+        [
+          "melodic death metal",
+          125
+        ],
+        [
+          "nu metal",
+          123
+        ]
+      ],
+      "method": "exact_value_counts"
+    },
+    "duplicates": [
+      {
+        "key": "user_id+recording_msid+timestamp",
+        "scope": "global",
+        "rows": 8095075,
+        "rows_with_key": 8095075,
+        "rows_without_key": 0,
+        "distinct_keys": 8095075,
+        "groups_with_multiple": 0,
+        "excess_events": 0,
+        "max_group": 1,
+        "method": "exact_64bit_hash"
+      },
+      {
+        "key": "user_id+timestamp+title+artist",
+        "scope": "global",
+        "rows": 8095075,
+        "rows_with_key": 8095075,
+        "rows_without_key": 0,
+        "distinct_keys": 8012075,
+        "groups_with_multiple": 82148,
+        "excess_events": 83000,
+        "max_group": 4,
+        "method": "exact_64bit_hash_normalized_metadata"
+      }
+    ],
+    "checks": {
+      "rows_reconcile": true,
+      "flag_partitions_valid": true,
+      "duration_partition_valid": true,
+      "played_partition_valid": true,
+      "played_duration_subset_valid": true,
+      "provenance_partitions_valid": true,
+      "genre_partition_valid": true,
+      "tags_partition_valid": true,
+      "duplicate_keys_reconcile": true
+    }
+  },
+  "limitations": [
+    "This is a raw Phase 02 audit; no cleaning, duplicate removal or split was applied.",
+    "Duplicate flags are reported as stored; a false flag does not prove an event is unique.",
+    "Duplicate candidates use exact 64-bit hashes of user/time/recording or normalized user/time/title/artist keys; collision risk is negligible but not zero.",
+    "Repeated listens at different timestamps are not duplicates and are retained for the Phase 03 policy decision.",
+    "Duration and played quantiles come from a deterministic systematic sample; counts and thresholds are exact.",
+    "Played-to-duration comparisons use only rows where both values are present.",
+    "`spotify_reference` is coverage-only; its high-cardinality values are not materialised.",
+    "Genre and tag coverage are exact value counts; tag elements count flattened list values.",
+    "No usernames, raw listener histories or host paths are included."
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "burst_profile": {
+    "burst": {
+      "client_group_rows": {
+        "Last.fm": 419663,
+        "Spotify": 41,
+        "missing": 51147,
+        "other": 906671
+      },
+      "direct_items": 809687,
+      "events_from_top_1pct_listeners": 223232,
+      "listeners": 27900,
+      "observed_mbid_rows": 149262,
+      "rows": 1377522,
+      "service_group_rows": {
+        "Last.fm": 1265,
+        "Spotify": 347900,
+        "missing": 968697,
+        "other": 59660
+      }
+    },
+    "largest_equal_second_group": 50,
+    "rest_of_utc_year": {
+      "client_group_rows": {
+        "Last.fm": 850558,
+        "Spotify": 4155,
+        "Spotify Extended": 289262,
+        "missing": 60077,
+        "other": 229372
+      },
+      "direct_items": 450810,
+      "events_from_top_1pct_listeners": 1205280,
+      "listeners": 7194,
+      "observed_mbid_rows": 43407,
+      "rows": 1433424,
+      "service_group_rows": {
+        "Last.fm": 16423,
+        "Spotify": 303279,
+        "missing": 1059593,
+        "other": 54129
+      }
+    },
+    "rows_by_utc_hour": [
+      60250,
+      55636,
+      53237,
+      50322,
+      48655,
+      46588,
+      46569,
+      47563,
+      50359,
+      54468,
+      58969,
+      60325,
+      60950,
+      62785,
+      66168,
+      70295,
+      72138,
+      72087,
+      70465,
+      68566,
+      66822,
+      54792,
+      47428,
+      32085
+    ]
+  },
+  "burst_utc_day": "2026-11-29",
+  "calendar_holdout_days": 14,
+  "candidates": [
+    {
+      "ambiguous_training_msids": 226,
+      "candidate": "row_based",
+      "cutoffs_provisional": {
+        "test_start_utc": "2026-11-29T10:55:21+00:00",
+        "validation_start_utc": "2026-10-15T22:32:36+00:00"
+      },
+      "fit_aliases": 24669,
+      "test": {
+        "alias_added_catalog_rows": 829,
+        "aliased_rows": 11370,
+        "burst_rows": 809498,
+        "cold_items": 464047,
+        "cold_listeners": 23339,
+        "evaluation_support": {
+          "train_catalog_positive_rows": 174954,
+          "warm_listener_catalog_positive_rows": 1422,
+          "warm_listener_novel_catalog_positive_rows": 413,
+          "warm_listeners_with_catalog_positive": 88,
+          "warm_listeners_with_novel_catalog_positive": 65
+        },
+        "evaluation_support_outside_burst": {
+          "train_catalog_positive_rows": 0,
+          "warm_listener_catalog_positive_rows": 0,
+          "warm_listener_novel_catalog_positive_rows": 0,
+          "warm_listeners_with_catalog_positive": 0,
+          "warm_listeners_with_novel_catalog_positive": 0
+        },
+        "interaction_cohorts": {
+          "cold_listener_cold_item": 631883,
+          "cold_listener_warm_item": 173532,
+          "warm_listener_cold_item": 2667,
+          "warm_listener_warm_item": 1422
+        },
+        "items": 530682,
+        "listeners": 23466,
+        "rows": 809504,
+        "rows_outside_burst": 6,
+        "warm_items": 66635,
+        "warm_listeners": 127
+      },
+      "train": {
+        "items": 1356371,
+        "listeners": 176,
+        "pairs": 1614384,
+        "rows": 6476059
+      },
+      "validation": {
+        "alias_added_catalog_rows": 953,
+        "aliased_rows": 15898,
+        "burst_rows": 568024,
+        "cold_items": 359077,
+        "cold_listeners": 19782,
+        "evaluation_support": {
+          "train_catalog_positive_rows": 284499,
+          "warm_listener_catalog_positive_rows": 120097,
+          "warm_listener_novel_catalog_positive_rows": 16510,
+          "warm_listeners_with_catalog_positive": 153,
+          "warm_listeners_with_novel_catalog_positive": 140
+        },
+        "evaluation_support_outside_burst": {
+          "train_catalog_positive_rows": 135942,
+          "warm_listener_catalog_positive_rows": 118996,
+          "warm_listener_novel_catalog_positive_rows": 16236,
+          "warm_listeners_with_catalog_positive": 149,
+          "warm_listeners_with_novel_catalog_positive": 135
+        },
+        "interaction_cohorts": {
+          "cold_listener_cold_item": 469749,
+          "cold_listener_warm_item": 164402,
+          "warm_listener_cold_item": 55264,
+          "warm_listener_warm_item": 120097
+        },
+        "items": 460946,
+        "listeners": 19942,
+        "rows": 809512,
+        "rows_outside_burst": 241488,
+        "warm_items": 101869,
+        "warm_listeners": 160
+      }
+    },
+    {
+      "ambiguous_training_msids": 233,
+      "candidate": "calendar_window",
+      "cutoffs_provisional": {
+        "test_start_utc": "2026-11-17T00:00:00+00:00",
+        "validation_start_utc": "2026-11-03T00:00:00+00:00"
+      },
+      "fit_aliases": 25139,
+      "test": {
+        "alias_added_catalog_rows": 1704,
+        "aliased_rows": 23068,
+        "burst_rows": 1377522,
+        "cold_items": 749005,
+        "cold_listeners": 28268,
+        "evaluation_support": {
+          "train_catalog_positive_rows": 374198,
+          "warm_listener_catalog_positive_rows": 34215,
+          "warm_listener_novel_catalog_positive_rows": 5167,
+          "warm_listeners_with_catalog_positive": 162,
+          "warm_listeners_with_novel_catalog_positive": 141
+        },
+        "evaluation_support_outside_burst": {
+          "train_catalog_positive_rows": 47260,
+          "warm_listener_catalog_positive_rows": 31444,
+          "warm_listener_novel_catalog_positive_rows": 4474,
+          "warm_listeners_with_catalog_positive": 145,
+          "warm_listeners_with_novel_catalog_positive": 123
+        },
+        "interaction_cohorts": {
+          "cold_listener_cold_item": 1090716,
+          "cold_listener_warm_item": 339983,
+          "warm_listener_cold_item": 20166,
+          "warm_listener_warm_item": 34215
+        },
+        "items": 863364,
+        "listeners": 28444,
+        "rows": 1485080,
+        "rows_outside_burst": 107558,
+        "warm_items": 114359,
+        "warm_listeners": 176
+      },
+      "train": {
+        "items": 1369130,
+        "listeners": 188,
+        "pairs": 1630714,
+        "rows": 6549970
+      },
+      "validation": {
+        "alias_added_catalog_rows": 33,
+        "aliased_rows": 1835,
+        "burst_rows": 0,
+        "cold_items": 11820,
+        "cold_listeners": 32,
+        "evaluation_support": {
+          "train_catalog_positive_rows": 42246,
+          "warm_listener_catalog_positive_rows": 41877,
+          "warm_listener_novel_catalog_positive_rows": 5159,
+          "warm_listeners_with_catalog_positive": 134,
+          "warm_listeners_with_novel_catalog_positive": 109
+        },
+        "evaluation_support_outside_burst": {
+          "train_catalog_positive_rows": 42246,
+          "warm_listener_catalog_positive_rows": 41877,
+          "warm_listener_novel_catalog_positive_rows": 5159,
+          "warm_listeners_with_catalog_positive": 134,
+          "warm_listeners_with_novel_catalog_positive": 109
+        },
+        "interaction_cohorts": {
+          "cold_listener_cold_item": 1762,
+          "cold_listener_warm_item": 369,
+          "warm_listener_cold_item": 16017,
+          "warm_listener_warm_item": 41877
+        },
+        "items": 36019,
+        "listeners": 170,
+        "rows": 60025,
+        "rows_outside_burst": 60025,
+        "warm_items": 24199,
+        "warm_listeners": 138
+      }
+    }
+  ],
+  "identity_manifest_sha256": "68dfe4eb8d5cfa7e767674e666dbcfcf2126a85005fe33dad95152b1dbc0fc4f",
+  "phase02_burst_rows": 1377522,
+  "row_reconciliation": {
+    "excluded": 0,
+    "exclusions_by_reason": {},
+    "input": 8095075,
+    "retained": 8095075
+  },
+  "source_checksums_match": true,
+  "status": "provisional_owner_review"
+}

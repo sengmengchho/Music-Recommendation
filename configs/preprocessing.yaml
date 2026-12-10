@@ -1,0 +1,6 @@
+version: 1
+# Authoritative source paths, batch size and row-ratio baseline come from data.yaml.
+private_directory: "~/.local/share/music_recommendation/phase03"
+comparison:
+  burst_utc_day: "2026-11-29"
+  calendar_holdout_days: 14

@@ -1,0 +1,554 @@
+{
+  "report_version": "1.0",
+  "generated_at_utc": "2026-12-09T01:32:17+00:00",
+  "source_dir": "data/raw",
+  "files": [
+    {
+      "name": "listenbrainz_2022_prepared.parquet",
+      "nominal_year": 2022,
+      "rows": 1060932,
+      "timestamp_min": 1640995283,
+      "timestamp_max": 1672531199,
+      "timestamp_min_utc": "2022-01-01T00:01:23+00:00",
+      "timestamp_max_utc": "2022-12-31T23:59:59+00:00",
+      "timestamp_utc_min": "2022-01-01T00:01:23+00:00",
+      "timestamp_utc_max": "2022-12-31T23:59:59+00:00",
+      "timestamp_utc_type": "timestamp[ms, tz=UTC]",
+      "null_timestamp": 0,
+      "null_timestamp_utc": 0,
+      "invalid_timestamp": 0,
+      "invalid_timestamp_utc": 0,
+      "timestamp_issue_true": 0,
+      "timestamp_utc_mismatch": 0,
+      "mismatch_with_issue_true": 0,
+      "mismatch_with_issue_false": 0,
+      "issue_true_without_mismatch": 0,
+      "year_mismatch_rows": 0,
+      "rows_by_utc_year": {
+        "2022": 1060932
+      },
+      "rows_by_utc_month": {
+        "1": 93100,
+        "2": 81952,
+        "3": 79447,
+        "4": 78175,
+        "5": 78748,
+        "6": 79903,
+        "7": 90899,
+        "8": 93681,
+        "9": 88882,
+        "10": 95083,
+        "11": 101544,
+        "12": 99518
+      },
+      "top_days": [
+        [
+          "2022-12-02",
+          4193
+        ],
+        [
+          "2022-11-30",
+          4099
+        ],
+        [
+          "2022-12-01",
+          3955
+        ],
+        [
+          "2022-10-05",
+          3944
+        ],
+        [
+          "2022-12-07",
+          3890
+        ],
+        [
+          "2022-12-20",
+          3869
+        ],
+        [
+          "2022-01-25",
+          3849
+        ],
+        [
+          "2022-09-01",
+          3807
+        ],
+        [
+          "2022-11-28",
+          3779
+        ],
+        [
+          "2022-01-28",
+          3777
+        ]
+      ],
+      "unique_timestamps": 1011582
+    },
+    {
+      "name": "listenbrainz_2023_prepared.parquet",
+      "nominal_year": 2023,
+      "rows": 1260390,
+      "timestamp_min": 1672531225,
+      "timestamp_max": 1704067179,
+      "timestamp_min_utc": "2023-01-01T00:00:25+00:00",
+      "timestamp_max_utc": "2023-12-31T23:59:39+00:00",
+      "timestamp_utc_min": "2023-01-01T00:00:25+00:00",
+      "timestamp_utc_max": "2023-12-31T23:59:39+00:00",
+      "timestamp_utc_type": "timestamp[ms, tz=UTC]",
+      "null_timestamp": 0,
+      "null_timestamp_utc": 0,
+      "invalid_timestamp": 0,
+      "invalid_timestamp_utc": 0,
+      "timestamp_issue_true": 0,
+      "timestamp_utc_mismatch": 0,
+      "mismatch_with_issue_true": 0,
+      "mismatch_with_issue_false": 0,
+      "issue_true_without_mismatch": 0,
+      "year_mismatch_rows": 0,
+      "rows_by_utc_year": {
+        "2023": 1260390
+      },
+      "rows_by_utc_month": {
+        "1": 103769,
+        "2": 95674,
+        "3": 100059,
+        "4": 100863,
+        "5": 101076,
+        "6": 94178,
+        "7": 102278,
+        "8": 106110,
+        "9": 97660,
+        "10": 119367,
+        "11": 121665,
+        "12": 117691
+      },
+      "top_days": [
+        [
+          "2023-11-17",
+          4816
+        ],
+        [
+          "2023-11-16",
+          4781
+        ],
+        [
+          "2023-11-15",
+          4720
+        ],
+        [
+          "2023-12-19",
+          4715
+        ],
+        [
+          "2023-11-28",
+          4668
+        ],
+        [
+          "2023-11-21",
+          4635
+        ],
+        [
+          "2023-10-20",
+          4536
+        ],
+        [
+          "2023-10-18",
+          4513
+        ],
+        [
+          "2023-04-13",
+          4505
+        ],
+        [
+          "2023-11-10",
+          4491
+        ]
+      ],
+      "unique_timestamps": 1212330
+    },
+    {
+      "name": "listenbrainz_2024_prepared.parquet",
+      "nominal_year": 2024,
+      "rows": 1461927,
+      "timestamp_min": 1704067233,
+      "timestamp_max": 1735689541,
+      "timestamp_min_utc": "2024-01-01T00:00:33+00:00",
+      "timestamp_max_utc": "2024-12-31T23:59:01+00:00",
+      "timestamp_utc_min": "2024-01-01T00:00:33+00:00",
+      "timestamp_utc_max": "2024-12-31T23:59:01+00:00",
+      "timestamp_utc_type": "timestamp[ms, tz=UTC]",
+      "null_timestamp": 0,
+      "null_timestamp_utc": 0,
+      "invalid_timestamp": 0,
+      "invalid_timestamp_utc": 0,
+      "timestamp_issue_true": 0,
+      "timestamp_utc_mismatch": 0,
+      "mismatch_with_issue_true": 0,
+      "mismatch_with_issue_false": 0,
+      "issue_true_without_mismatch": 0,
+      "year_mismatch_rows": 0,
+      "rows_by_utc_year": {
+        "2024": 1461927
+      },
+      "rows_by_utc_month": {
+        "1": 126847,
+        "2": 112110,
+        "3": 123212,
+        "4": 116266,
+        "5": 123471,
+        "6": 124854,
+        "7": 119380,
+        "8": 124664,
+        "9": 112577,
+        "10": 126270,
+        "11": 127493,
+        "12": 124783
+      },
+      "top_days": [
+        [
+          "2024-08-17",
+          5480
+        ],
+        [
+          "2024-06-17",
+          5162
+        ],
+        [
+          "2024-08-18",
+          5109
+        ],
+        [
+          "2024-01-11",
+          5043
+        ],
+        [
+          "2024-08-16",
+          5042
+        ],
+        [
+          "2024-11-12",
+          5012
+        ],
+        [
+          "2024-01-04",
+          4931
+        ],
+        [
+          "2024-01-08",
+          4926
+        ],
+        [
+          "2024-10-25",
+          4813
+        ],
+        [
+          "2024-12-27",
+          4812
+        ]
+      ],
+      "unique_timestamps": 1397488
+    },
+    {
+      "name": "listenbrainz_2025_prepared.parquet",
+      "nominal_year": 2025,
+      "rows": 1500880,
+      "timestamp_min": 1735689625,
+      "timestamp_max": 1767225593,
+      "timestamp_min_utc": "2025-01-01T00:00:25+00:00",
+      "timestamp_max_utc": "2025-12-31T23:59:53+00:00",
+      "timestamp_utc_min": "2025-01-01T00:00:25+00:00",
+      "timestamp_utc_max": "2025-12-31T23:59:53+00:00",
+      "timestamp_utc_type": "timestamp[ms, tz=UTC]",
+      "null_timestamp": 0,
+      "null_timestamp_utc": 0,
+      "invalid_timestamp": 0,
+      "invalid_timestamp_utc": 0,
+      "timestamp_issue_true": 0,
+      "timestamp_utc_mismatch": 0,
+      "mismatch_with_issue_true": 0,
+      "mismatch_with_issue_false": 0,
+      "issue_true_without_mismatch": 0,
+      "year_mismatch_rows": 0,
+      "rows_by_utc_year": {
+        "2025": 1500880
+      },
+      "rows_by_utc_month": {
+        "1": 127172,
+        "2": 114338,
+        "3": 124594,
+        "4": 134324,
+        "5": 129490,
+        "6": 116381,
+        "7": 119724,
+        "8": 116446,
+        "9": 113946,
+        "10": 166835,
+        "11": 121245,
+        "12": 116385
+      },
+      "top_days": [
+        [
+          "2025-10-13",
+          8839
+        ],
+        [
+          "2025-10-17",
+          7789
+        ],
+        [
+          "2025-10-18",
+          7591
+        ],
+        [
+          "2025-10-11",
+          7506
+        ],
+        [
+          "2025-10-23",
+          7440
+        ],
+        [
+          "2025-10-12",
+          7416
+        ],
+        [
+          "2025-10-25",
+          7064
+        ],
+        [
+          "2025-10-21",
+          6540
+        ],
+        [
+          "2025-10-14",
+          6354
+        ],
+        [
+          "2025-10-22",
+          6347
+        ]
+      ],
+      "unique_timestamps": 1436279
+    },
+    {
+      "name": "listenbrainz_2026_prepared.parquet",
+      "nominal_year": 2026,
+      "rows": 2810946,
+      "timestamp_min": 1767225620,
+      "timestamp_max": 1796000123,
+      "timestamp_min_utc": "2026-01-01T00:00:20+00:00",
+      "timestamp_max_utc": "2026-11-30T00:55:23+00:00",
+      "timestamp_utc_min": "2026-01-01T00:00:20+00:00",
+      "timestamp_utc_max": "2026-11-30T00:55:23+00:00",
+      "timestamp_utc_type": "timestamp[ms, tz=UTC]",
+      "null_timestamp": 0,
+      "null_timestamp_utc": 0,
+      "invalid_timestamp": 0,
+      "invalid_timestamp_utc": 0,
+      "timestamp_issue_true": 0,
+      "timestamp_utc_mismatch": 0,
+      "mismatch_with_issue_true": 0,
+      "mismatch_with_issue_false": 0,
+      "issue_true_without_mismatch": 0,
+      "year_mismatch_rows": 0,
+      "rows_by_utc_year": {
+        "2026": 2810946
+      },
+      "rows_by_utc_month": {
+        "1": 115724,
+        "2": 105705,
+        "3": 115191,
+        "4": 124944,
+        "5": 175555,
+        "6": 122289,
+        "7": 120319,
+        "8": 122205,
+        "9": 129505,
+        "10": 125824,
+        "11": 1553685
+      },
+      "top_days": [
+        [
+          "2026-11-29",
+          1377522
+        ],
+        [
+          "2026-11-28",
+          47001
+        ],
+        [
+          "2026-11-27",
+          9568
+        ],
+        [
+          "2026-05-04",
+          8899
+        ],
+        [
+          "2026-05-21",
+          7901
+        ],
+        [
+          "2026-05-12",
+          7853
+        ],
+        [
+          "2026-05-03",
+          7713
+        ],
+        [
+          "2026-05-01",
+          7514
+        ],
+        [
+          "2026-05-05",
+          7262
+        ],
+        [
+          "2026-05-07",
+          7124
+        ]
+      ],
+      "unique_timestamps": 1428492
+    }
+  ],
+  "global": {
+    "rows": 8095075,
+    "valid_timestamp_rows": 8095075,
+    "unique_timestamps": 6486171,
+    "same_time_groups": 326437,
+    "events_in_same_time_groups": 1935341,
+    "max_group_size": 59,
+    "top_groups": [
+      {
+        "timestamp": 1655141998,
+        "timestamp_utc": "2022-06-13T17:39:58+00:00",
+        "count": 59
+      },
+      {
+        "timestamp": 1756745444,
+        "timestamp_utc": "2025-09-01T16:50:44+00:00",
+        "count": 52
+      },
+      {
+        "timestamp": 1795975129,
+        "timestamp_utc": "2026-11-29T17:58:49+00:00",
+        "count": 50
+      },
+      {
+        "timestamp": 1672556366,
+        "timestamp_utc": "2023-01-01T06:59:26+00:00",
+        "count": 50
+      },
+      {
+        "timestamp": 1733302725,
+        "timestamp_utc": "2024-12-04T08:58:45+00:00",
+        "count": 49
+      },
+      {
+        "timestamp": 1745083184,
+        "timestamp_utc": "2025-04-19T17:19:44+00:00",
+        "count": 48
+      },
+      {
+        "timestamp": 1658656404,
+        "timestamp_utc": "2022-07-24T09:53:24+00:00",
+        "count": 48
+      },
+      {
+        "timestamp": 1762671600,
+        "timestamp_utc": "2025-11-09T07:00:00+00:00",
+        "count": 47
+      },
+      {
+        "timestamp": 1674724993,
+        "timestamp_utc": "2023-01-26T09:23:13+00:00",
+        "count": 47
+      },
+      {
+        "timestamp": 1795920333,
+        "timestamp_utc": "2026-11-29T02:45:33+00:00",
+        "count": 44
+      }
+    ],
+    "rows_by_utc_year": {
+      "2022": 1060932,
+      "2023": 1260390,
+      "2024": 1461927,
+      "2025": 1500880,
+      "2026": 2810946
+    },
+    "rows_by_utc_month": {
+      "1": 566612,
+      "2": 509779,
+      "3": 542503,
+      "4": 554572,
+      "5": 608340,
+      "6": 537605,
+      "7": 552600,
+      "8": 563106,
+      "9": 542570,
+      "10": 633379,
+      "11": 2025632,
+      "12": 458377
+    },
+    "first_event_utc": "2022-01-01T00:01:23+00:00",
+    "last_event_utc": "2026-11-30T00:55:23+00:00",
+    "null_timestamp": 0,
+    "null_timestamp_utc": 0,
+    "invalid_timestamp": 0,
+    "invalid_timestamp_utc": 0,
+    "timestamp_issue_true": 0,
+    "timestamp_utc_mismatch": 0,
+    "year_mismatch_rows": 0,
+    "cutoffs": [
+      {
+        "split": "train",
+        "start_utc": "2022-01-01T00:01:23+00:00",
+        "end_utc": "2026-10-15T22:31:58+00:00",
+        "rows": 6476059,
+        "fraction": 0.7999998764680994
+      },
+      {
+        "split": "validation",
+        "start_utc": "2026-10-15T22:32:36+00:00",
+        "end_utc": "2026-11-29T10:55:19+00:00",
+        "rows": 809495,
+        "fraction": 0.09999845585124288
+      },
+      {
+        "split": "test",
+        "start_utc": "2026-11-29T10:55:20+00:00",
+        "end_utc": "2026-11-30T00:55:23+00:00",
+        "rows": 809521,
+        "fraction": 0.10000166768065769
+      }
+    ],
+    "cutoff_method": "Global chronological split using distinct timestamp groups. The train boundary is the last whole group at or below 80% of valid timestamps; the validation boundary is the last whole group at or below 90%. If the 90% boundary equals the 80% boundary, validation advances by one group so it is not empty. Final cutoffs are set in P03.5 after cleaning and exclusions."
+  },
+  "key_findings": [
+    "All 8,095,075 rows have non-null, positive timestamps; timestamp and timestamp_utc agree and no year mismatches were found.",
+    "The dataset spans 2022-01-01T00:01:23+00:00 to 2026-11-30T00:55:23+00:00.",
+    "6,486,171 distinct timestamps form 326,437 same-time groups covering 1,935,341 events; the largest group has 59 events.",
+    "The largest UTC day in 2026 is 2026-11-29 with 1,377,522 rows (49.0% of that file).",
+    "The provisional row-based 80/10/10 cutoffs produce a test window of 14.0 hours (2026-11-29T10:55:20+00:00 to 2026-11-30T00:55:23+00:00); P02.8/P03.5 must evaluate time-based or minimum-window cutoffs."
+  ],
+  "checks": {
+    "all_files_use_utc_timestamp": true,
+    "timestamp_utc_mismatch_zero": true,
+    "invalid_timestamp_zero": true,
+    "invalid_timestamp_utc_zero": true,
+    "year_mismatch_zero": true,
+    "same_time_groups_identified": true,
+    "cutoffs_cover_valid_rows": true
+  },
+  "limitations": [
+    "This is a raw Phase 02 audit; invalid or excluded rows have not been removed.",
+    "Candidate cutoffs are provisional and must be recomputed after P03 cleaning.",
+    "Same-time groups use the integer timestamp (seconds); sub-second ordering is not available.",
+    "The timestamp_issue flag is a provided indicator; a false value does not guarantee validity.",
+    "All temporal analysis is in UTC; no local-time field is present.",
+    "No usernames or raw listener histories are included."
+  ]
+}

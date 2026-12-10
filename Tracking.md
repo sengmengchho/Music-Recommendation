@@ -1,6 +1,6 @@
 # Music_Recommendation — Progress Tracking
 
-**Last updated:** 2026-12-08 | **Plan version:** 1.0 | **Current phase:** 🔵 P01 (in review)
+**Last updated:** 2026-12-09 | **Plan version:** 1.0 | **Current phase:** 🔵 P02 (in progress)
 
 This is the live status ledger. Read `README.md` and `Plan.md` first. Append implementation history to `UPDATE.md`. The initial status below records planning only, not implementation in the owner's workspace.
 
@@ -23,12 +23,12 @@ Colored circles are used instead of HTML text colors so they remain readable in 
 
 | Measure | Current value |
 |---|---|
-| Phases approved | ⚪ 0 / 7 (0%) |
-| Tasks verified | 🔵 9 / 55 (16%) |
-| Active task | Phase 01 in review — third audit PASS WITH WARNINGS; REV3-01/REV3-02 owner decision |
-| Next approval gate | Phase 01 |
+| Phases approved | 🟢 2 / 7 (29%) |
+| Tasks verified | 🔵 22 / 55 (40%) |
+| Active task | Phase 03 — P03.5 owner cutoff decision |
+| Next approval gate | P03.5 provisional split comparison |
 | Models trained | ⚪ 0 / 5 |
-| Test execution | 🟢 32 passed (31.13s) |
+| Test execution | 🟢 12 targeted tests passed (5.78s) |
 
 Calculate task progress as verified tasks / total tasks; phase progress as approved phases / 7. Do not count planning or file inventory as verified implementation. Update numerators whenever task or approval status changes. If the owner changes scope, update Plan and Tracking together and record it in UPDATE.
 
@@ -36,9 +36,9 @@ Calculate task progress as verified tasks / total tasks; phase progress as appro
 
 | Phase | Objective | Target | Tasks verified | Phase status | Owner approval / date |
 |---|---|---|---:|---|---|
-| P01 | Foundation | Week 1 | 9/9 | 🔵 IN_REVIEW | ⚪ Pending |
-| P02 | Dataset investigation and EDA | Week 1 | 0/9 | ⚫ LOCKED | ⚪ Pending |
-| P03 | Cleaning, identity and chronological splits | Week 2 | 0/7 | ⚫ LOCKED | ⚪ Pending |
+| P01 | Foundation | Week 1 | 9/9 | 🟢 APPROVED | ✅ 2026-12-09 |
+| P02 | Dataset investigation and EDA | Week 1 | 9/9 | 🟢 APPROVED | ✅ 2026-12-09 |
+| P03 | Cleaning, identity and chronological splits | Week 2 | 4/7 | 🔵 IN_PROGRESS | ⚪ Pending |
 | P04 | Feature engineering | Week 3 | 0/8 | ⚫ LOCKED | ⚪ Pending |
 | P05 | Individual recommendation models | Weeks 4–5 | 0/8 | ⚫ LOCKED | ⚪ Pending |
 | P06 | Hybrid and final evaluation | Week 6 | 0/7 | ⚫ LOCKED | ⚪ Pending |
@@ -72,22 +72,23 @@ Sort unresolved issues by P0 → P1 → P2 → P3. Within the same priority, add
 
 ### Fix-first queue — confirmed issues only
 
-**Current state:** 🟡 Third independent audit complete: **PASS WITH WARNINGS**, no P0/P1. REV2-01/REV2-02 are resolved, but two new P3 residuals are open pending owner authorization: REV3-01 setup-doc mount paths and REV3-02 privacy-test false negatives. Phase 01 remains IN_REVIEW; Phase 02 remains LOCKED.
+**Current state:** 🟢 Phase 01 approved by the owner on 2026-12-09; Phase 02 is approved and Phase 03 is authorized through the P03.5 comparison checkpoint. P02.1 (bounded reader and audit contract), P02.2 (source-file and `tags` profile), P02.3 (temporal audit), P02.4 (identity and interaction counts), P02.5 (duplicate, metadata, duration and coverage quality) and P02.6 (activity, popularity, long tail and sparsity) are verified. All 8,095,075 timestamps are valid and UTC-consistent; 2022–2025 cover full calendar years and 2026 ends on 2026-11-30. The 2026 file is highly concentrated: 2026-11-29 alone has 1,377,522 rows (49.0%), so the provisional row-based 80/10/10 cutoffs give a 14-hour test window (R-005). P02.4 found 28,459 exact users, 131,571 distinct recording MBIDs, MBID on only 2.93% of rows, MSID on 100%, zero rows without a usable recording or artist ID, and many one-to-many identifier mappings. P02.5 found the stored `possible_duplicate_event` flag false on every row, zero exact user/MSID/timestamp duplicates, but 82,148 metadata duplicate-candidate groups (83,000 excess events, mostly 2026, max group 4); `duration_ms` is null on 63.69% of rows and `genre` is non-empty on only 623 rows. P02.6 found 28,459 users, 2,130,618 distinct MSIDs and 2,704,231 unique user-item pairs; sparsity is 99.9955%, repeated events 5,390,844, and the top 1% of users account for 84.04% of events. The annual cohorts differ sharply: 2022–2025 have only 107–135 users each with a median of 2,299–2,608 distinct items/user, whereas 2026 has 28,458 users with a median of 20; 97.2–99.3% of earlier users also appear in 2026 (R-006). P02.7 found no local archive, license or provenance metadata: footer metadata is only `ARROW:schema`/`pandas`, the files mix Last.fm-importer and Spotify Extended-import clients (15–23 clients in 2022–2025 vs 534 in 2026), and source/consent/terms remain owner-attested unknowns (R-003). Privacy check: 0 long-name and 0 host-path matches in 21 text files; the small earlier cohorts are disclosure-sensitive (R-007). P02.8 and P02.9 are verified. REV3-01 and REV3-02 are deferred non-blocking P3 items to resolve before public release. Phase 03 is authorized through P03.5.
 
 | Rank | Issue ID | Priority | Affected task | Error / evidence | Next fix action | State |
 |---:|---|---|---|---|---|---|
 | 1 | E-001 | 🟠 P1 | P01.4 | Windows Smart App Control blocks `implicit==0.7.3` at `_als` import despite `pip check` exit 0; full evidence in `reports/phase01_dependencies.md` | WSL `.venv` with CPython 3.12.9 imports `implicit.als`; `pip check` exit 0; see `reports/phase01_dependencies.md` | 🟢 Resolved |
-| 2 | REV-01 | 🟠 P2 | P01.4 | Dependency report still said BLOCKED after the WSL resolution; review evidence inconsistent | Resolution addendum added to `reports/phase01_dependencies.md`; imports and `pip check` rerun; U-0010; report redacted | 🟢 Resolved |
-| 3 | REV-02 | 🟠 P2 | P01.6 | Loader accepted any split strategy/grouping/test-scoring string, so unsafe leakage settings could pass validation | `src/config.py` now requires `chronological`, `group_equal_timestamps: true` and `test_scoring: frozen`; 4 negative tests added; 11 config tests pass; U-0011 | 🟢 Resolved |
-| 4 | REV-03 | 🟡 P3 | P01.7 | README still instructed the owner to authorize Phase 01; Tracking said P01.9 was pending and listed resolved R-001 as active | README status/next action reconciled; Phase 02 lock explicit; Tracking active task, current state and risk order updated; 9/55 and 9/9 IN_REVIEW retained; U-0012 | 🟢 Resolved |
-| 5 | REV-04 | 🟡 P3 | P01.8 | Tests did not pin exact Python 3.12.9, enumerate all five files, assert all live schema claims, check `data.zip` absence or `pip check`, and could skip Git silently | `tests/test_foundation.py` strengthened: 31 passed at that step; final suite 32 passed; exact interpreter, five-file inventory, live schemas, archive absence, `pip check`, Git ignore checks; U-0013 | 🟢 Resolved |
-| 6 | REV-05 | 🟡 P3 | P01.5 | UPDATE U-0006 recorded a Windows manifest command while the current manifest records WSL2 | U-0014 clarifies the current WSL2 provenance; U-0006 preserved unchanged; manifest timestamp/tool versions verified | 🟢 Resolved |
-| 7 | REV-06 | 🟡 P3 | P01.7 | Reports contained host-specific paths, a local account path and an account-bearing remote URL; privacy claim was too broad | Host paths/account URL redacted from Phase 01 reports; privacy claim corrected; regression test added; reports grep clean; U-0015 | 🟢 Resolved |
-| 8 | REV-07 | 🟡 P3 | P01.6/P01.4 | `genre` was used by the content model but missing from `data.columns`; cross-file relationship undocumented | Live schema confirms nullable `large_string` in all five files; `genre` mapped in `data.columns`; loader cross-check and positive/negative tests added; U-0016 | 🟢 Resolved |
-| 9 | REV2-01 | 🟡 P3 | P01.7/P01.8 | A bare WSL drive-mount path remained in two reports and the privacy regex only caught the trailing-slash form | Portable wording applied to both reports; privacy test now catches Windows, WSL and Linux account paths; U-0019 | 🟢 Resolved |
-| 10 | REV2-02 | 🟡 P3 | P01.7 | `UPDATE.md` retained a historical local account-bearing Python path; reports were clean but the ledger was not scanned | U-0003 path replaced with `<host-python-3.12>` under the owner-authorized narrow exception; no other history entry rewritten; U-0019 | 🟢 Resolved |
-| 11 | REV3-01 | 🟡 P3 | P01.7 | `docs/environment_setup.md` still contains machine-specific WSL mount references and a bare Windows drive; docs are outside the privacy scan | Replace with portable wording, extend the scan to `docs/*.md`, rerun privacy/docs checks; **owner authorization required** | 🔴 Open — owner decision |
-| 12 | REV3-02 | 🟡 P3 | P01.8 | Privacy regex false negatives: inline-code Linux account paths and WSL-mounted account paths in ledgers are not detected | Broaden the patterns, add synthetic positive cases, preserve the U-0007 non-account exception; **owner authorization required** | 🔴 Open — owner decision |
+| 2 | P03-I01 | 🟠 P1 | P03.4 | Arrow refused mixed string and large-string types for namespace prefixes | Use large-string scalars with the source IDs. Two targeted tests passed and the real identity index reconciled. U-0035 | 🟢 Resolved |
+| 3 | REV-01 | 🟠 P2 | P01.4 | Dependency report still said BLOCKED after the WSL resolution; review evidence inconsistent | Resolution addendum added to `reports/phase01_dependencies.md`; imports and `pip check` rerun; U-0010; report redacted | 🟢 Resolved |
+| 4 | REV-02 | 🟠 P2 | P01.6 | Loader accepted any split strategy/grouping/test-scoring string, so unsafe leakage settings could pass validation | `src/config.py` now requires `chronological`, `group_equal_timestamps: true` and `test_scoring: frozen`; 4 negative tests added; 11 config tests pass; U-0011 | 🟢 Resolved |
+| 5 | REV-03 | 🟡 P3 | P01.7 | README still instructed the owner to authorize Phase 01; Tracking said P01.9 was pending and listed resolved R-001 as active | README status/next action reconciled; Phase 02 lock explicit; Tracking active task, current state and risk order updated; 9/55 and 9/9 IN_REVIEW retained; U-0012 | 🟢 Resolved |
+| 6 | REV-04 | 🟡 P3 | P01.8 | Tests did not pin exact Python 3.12.9, enumerate all five files, assert all live schema claims, check `data.zip` absence or `pip check`, and could skip Git silently | `tests/test_foundation.py` strengthened: 31 passed at that step; final suite 32 passed; exact interpreter, five-file inventory, live schemas, archive absence, `pip check`, Git ignore checks; U-0013 | 🟢 Resolved |
+| 7 | REV-05 | 🟡 P3 | P01.5 | UPDATE U-0006 recorded a Windows manifest command while the current manifest records WSL2 | U-0014 clarifies the current WSL2 provenance; U-0006 preserved unchanged; manifest timestamp/tool versions verified | 🟢 Resolved |
+| 8 | REV-06 | 🟡 P3 | P01.7 | Reports contained host-specific paths, a local account path and an account-bearing remote URL; privacy claim was too broad | Host paths/account URL redacted from Phase 01 reports; privacy claim corrected; regression test added; reports grep clean; U-0015 | 🟢 Resolved |
+| 9 | REV-07 | 🟡 P3 | P01.6/P01.4 | `genre` was used by the content model but missing from `data.columns`; cross-file relationship undocumented | Live schema confirms nullable `large_string` in all five files; `genre` mapped in `data.columns`; loader cross-check and positive/negative tests added; U-0016 | 🟢 Resolved |
+| 10 | REV2-01 | 🟡 P3 | P01.7/P01.8 | A bare WSL drive-mount path remained in two reports and the privacy regex only caught the trailing-slash form | Portable wording applied to both reports; privacy test now catches Windows, WSL and Linux account paths; U-0019 | 🟢 Resolved |
+| 11 | REV2-02 | 🟡 P3 | P01.7 | `UPDATE.md` retained a historical local account-bearing Python path; reports were clean but the ledger was not scanned | U-0003 path replaced with `<host-python-3.12>` under the owner-authorized narrow exception; no other history entry rewritten; U-0019 | 🟢 Resolved |
+| 12 | REV3-01 | 🟡 P3 | P01.7 | `docs/environment_setup.md` still contains machine-specific WSL mount references and a bare Windows drive; docs are outside the privacy scan | Deferred by owner 2026-12-09; replace with portable wording, extend the scan to `docs/*.md`, rerun privacy/docs checks **before public release** | 🟡 Deferred |
+| 13 | REV3-02 | 🟡 P3 | P01.8 | Privacy regex false negatives: inline-code Linux account paths and WSL-mounted account paths in ledgers are not detected | Deferred by owner 2026-12-09; broaden the patterns, add synthetic positive cases, preserve the U-0007 non-account exception **before public release** | 🟡 Deferred |
 
 When an error is discovered, replace the placeholder with actual issue rows (e.g., E-001), ordered by priority. Record the failing command, error or evidence path, exact remediation action and dependent tasks affected. Mark state 🔴 Open, 🔵 Fixing, 🟣 Retest pending, or 🟢 Resolved only after a successful retest. Record the retest evidence and matching UPDATE.md entry. Keep resolved issues in the ledger or archive them with a reference; do not erase history.
 
@@ -109,42 +110,42 @@ Use relative evidence paths and actual command/results. Replace the dash with ev
 | [x] | P01.8 | Implement/run foundation tests: paths, imports, config, manifest, metadata, counts and checksum consistency. | 🟢 VERIFIED | `tests/test_foundation.py`: `.venv/bin/python -m pytest -q` → **32 passed in 31.13s** (final verification run); covers exact interpreter, all five live schemas, five-file inventory, full SHA-256, Parquet footers, leakage policy, cross-config mappings, archive absence, `pip check`, Git tracking/ignore, report host paths and ledger account paths. |
 | [x] | P01.9 | Write phase report, update ledgers, request approval. | 🟢 VERIFIED | `reports/phase01_completion_report.md` written with task results, evidence, gate checklist, risks and owner decision request; Tracking and UPDATE reconciled. |
 
-**Phase report:** `reports/phase01_completion_report.md` — written and self-checked.  
-**Gate:** ⚪ Pending (see Plan.md Phase 01).  
-**Owner decision:** ⚪ Pending.
+**Phase report:** `reports/phase01_completion_report.md` — approved by owner 2026-12-09.  
+**Gate:** ✅ Approved (see Plan.md Phase 01).  
+**Owner decision:** ✅ Approved 2026-12-09; REV3-01/REV3-02 deferred as P3 until public release.
 
 ### P02 — Dataset investigation and EDA
 
 | Done | Task ID | Task | Status | Evidence / result |
 |---|---|---|---|---|
-| [ ] | P02.1 | Design audit with batch sizes, projected columns, exact/approximate count policy and resource budget; implement reader. | ⚪ TODO | — |
-| [ ] | P02.2 | Scan every source file; reconcile rows, inspect Arrow types and actual `tags` values by year. | ⚪ TODO | — |
-| [ ] | P02.3 | Audit `timestamp`, `timestamp_utc`, time zones, invalid values, year mismatches, actual date ranges and same-time groups. | ⚪ TODO | — |
-| [ ] | P02.4 | Count users, identifiers, recordings, artists, interactions; investigate null IDs, MBID/MSID conflicts, one-to-many mappings and repeated listens. | ⚪ TODO | — |
-| [ ] | P02.5 | Investigate duplicate flags, metadata conflicts, duration/played validity, provenance fields and genre/tag coverage by year. | ⚪ TODO | — |
-| [ ] | P02.6 | Analyze activity, item popularity, long tail, unique user-item pairs and estimated/exact sparsity. | ⚪ TODO | — |
-| [ ] | P02.7 | Investigate dataset provenance, sampling/completeness and license/redistribution rights; protect raw usernames. | ⚪ TODO | — |
-| [ ] | P02.8 | Propose cleaning, exclusions, identity policy and temporal split based on findings; validate audit calculations with fixtures and full row reconciliation. | ⚪ TODO | — |
-| [ ] | P02.9 | Produce phase report and request approval of audit and preprocessing policy. | ⚪ TODO | — |
+| [x] | P02.1 | Design audit with batch sizes, projected columns, exact/approximate count policy and resource budget; implement reader. | 🟢 VERIFIED | `src/data/load.py`; `configs/data.yaml` audit contract; `docs/phase02_audit_design.md`; `tests/test_data_load.py`. 25 new tests; full suite 57 passed in 29.36s. Real-file smoke: five files, 8,095,075 footer rows, 100,000-row batches, 10 projected columns, 30 fields per file; 2022–2025 exact count mode, 2026 approximate; first-batch `nbytes` 14.9–15.5 MiB; `pip check` clean. |
+| [x] | P02.2 | Scan every source file; reconcile rows, inspect Arrow types and actual `tags` values by year. | 🟢 VERIFIED | `src/data/audit.py`; `scripts/audit_dataset.py`; `tests/test_data_audit.py`; `reports/phase02_file_profile.json` and `.md`. 6 new tests; full suite 63 passed in 28.94s. All five files reconciled: footer = row-group sum = tags scan = 8,095,075. 2022–2025 `tags` are 100% null (physical INT32, logical `Null`); 2026 has 2,806,276 null, 4,670 non-empty rows, 6,798 elements, 581 distinct tags, 0 empty lists and 0 null elements. Schema differences: `recording_mbid` and `spotify_reference` `string`→`large_string`; `tags` `null`→`list<string>`. Proposed common representation preserves null versus empty; no lossy cast. Full scan 7.13s, max RSS ~123 MiB; `pip check` clean. |
+| [x] | P02.3 | Audit `timestamp`, `timestamp_utc`, time zones, invalid values, year mismatches, actual date ranges and same-time groups. | 🟢 VERIFIED | `src/data/temporal.py`; `scripts/audit_temporal.py`; `tests/test_data_temporal.py`; `reports/phase02_temporal_profile.json` and `.md`. 6 new tests; full suite 69 passed in 38.81s. All 8,095,075 rows have non-null positive timestamps; `timestamp` (Unix seconds) and `timestamp_utc` (`timestamp[ms, tz=UTC]`) agree with 0 mismatches; 0 year mismatches; `timestamp_issue` true 0. Ranges: 2022–2025 full calendar years; 2026-01-01 to 2026-11-30. 6,486,171 unique timestamps; 326,437 same-time groups covering 1,935,341 events; largest group 59. 2026-11-29 has 1,377,522 rows (49.0% of the 2026 file), so provisional row-based 80/10/10 cutoffs give a 14.0-hour test window; tracked as R-005 for P02.8/P03.5. Scan 17.42s, max RSS ~510 MiB (exact global grouping); `pip check` clean. |
+| [x] | P02.4 | Count users, identifiers, recordings, artists, interactions; investigate null IDs, MBID/MSID conflicts, one-to-many mappings and repeated listens. | 🟢 VERIFIED | `src/data/identity.py`; `scripts/audit_identity.py`; `tests/test_data_identity.py`; `reports/phase02_identity_profile.json` and `.md`. 6 new tests; full suite 76 passed in 32.05s. All 8,095,075 rows: 0 without usable user/recording/artist ID; 28,459 exact users and user names; 131,571 distinct recording MBIDs on 237,011 rows (2.93%); MSID present on 100% of rows; 1,139,305 exact distinct MSIDs in 2022–2025; 2026 Chao1 estimates 2,204,509 MSIDs, 894,694 titles, 296,113 artists. Conflicts: 735 MSIDs→multiple MBIDs, 15,309 MBIDs→multiple MSIDs, 1,771 artist MBIDs→multiple names, 512 names→multiple MBIDs, 2,188 artist-list length mismatches. Repeated listens 681,477 / 835,326 / 1,017,222 / 1,013,978 (2022–2025) and 351,125 in the 2026 sample; 0 same-timestamp duplicate groups in every file. 8/8 internal checks PASS. Full scan 34.62s, max RSS 810,444 KB (~792 MiB); `pip check` clean. |
+| [x] | P02.5 | Investigate duplicate flags, metadata conflicts, duration/played validity, provenance fields and genre/tag coverage by year. | 🟢 VERIFIED | `src/data/quality.py`; `scripts/audit_quality.py`; `tests/test_data_quality.py`; `reports/phase02_quality_profile.json` and `.md`. 4 new tests; full suite 80 passed in 30.49s. All 8,095,075 rows: `possible_duplicate_event` true on 0; conflict flags 9 album, 4 title-mismatch, 6 music-service; exact user/MSID/timestamp duplicate groups 0; normalized user/timestamp/title/artist candidates 82,148 groups and 83,000 excess events (max 4), concentrated in 2026 (80,991 groups); `duration_ms` null 5,155,598 (63.69%), 824 rows >1h, 73 >6h, 2 >24h, max 1,730,455,161 ms; `played_ms` present 89,402 rows, 11,518 > duration and 252 >10x; `spotify_reference` non-empty 381,001 (4.71%); genre non-empty 623 rows, tags 4,670 rows / 6,798 elements / 581 distinct. 9/9 internal checks PASS. Full scan 27.81s, max RSS 918,320 KB (~897 MiB); `pip check` clean. |
+| [x] | P02.6 | Analyze activity, item popularity, long tail, unique user-item pairs and estimated/exact sparsity. | 🟢 VERIFIED | `src/data/activity.py`; `scripts/audit_activity.py`; `tests/test_data_activity.py`; `reports/phase02_activity_profile.json`, `.md` and `.png`. 4 new tests; full suite 84 passed in 33.49s. All 8,095,075 rows: 28,459 users; 2,130,618 distinct MSIDs; 2,704,231 unique pairs; 5,390,844 repeated events; sparsity 99.9955%; 0 rows without a usable user/item key. Events/user median 22, max 354,736, top 1% share 84.04% (Gini 0.935); item popularity median 1, 1,376,421 singletons, top 1% share 27.18% (Gini 0.659). Dense float32 matrix 225.88 GiB; CSR float32 ~20.74 MiB. Per-year users 107/117/125/135 for 2022–2025 vs 28,458 in 2026; earlier median items/user 2,299–2,608 vs 20 in 2026; 106/107, 116/117, 124/125, 134/135 earlier users appear in 2026 (R-006). 13/13 internal checks PASS. Full scan 33.62s, max RSS 817,076 KB (~798 MiB); `pip check` clean. |
+| [x] | P02.7 | Investigate dataset provenance, sampling/completeness and license/redistribution rights; protect raw usernames. | 🟢 VERIFIED | `reports/phase02_provenance.md`; `reports/phase02_privacy_check.json`; `src/data/privacy.py`; `scripts/check_report_privacy.py`; `tests/test_data_privacy.py`. 4 new tests; full suite 88 passed in 33.21s; `pip check` clean. Five files, 8,095,075 rows, 276,198,349 bytes, all SHA-256 match. Footer metadata only `ARROW:schema`/`pandas`; no local `data.zip`, license, notice or provenance file in tree or Git history. Prepared files are not a uniform API export: 15/19/21/23 distinct submission clients in 2022–2025 vs 534 in 2026; top clients `ListenBrainz lastfm importer v2` (4,229,158 rows) and `Spotify Extended Streaming History Importer` (1,818,838); 109 music services; `spotify_reference` non-null on 381,001 rows. Provenance/selection rule, consent and terms remain unknown and require owner input (PV-01…PV-06). Privacy: 28,459 user names; 5,834 long names checked against 21 text files → 0 name matches, 0 host-path matches; short 2–3-char names excluded from substring test (R-007). |
+| [x] | P02.8 | Propose cleaning, exclusions, identity policy and temporal split based on findings; validate audit calculations with fixtures and full row reconciliation. | 🟢 VERIFIED | `src/data/consolidation.py`, `scripts/audit_data.py`, `notebooks/01_dataset_exploration.ipynb`, `reports/dataset_audit.md`, figures and regression tests. 42/42 checks across 8,095,075 rows. The 14-day test candidate has 107,558 rows outside the burst versus 6 in the row-based candidate. |
+| [x] | P02.9 | Produce phase report and request approval of audit and preprocessing policy. | 🟢 VERIFIED | `reports/phase02_completion_report.md` prepared and approved by the owner on 2026-12-09. |
 
-**Phase report:** `reports/phase02_completion_report.md` — not created/verified.  
-**Gate:** ⚪ Pending (see Plan.md Phase 02).  
-**Owner decision:** ⚪ Pending.
+**Phase report:** `reports/phase02_completion_report.md` — approved by the owner on 2026-12-09.  
+**Gate:** 🟢 Passed. The owner approved the audit and proposed policy.  
+**Owner decision:** 🟢 Approved 2026-12-09.
 
 ### P03 — Cleaning, identity and chronological splits
 
 | Done | Task ID | Task | Status | Evidence / result |
 |---|---|---|---|---|
-| [ ] | P03.1 | Define versioned output schema, source-row lineage, approved rules, exclusion reasons and atomic output writing. | ⚪ TODO | — |
-| [ ] | P03.2 | Harmonize types per audit, normalize UTC timestamps, validate users/recordings and metadata; resolve `tags` representation. | ⚪ TODO | — |
-| [ ] | P03.3 | Apply approved duplicate/conflict rules; distinguish genuine repeats, retain one deterministic representative for duplicates, account for every exclusion. | ⚪ TODO | — |
-| [ ] | P03.4 | Resolve canonical item keys with valid MBIDs and namespaced MSID fallback; avoid title-only merges; prevent future-derived identity information. | ⚪ TODO | — |
-| [ ] | P03.5 | Set global time cutoffs near 80/10/10, keep equal timestamps together, preserve held-out cold users/items and source lineage. | ⚪ TODO | — |
+| [x] | P03.1 | Define versioned output schema, source-row lineage, approved rules, exclusion reasons and atomic output writing. | 🟢 VERIFIED | Version 1 Arrow schemas, source-row lineage, owner-only storage and atomic immutable runs are implemented in src/preprocessing/contract.py. The policy and config are in docs/phase03_preprocessing_contract.md and configs/preprocessing.yaml. |
+| [x] | P03.2 | Harmonize types per audit, normalize UTC timestamps, validate users/recordings and metadata; resolve `tags` representation. | 🟢 VERIFIED | src/preprocessing/clean.py staged 8,095,075 eligible events and zero exclusions across all five sources. It reconciled row counts per file and kept the Parquet output and ledgers in owner-only WSL storage. |
+| [x] | P03.3 | Apply approved duplicate/conflict rules; distinguish genuine repeats, retain one deterministic representative for duplicates, account for every exclusion. | 🟢 VERIFIED | src/preprocessing/deduplicate.py found zero exact exclusions and reconciled all 8,095,075 events. It uses exact user, timestamp and direct recording IDs with a stable source-order survivor. Metadata-only matches are retained. |
+| [x] | P03.4 | Resolve canonical item keys with valid MBIDs and namespaced MSID fallback; avoid title-only merges; prevent future-derived identity information. | 🟢 VERIFIED | src/preprocessing/identity.py indexed 8,095,075 direct recording keys with intact source lineage: 237,011 observed MBIDs and 7,858,064 MSID fallbacks. The separate alias fitter accepts evidence strictly before a candidate training boundary and only applies inferred aliases to holdouts lacking a direct MBID. |
+| [ ] | P03.5 | Set global time cutoffs near 80/10/10, keep equal timestamps together, preserve held-out cold users/items and source lineage. | 🟣 IMPLEMENTED | Comparison verified in reports/phase03_split_comparison.md and .json. Owner review is required before selecting cutoffs or writing final split files. |
 | [ ] | P03.6 | Validate no raw mutations, overlapping events, invalid retained keys or accidental row multiplication; measure warm/cold coverage with training reference. | ⚪ TODO | — |
 | [ ] | P03.7 | Produce phase report; freeze versioned splits and request approval. | ⚪ TODO | — |
 
 **Phase report:** `reports/phase03_completion_report.md` — not created/verified.  
-**Gate:** ⚪ Pending (see Plan.md Phase 03).  
+**Gate:** 🟣 P03.5 comparison delivered. Phase 03 remains in progress pending the owner's cutoff decision.  
 **Owner decision:** ⚪ Pending.
 
 ### P04 — Feature engineering
@@ -247,9 +248,12 @@ Track all metrics, cohort sizes, coverage and latency in phase reports and `repo
 | ID | Kind | Description | Action / phase | State |
 |---|---|---|---|---|
 | R-001 | Risk | Windows Smart App Control blocks `implicit==0.7.3`; the Windows Python 3.12.9 `.venv` otherwise imports OK and WSL imports the full stack | E-001: resolved by WSL CPython 3.12.9; `implicit.als` imports and `pip check` passes | 🟢 Resolved |
-| R-002 | Risk | Schema differences confirmed: `tags` INT32/Null vs list<string>; `recording_mbid` and `spotify_reference` string vs large_string in 2026 | Inspect actual values P02; harmonize P03 | 🟡 Open |
-| R-003 | Risk | Dataset provenance/licensing not verified | Investigate P02.7; keep private until authorized | 🟡 Open |
-| R-004 | Risk | User/item cardinality and resource cost unknown | Audit P02, benchmark P04/P05 | 🟡 Open |
+| R-002 | Risk | Schema differences confirmed and value-audited in P02.2: 2022–2025 `tags` are null-only (physical INT32, logical `Null`); 2026 is `list<string>` with 4,670 non-empty rows and 581 distinct tags; `recording_mbid` and `spotify_reference` are `string` in 2022–2025 and `large_string` in 2026 | Harmonize in P03.2 per the proposed common representation; preserve null versus empty and avoid lossy casts | 🟡 Open |
+| R-003 | Risk | Dataset provenance/licensing not verified in P02.7: no local license, notice, consent record or source URL; footer metadata has only `ARROW:schema`/`pandas`; prepared files mix Last.fm-import and Spotify Extended-import clients | Owner must provide source, extraction date, consent basis and terms before publication; keep data private/local-only meanwhile | 🟡 Open |
+| R-004 | Risk | User/item cardinality and resource cost measured in P02.4/P02.6: 28,459 users, 2,130,618 distinct MSIDs and 2,704,231 pairs; a dense float32 matrix needs 225.88 GiB, while CSR float32 is ~20.74 MiB | Use sparse CSR in P04/P05; benchmark actual model memory/time before scaling | 🟡 Open |
+| R-005 | Risk | 2026 temporal concentration: 2026-11-29 has 1,377,522 rows (49.0% of the 2026 file), so provisional row-based 80/10/10 cutoffs give a 14.0-hour test window (2026-11-29 10:55 to 2026-11-30 00:55) | P03.5 retained 1,377,522 burst-day events and compared support after cleaning. The two test windows have 6 and 107,558 non-burst events. Owner cutoff decision pending | 🟡 Open |
+| R-006 | Risk | Annual user cohorts differ sharply: 2022–2025 contain only 107–135 users each with a median of 2,299–2,608 distinct items/user, while 2026 has 28,458 users with a median of 20 items/user; 97.2–99.3% of earlier users also appear in 2026, and the top 1% of users account for 84.04% of all events | P02.7 found no local extraction/selection metadata, so the files cannot be shown to be a representative sample; P02.8 measured provisional warm/cold coverage; P03.5 repeats it after canonical identity resolution; P03.6 reports cohort coverage before model work | 🟡 Open |
+| R-007 | Risk | Small 2022–2025 cohorts (107–135 users) make even aggregate per-cohort statistics potentially identifying; raw files also carry `user_name` for all 28,459 identities | Keep raw files and user-level derived data private/local-only; publish only synthetic or thresholded aggregates; re-run `scripts/check_report_privacy.py` in P07 release review | 🟡 Open |
 | D-001 | Proposed decision | Seven phases, phase approval gates, CPU-first approach | Owner review | ⚪ Pending |
 | D-002 | Proposed decision | Temporal 80/10/10, K=5/10/20, validation NDCG@10 | Verify and approve at relevant gates | ⚪ Pending |
 | D-003 | Owner-approved decision | Five extracted Parquet files in `data/raw/` are the authorized source dataset; `data.zip` is not required, must not be recreated/downloaded, and no archive checksum may be fabricated | Recorded 2026-12-06; apply to P01.5 and all later work | 🟢 Approved |
@@ -261,9 +265,12 @@ No confirmed local implementation blocker has been established; open risks are n
 
 | Order | Risk | Priority | Reason / next action |
 |---:|---|---|---|
-| 1 | R-002 | 🟠 P1 | Verify schemas in P01/P02 before harmonizing data in P03. |
-| 2 | R-003 | 🟠 P1 | Keep data private; verify provenance and redistribution rights in P02.7 before any publication. |
-| 3 | R-004 | 🟡 P2 | Measure cardinalities and resource needs in P02; escalate if memory/storage blocks execution. |
+| 1 | R-003 | 🟠 P1 | P02.7 confirmed no local provenance/license; keep data private and obtain owner-written source, consent basis and terms before any publication. |
+| 2 | R-005 | 🟠 P1 | P02.8 measured the 14-day option. P03.5 compares cleaned-data support across both candidates before freezing cutoffs. |
+| 3 | R-006 | 🟠 P1 | P02.8 measured differences in warm/cold coverage. P03.5/P03.6 repeat the diagnostics with cleaned data and canonical keys. |
+| 4 | R-007 | 🟠 P1 | Keep raw and user-level data private; publish only synthetic or thresholded aggregates and re-run the privacy check before any release. |
+| 4 | R-002 | 🟡 P2 | Value audit is complete; harmonize types in P03.2 per the proposed common representation. |
+| 5 | R-004 | 🟡 P2 | Cardinality is measured; benchmark sparse model memory/time in P04/P05 and escalate if it blocks execution. |
 
 R-001 (Windows `implicit` block) is resolved by D-004/E-001 and is not an active risk.
 
@@ -273,9 +280,9 @@ These priorities are proposed investigation priorities, not confirmed defects. F
 
 | Phase | Report | Decision | Owner/date | Conditions or feedback |
 |---|---|---|---|---|
-| P01 | reports/phase01_completion_report.md | ⚪ Pending | — | — |
-| P02 | reports/phase02_completion_report.md | ⚪ Pending | — | — |
-| P03 | reports/phase03_completion_report.md | ⚪ Pending | — | — |
+| P01 | reports/phase01_completion_report.md | 🟢 Approved | Owner, 2026-12-09 | Approve Phase 01; defer REV3-01/REV3-02 as non-blocking P3 until public release; authorize Phase 02 |
+| P02 | reports/phase02_completion_report.md | 🟢 Approved | Owner, 2026-12-09 | Approved Phase 02 and the proposed policy in reports/dataset_audit.md. |
+| P03 | reports/phase03_completion_report.md | ⚪ Pending | Owner authorization, 2026-12-09 | P03.1–P03.5 comparison authorized. Pause before final cutoff selection. |
 | P04 | reports/phase04_completion_report.md | ⚪ Pending | — | — |
 | P05 | reports/phase05_completion_report.md | ⚪ Pending | — | — |
 | P06 | reports/phase06_completion_report.md | ⚪ Pending | — | — |
@@ -285,12 +292,10 @@ An agent may record explicit approval received from the owner, but cannot grant 
 
 ## 9. Session handoff
 
-- Last completed action: third independent read-only audit completed with **PASS WITH WARNINGS**; REV2-01/REV2-02 resolved; two new P3 residuals (REV3-01, REV3-02) await owner authorization.
-- Last verified implementation task: P01.9.
-- Next action: owner decision on Phase 01 and whether to authorize REV3-01/REV3-02; Phase 02 stays locked until explicit approval.
-- Current phase report: `reports/phase01_completion_report.md` — IN_REVIEW.
-- Tests: 32 passed in 31.13s (`.venv/bin/python -m pytest -q`, final verification run); targeted privacy/docs 2 passed in 1.87s; `pip check` clean; all five SHA-256 values match the manifest.
-- Git history check: 73 reachable commits searched; the redacted account path was not present in any commit or in the current working diff.
-- Git operations: no commit, push, reset or GC in this phase; Phase 01 files remain uncommitted for owner review. Residual unreachable Phase 00 objects remain untouched.
+- Last verified tasks: P03.1–P03.4, including 8,095,075 retained events across all sources and zero exclusions.
+- Current task: P03.5 comparison verified. Await owner decision on the chronological split policy. No final cutoffs are configured.
+- Evidence: reports/phase03_split_comparison.md and reports/phase03_split_comparison.json. Both candidate partitions reconcile and report warm/cold evaluation support.
+- Verification: 12 targeted tests passed in 5.78s. Comparison exited 0 in 36.56s, peak RSS 840,236 KiB. All five SHA-256 values still match the authorized sources.
+- Next authorized action: owner review at P03.5. P03.6 and P03.7 are pending the cutoff decision. Phase 04 requires separate authorization. Row-level artifacts remain in owner-only WSL storage.
 
 After each session: update this section, task rows, dashboard, color-coded statuses, fix-first queue and blockers; append the matching UPDATE entry. Keep priority order current and do not count failed, blocked or unverified tasks as completed. Never mark a phase approved based on the agent's own report.

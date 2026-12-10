@@ -8,13 +8,13 @@ This file is the chronological, append-only record of project changes. `README.m
 
 | Field | Current value |
 |---|---|
-| Latest entry | U-0020 |
-| Active phase | P01 — privacy remediation verified; third audit pending |
-| Phases approved | 0 / 7 |
-| Tasks verified | 9 / 55 |
-| Implementation state | REV2-01 and REV2-02 remediated and verified; third independent audit requested |
-| Tests | 32 passed (31.13s); `pip check` clean |
-| Next task | Third independent read-only audit; owner decision on Phase 01 |
+| Latest entry | U-0036 |
+| Active phase | P03 — P03.5 owner cutoff decision |
+| Phases approved | 2 / 7 |
+| Tasks verified | 22 / 55 |
+| Implementation state | P03.1–P03.4 verified. P03.5 candidate comparison verified, cutoffs provisional. |
+| Tests | 12 targeted tests passed in 5.78s |
+| Next task | Owner reviews P03.5 split alternatives before final cutoff selection |
 
 The latest-status table is a mutable summary; the entries below are append-only. Update this summary after every new entry. Keep it consistent with Tracking.md.
 
@@ -830,6 +830,603 @@ The latest-status table is a mutable summary; the entries below are append-only.
 **Owner approval:** Not requested and not implied; third audit first, then owner decision.
 
 **Next action:** Third independent read-only `@reviewer` audit covering both privacy findings and the complete Phase 01 acceptance criteria. After its report, stop for owner approval.
+
+### U-0021 — third independent audit recorded; REV3-01/REV3-02 await owner authorization
+
+**Date/time:** 2026-12-09 07:33 +07:00  
+**Scope:** P01.1–P01.9 / third independent audit  
+**Author:** Coding agent; audit by independent reviewer  
+**Status:** IN_REVIEW — audit complete, owner decision pending
+
+**Summary:** The third independent read-only audit returned **PASS WITH WARNINGS** with no P0/P1 findings. It confirmed REV2-01 and REV2-02 as resolved and accepted the Phase 01 evidence, but identified two new P3 residuals: machine-specific mount references remain in `docs/environment_setup.md` and are outside the privacy scan (REV3-01), and the privacy regex misses inline-code Linux account paths and WSL-mounted account paths in ledgers (REV3-02). The owner authorized only REV2-01/REV2-02, so no remediation of REV3-01/REV3-02 was performed. The Build Agent rechecked the Git-history claim: 73 reachable commits searched, no match, and no match in the current working diff.
+
+| Change type | File | Description |
+|---|---|---|
+| Modified | `reports/phase01_completion_report.md` | Third-audit verdict and REV3-01/REV3-02 open P3 rows added |
+| Modified | `Tracking.md` | Third-audit result, open P3 rows, current state and handoff updated |
+| Modified | `UPDATE.md` | This entry and latest-status summary |
+
+**Third-audit findings:**
+
+| Priority | Issue ID | Evidence | Defect / impact | Recommended fix |
+|---|---|---|---|---|
+| 🟡 P3 | REV3-01 | `docs/environment_setup.md`; privacy test scope | Machine-specific mount references and a bare Windows drive remain in a P01.7 setup deliverable; docs are outside the privacy scan. Minor host-environment disclosure; no account or listener data. | Replace with portable wording; add `docs/*.md` to the privacy scan; rerun docs/privacy checks. Owner authorization required. |
+| 🟡 P3 | REV3-02 | `tests/test_foundation.py` privacy patterns | Regex false negatives: inline-code Linux account paths and WSL-mounted account paths in ledgers are not detected. No current leak found, but recurrence could be missed. | Broaden the patterns, add synthetic positive cases and preserve the U-0007 non-account exception. Owner authorization required. |
+
+**Verification:**
+
+| Check | Actual result |
+|---|---|
+| Third reviewer verdict | **PASS WITH WARNINGS**; no P0/P1; REV2-01 and REV2-02 PASS; REV3-01/REV3-02 new P3 |
+| Reviewer execution | Reviewer did not execute tests or commands; verdict is based on static inspection of code, evidence and recorded results |
+| Full foundation suite (recorded) | **32 passed in 31.13s**, 0 failed, 0 skipped |
+| Targeted privacy/docs rerun (recorded) | **2 passed in 1.87s** |
+| Dependency consistency (recorded) | `python -m pip check` → `No broken requirements found.` |
+| SHA-256 (recorded) | All five values match `reports/dataset_manifest.json` |
+| Git history recheck | 73 reachable commits searched with `git grep`; no match for the redacted account path; no match in the current working diff; no commit/push/amend/reset/GC |
+| Phase state | 9/55 tasks verified; P01 9/9 IN_REVIEW; 0/7 phases approved; Phase 02 LOCKED |
+
+**Issues and limitations:** REV3-01 and REV3-02 are P3, non-blocking residuals requiring explicit owner authorization. No code or documentation changes were made after the third audit other than recording its result. R-002–R-004 remain planned Phase 02 investigations.
+
+**Git activity:** None. Working-tree edits only.
+
+**Tracking changes:** Third audit recorded; REV3-01/REV3-02 opened as P3 owner decisions; progress remains 9/55; Phase 01 stays IN_REVIEW.
+
+**Owner approval:** Not requested and not implied; the third audit report is returned for owner decision.
+
+**Next action:** Owner decides whether to authorize REV3-01/REV3-02 remediation or accept/defer them, and whether to approve Phase 01. Do not start Phase 02.
+
+### U-0022 — Phase 01 approved; Phase 02 authorized
+
+**Date/time:** 2026-12-09 07:40 +07:00  
+**Scope:** P01 / APPROVAL; P02 / AUTHORIZATION  
+**Author:** Owner decision recorded by coding agent  
+**Status:** APPROVAL — Phase 01 approved; Phase 02 in progress
+
+**Summary:** The owner approved Phase 01 and explicitly deferred REV3-01 and REV3-02 as non-blocking P3 issues to resolve before public release. The owner authorized Phase 02 — Dataset investigation and EDA — using the existing WSL CPython 3.12.9 environment and the currently selected free model. Work starts at P02.1 and continues in dependency order, preserving the raw dataset, updating project documents after each task, and stopping at the Phase 02 approval gate. No commit, push or Phase 03 work is authorized.
+
+| Change type | File | Description |
+|---|---|---|
+| Modified | `Tracking.md` | Phase 01 marked APPROVED; Phase 02 IN_PROGRESS; P02.1 IN_PROGRESS; REV3-01/REV3-02 deferred; owner ledger and handoff updated |
+| Modified | `UPDATE.md` | This approval entry and latest-status summary |
+
+**Owner decision record:**
+
+| Item | Decision |
+|---|---|
+| Phase 01 | 🟢 Approved |
+| REV3-01 / REV3-02 | 🟡 Deferred as non-blocking P3; resolve before public release |
+| Phase 02 | 🔵 Authorized; start P02.1 in dependency order |
+| Environment | Existing WSL CPython 3.12.9 `.venv` |
+| Model | Currently selected free OpenCode model |
+| Stop condition | Phase 02 approval gate |
+| Git / next phase | No commit, push or Phase 03 without explicit owner approval |
+
+**Verification:**
+
+| Check | Actual result |
+|---|---|
+| Phase progress | 1/7 phases approved |
+| Phase 01 tasks | 9/9 verified and approved |
+| Phase 02 tasks | 0/9 verified; P02.1 IN_PROGRESS |
+| Project task progress | 9/55 verified |
+| Phase 03 | LOCKED |
+
+**Issues and limitations:** REV3-01/REV3-02 remain open as deferred P3 items in `Tracking.md` and must be resolved before public release. Raw data remains read-only.
+
+**Git activity:** None. No commit, push, reset or GC.
+
+**Tracking changes:** P01 APPROVED; P02 IN_PROGRESS; P02.1 IN_PROGRESS; owner approval ledger updated.
+
+**Owner approval:** Explicitly granted 2026-12-09 for Phase 01 and Phase 02 authorization.
+
+**Next action:** P02.1 — design the audit, implement the bounded Parquet reader, audit configuration and fixture tests.
+
+### U-0023 — P02.1 audit design, bounded reader and fixture tests verified
+
+**Date/time:** 2026-12-09 08:03 +07:00  
+**Scope:** P02.1  
+**Author:** Coding agent  
+**Status:** VERIFIED — P02.1 complete; P02.2 next
+
+**Summary:** Implemented the Phase 02 audit design and bounded Parquet reader. The reader projects an explicit column list, reads 100,000-row batches with deterministic single-threaded I/O, validates projections and row groups, reads exact footer row counts, and fails fast when the projected batch estimate exceeds the 256 MiB budget. `configs/data.yaml` now records the audit projection, exact/approximate distinct-count policy and resource budget; `src/config.py` validates the new contract. The design is documented in `docs/phase02_audit_design.md` and covered by 25 synthetic fixture tests. No raw data was modified.
+
+| Change type | File | Description |
+|---|---|---|
+| Added | `src/data/load.py` | Bounded reader, footer metadata, audit settings, count policy and memory-budget guard |
+| Added | `tests/test_data_load.py` | 25 fixture tests for batching, projection, row groups, metadata, budget, count policy and config validation |
+| Added | `docs/phase02_audit_design.md` | Batch, projection, count, resource and evidence design |
+| Modified | `configs/data.yaml` | `audit` section: 100,000-row batches, 10 projected columns, auto count policy, 256 MiB budget |
+| Modified | `src/config.py` | Validation for the audit projection, count policy and resource budget |
+| Modified | `README.md` | Status and next action moved to P02.2 |
+| Modified | `Tracking.md` | P02.1 verified; progress 10/55; P02 1/9; handoff updated |
+| Modified | `UPDATE.md` | This entry and latest-status summary |
+
+**Verification:**
+
+| Check | Actual result |
+|---|---|
+| New fixture tests | **25 passed in 5.90s**, 0 failed, 0 skipped |
+| Full suite | **57 passed in 29.36s**, 0 failed, 0 skipped |
+| Dependency consistency | `python -m pip check` → `No broken requirements found.` |
+| Real-file smoke | Five files read with the configured projection; 30 fields per file; footer rows 1,060,932 / 1,260,390 / 1,461,927 / 1,500,880 / 2,810,946; total **8,095,075** |
+| Batch shape | 100,000 rows on the first batch of every file; 10 projected columns; row groups 2/2/2/2/3 |
+| Count policy | 2022–2025 → exact (≤ 2,000,000 rows); 2026 → approximate (2,810,946 rows) |
+| Memory estimate | Pre-flight 39.9 MiB (2022–2025) and 88.7 MiB (2026) per batch, below the 256 MiB budget; measured first-batch `nbytes` 14.9–15.5 MiB |
+| Raw-data safety | Read-only access; no raw file, manifest or checksum was modified |
+
+**Issues and limitations:** The approximate distinct-count estimator itself is scheduled for P02.4; P02.1 records the policy and sampling contract. The 2022–2025 `tags` Arrow type is still `null` at metadata level and 2026 is `list<string>`; actual values are audited in P02.2. Batch memory figures are pre-flight estimates plus a first-batch measurement, not a full-scan maximum.
+
+**Git activity:** None. No commit, push, reset or GC.
+
+**Tracking changes:** P02.1 VERIFIED; tasks 10/55; P02 1/9; active task P02.2; test execution 57 passed.
+
+**Owner approval:** Not requested; Phase 02 approval remains pending until P02.9.
+
+**Next action:** P02.2 — scan every source file, reconcile rows, inspect Arrow types and actual `tags` values by year.
+
+### U-0024 — P02.2 source-file and `tags` profile verified
+
+**Date/time:** 2026-12-09 08:15 +07:00  
+**Scope:** P02.2  
+**Author:** Coding agent  
+**Status:** VERIFIED — P02.2 complete; P02.3 next
+
+**Summary:** Scanned all five authorized Parquet files with bounded batches, reconciled footer rows, row-group sums and scanned `tags` rows, and profiled actual `tags` values by year. All five files reconcile to **8,095,075** rows. The 2022–2025 `tags` columns are null-only at the logical level (physical INT32 with logical type `Null`); 2026 is `list<string>` with 2,806,276 null rows, 4,670 non-empty rows, 6,798 elements, 581 distinct tags, zero empty lists and zero null elements. Schema differences are `recording_mbid` and `spotify_reference` (`string` → `large_string`) and `tags` (`null` → `list<string>`). The proposed common representation widens the string columns losslessly and preserves `null` versus `[]` for tags; no lossy cast is proposed. Aggregate JSON/Markdown evidence was generated. No raw data was modified.
+
+| Change type | File | Description |
+|---|---|---|
+| Added | `src/data/audit.py` | Footer/statistics profiling, exact `tags` scan, schema differences and common representation |
+| Added | `scripts/audit_dataset.py` | Reproducible P02.2 profile generator with atomic report writes |
+| Added | `tests/test_data_audit.py` | 6 fixture tests for tags, null-only columns, reconciliation, schema differences and report output |
+| Added | `reports/phase02_file_profile.json` | Full aggregate per-file profile |
+| Added | `reports/phase02_file_profile.md` | Human-readable profile, reconciliation, schema and null tables |
+| Modified | `docs/phase02_audit_design.md` | P02.2 status and measured scan cost |
+| Modified | `README.md` | Status and next action moved to P02.3 |
+| Modified | `Tracking.md` | P02.2 verified; progress 11/55; P02 2/9; handoff updated |
+| Modified | `UPDATE.md` | This entry and latest-status summary |
+
+**Key findings:**
+
+| Finding | Evidence |
+|---|---|
+| Row reconciliation | Every file: footer rows = row-group sum = scanned tags rows; total 8,095,075 |
+| 2022–2025 `tags` | 100% null in each file; physical INT32, logical type `Null`; no readable tag values |
+| 2026 `tags` | 2,806,276 null, 4,670 non-empty, 0 empty lists, 6,798 elements, 581 distinct, 0 null elements |
+| Schema differences | `recording_mbid` and `spotify_reference`: `string` → `large_string`; `tags`: `null` → `list<string>` |
+| Common representation | `tags` nullable `list<string>` preserving null versus empty; no lossy cast |
+| Null coverage | `genre` 100% null in 2022–2025 and 99.98% in 2026; `recording_mbid` 98.96–99.49% null in 2022–2025 and 93.15% in 2026; `played_ms` 98.33–100% null; `duration_ms` 54.61–72.69% null |
+
+**Verification:**
+
+| Check | Actual result |
+|---|---|
+| New fixture tests | **6 passed in 5.94s**, 0 failed, 0 skipped |
+| Full suite | **63 passed in 28.94s**, 0 failed, 0 skipped |
+| Dependency consistency | `python -m pip check` → `No broken requirements found.` |
+| Full P02.2 scan | **7.13s**, maximum RSS **125,764 KB** (~123 MiB), well below the ~1 GiB target |
+| Row reconciliation | Five files, **8,095,075** rows; all footer, row-group and tags-scan totals match |
+| Tags scan | 2022–2025 null-only; 2026 4,670 non-empty rows, 6,798 elements, 581 distinct, 0 empty, 0 null elements |
+| Privacy scan | Reports contain no Windows/WSL/Linux account paths or GitHub account URLs; aggregate evidence only |
+| Raw-data safety | Read-only access; no raw file, manifest or checksum was modified |
+
+**Issues and limitations:** Row-level null counts for the nested `artist_names` and `artist_mbids` lists are deferred to P02.4/P02.5 because leaf statistics are not row-level. The 2022–2025 `tags` physical INT32 column is logical `Null`; no conforming reader exposes tag values, so the common representation treats those years as null. 2026 tags are sparse (0.17% of rows). No cleaning, identity resolution or splitting was applied.
+
+**Git activity:** None. No commit, push, reset or GC.
+
+**Tracking changes:** P02.2 VERIFIED; tasks 11/55; P02 2/9; active task P02.3; test execution 63 passed.
+
+**Owner approval:** Not requested; Phase 02 approval remains pending until P02.9.
+
+**Next action:** P02.3 — audit `timestamp`, `timestamp_utc`, time zones, invalid values, year mismatches, actual date ranges and same-time groups.
+
+### U-0025 — P02.3 temporal audit verified
+
+**Date/time:** 2026-12-09 08:35 +07:00  
+**Scope:** P02.3  
+**Author:** Coding agent  
+**Status:** VERIFIED — P02.3 complete; P02.4 next
+
+**Summary:** Audited `timestamp` (Unix seconds), `timestamp_utc` (`timestamp[ms, tz=UTC]`), `timestamp_issue`, actual ranges, same-time groups and provisional group-safe cutoffs across all five files. Every one of the **8,095,075** rows has a non-null, positive timestamp; `timestamp` and `timestamp_utc` agree on every row; there are zero year mismatches and zero `timestamp_issue` flags. The 2022–2025 files cover full calendar years; 2026 runs from 2026-01-01 to 2026-11-30. A major concentration was found: 2026-11-29 alone contains **1,377,522** rows (49.0% of the 2026 file), so the provisional row-based 80/10/10 cutoffs produce a **14.0-hour** test window. This is recorded as risk **R-005** for P02.5/P02.7/P02.8/P03.5; no split is frozen in Phase 02. No raw data was modified.
+
+| Change type | File | Description |
+|---|---|---|
+| Added | `src/data/temporal.py` | Temporal scan, invalid/mismatch checks, same-time groups, top UTC days, cutoffs and JSON/Markdown writers |
+| Added | `scripts/audit_temporal.py` | Reproducible P02.3 profile generator with atomic report writes |
+| Added | `tests/test_data_temporal.py` | 6 fixture tests for valid/invalid/mismatched timestamps, UTC type enforcement, group-safe cutoffs, cross-file grouping and report output |
+| Added | `reports/phase02_temporal_profile.json` | Full aggregate temporal profile, top days, cutoffs, key findings and checks |
+| Added | `reports/phase02_temporal_profile.md` | Human-readable per-file/global summary, key findings, top days and cutoffs |
+| Modified | `docs/phase02_audit_design.md` | P02.3 status, measured scan cost and exact-grouping memory note |
+| Modified | `README.md` | Status and next action moved to P02.4; R-005 summarized |
+| Modified | `Tracking.md` | P02.3 verified; progress 12/55; P02 3/9; R-002 updated; R-005 added; handoff updated |
+| Modified | `UPDATE.md` | This entry and latest-status summary |
+
+**Key findings:**
+
+| Finding | Evidence |
+|---|---|
+| Timestamp validity | 8,095,075 rows; 0 null, 0 non-positive, 0 timestamp/UTC mismatches, 0 year mismatches, 0 `timestamp_issue` true |
+| Time representation | `timestamp` is integer Unix seconds; `timestamp_utc` is `timestamp[ms, tz=UTC]` in all five files |
+| Actual ranges | 2022: 2022-01-01T00:01:23Z–2022-12-31T23:59:59Z; 2023: 2023-01-01T00:00:25Z–2023-12-31T23:59:39Z; 2024: 2024-01-01T00:00:33Z–2024-12-31T23:59:01Z; 2025: 2025-01-01T00:00:25Z–2025-12-31T23:59:53Z; 2026: 2026-01-01T00:00:20Z–2026-11-30T00:55:23Z |
+| Same-time groups | 6,486,171 distinct timestamps; 326,437 groups with >1 event; 1,935,341 events in groups; largest group 59 |
+| 2026 concentration | 2026-11-29: 1,377,522 rows (49.01% of the 2026 file); next largest 2026-11-28: 47,001 (1.67%) |
+| Provisional cutoffs | train 6,476,059 (80.00%) to 2026-10-15T22:31:58Z; validation 809,495 (10.00%) to 2026-11-29T10:55:19Z; test 809,521 (10.00%) 2026-11-29T10:55:20Z–2026-11-30T00:55:23Z |
+| Cutoff risk | Row-based 80/10/10 gives a 14.0-hour test window dominated by the 2026-11-29 concentration; R-005 requires investigation before the split is frozen |
+
+**Verification:**
+
+| Check | Actual result |
+|---|---|
+| New fixture tests | **6 passed in 8.30s**, 0 failed, 0 skipped |
+| Full suite | **69 passed in 38.81s**, 0 failed, 0 skipped; post-documentation rerun **69 passed in 42.23s** |
+| Dependency consistency | `python -m pip check` → `No broken requirements found.` |
+| Full P02.3 scan | **17.42s**, maximum RSS **522,400 KB** (~510 MiB), below the ~1 GiB target; exact global grouping is a separate allocation from the 256 MiB batch budget |
+| Timestamp reconciliation | 8,095,075 rows; all valid; 0 nulls, 0 non-positive, 0 UTC mismatches, 0 year mismatches |
+| Cutoff reconciliation | Cutoff rows sum to 8,095,075 valid timestamps; all boundaries land between whole timestamp groups |
+| Privacy scan | Reports contain no Windows/WSL/Linux account paths or GitHub account URLs; aggregate evidence only |
+| Raw-data safety | Read-only access; no raw file, manifest or checksum was modified |
+
+**Issues and limitations:** R-005 is an open P1 investigation risk, not a confirmed data error: the 2026-11-29 concentration may reflect a bulk import, duplicate records or genuine activity and must be investigated in P02.5/P02.7 before P02.8/P03.5 freeze a temporal policy. Candidate cutoffs are provisional and row-based; a time-based or minimum-window alternative must be evaluated. Same-time groups use integer seconds because no sub-second field exists. Top UTC days are capped at five per file in Markdown and ten in JSON; full daily histograms are not stored. R-002 was updated: schema values are audited, and harmonization remains a P03.2 action.
+
+**Git activity:** None. No commit, push, reset or GC.
+
+**Tracking changes:** P02.3 VERIFIED; tasks 12/55; P02 3/9; active task P02.4; test execution 69 passed; R-005 added; R-002 updated; handoff updated.
+
+**Owner approval:** Not requested; Phase 02 approval remains pending until P02.9.
+
+**Next action:** P02.4 — count users, identifiers, recordings, artists and interactions; investigate null IDs, MBID/MSID conflicts, one-to-many mappings and repeated listens.
+
+### U-0026 — P02.4 identity, conflict and repeated-listen audit verified
+
+**Date/time:** 2026-12-09 18:38 +07:00  
+**Scope:** P02.4  
+**Author:** Coding agent  
+**Status:** VERIFIED — P02.4 complete; P02.5 next
+
+**Summary:** Profiled user, recording and artist identity plus repeated listens across all five files. Every one of the **8,095,075** rows has a usable user, recording and artist identifier, but the identifier population is uneven: `recording_msid` is present on 100% of rows, while `recording_mbid` is present on only **237,011** rows (2.93%). Exact counts are reported for users, MBIDs, artist MBIDs/names and 2022–2025 MSIDs/titles/artists; 2026 high-cardinality fields use the documented deterministic systematic sample and Chao1. The audit also quantified one-to-many MSID/MBID and artist name/MBID mappings and repeated listens. No same-timestamp duplicate groups exist in any file, so repeated listens are genuine different-time events pending the P02.5 duplicate investigation. No raw data was modified.
+
+| Change type | File | Description |
+|---|---|---|
+| Added | `src/data/identity.py` | Identity, null-ID, conflict, artist-alignment and repeated-listen profiler with JSON/Markdown writers |
+| Added | `scripts/audit_identity.py` | Reproducible P02.4 runner with atomic report writes |
+| Added | `tests/test_data_identity.py` | 6 fixture tests for null/conflict counting, artist length mismatches, repeated-listens, sampling bounds and report output |
+| Modified | `src/data/load.py` | `iter_audit_batches` accepts targeted column projections for P02.4 |
+| Modified | `tests/test_data_load.py` | Targeted-projection loader test |
+| Added | `reports/phase02_identity_profile.json` | Full aggregate identity/conflict/repeat profile, methods, checks and limitations |
+| Added | `reports/phase02_identity_profile.md` | Human-readable identity summary, conflicts, missing IDs, repeats and checks |
+| Modified | `docs/phase02_audit_design.md` | P02.4 identity projection and measured scan cost |
+| Modified | `README.md` | Status and next action moved to P02.5; P02.4 findings summarized |
+| Modified | `Tracking.md` | P02.4 verified; progress 13/55; P02 4/9; handoff updated |
+| Modified | `UPDATE.md` | This entry and latest-status summary |
+
+**Key findings:**
+
+| Finding | Evidence |
+|---|---|
+| Users | 28,459 exact distinct `user_id` and 28,459 exact distinct `user_name`; every file has a distinct user count of 107–135 except 2026 (28,458); 2026 contributes 28,351 users not present in 2022–2025 |
+| Recording identifiers | `recording_msid` on 8,095,075 rows (100%); `recording_mbid` on 237,011 rows (2.93%); 0 rows without a usable recording ID |
+| Recording cardinality | 131,571 exact distinct MBIDs (36,504 artist MBIDs, 95,907 artist names); 1,139,305 exact distinct MSIDs, 703,434 titles and 206,354 artists in 2022–2025 |
+| 2026 estimates | Chao1 on a 35.58% systematic sample: 2,204,509 MSIDs, 894,694 titles and 296,113 artists (observed 550,553 / 356,558 / 139,599) |
+| Missing identity | 0 rows without user, recording or artist ID; 7,858,064 rows without MBID; 7,478,365 rows without artist names; 7,825,378 without artist MBIDs; 0 rows flagged by `user_id_issue` or `recording_id_issue` |
+| User mapping | 28,459 user ID/name pairs; 0 one-to-many mappings — user identity is clean |
+| MSID/MBID conflicts | 237,011 rows have both; 155,371 MSIDs and 131,571 MBIDs form 156,117 pairs; 735 MSIDs map to multiple MBIDs (max 3); 15,309 MBIDs map to multiple MSIDs (max 17) |
+| Artist conflicts | 143,443 rows have both artist MBID and name; 25,562 MBIDs and 27,321 names form 27,889 pairs; 1,771 MBIDs map to multiple names (max 49); 512 names map to multiple MBIDs (max 18); 2,188 rows have list-length mismatches |
+| Repeated listens | 681,477 / 835,326 / 1,017,222 / 1,013,978 repeated events in 2022–2025; 351,125 in the 2026 sample; 0 same-timestamp duplicate groups in every file, so all repeats occur at different timestamps |
+| Checks | 8/8 internal checks PASS |
+
+**Verification:**
+
+| Check | Actual result |
+|---|---|
+| New fixture tests | 6 new tests; identity + loader subset **32 passed in 6.54s**, 0 failed, 0 skipped |
+| Full suite | **76 passed in 32.05s**, 0 failed, 0 skipped; post-documentation rerun **76 passed in 30.10s** |
+| Dependency consistency | `.venv/bin/python -m pip check` → `No broken requirements found.` |
+| Full P02.4 scan | **34.62s**, maximum RSS **810,444 KB** (~792 MiB), below the ~1 GiB audit target |
+| Row reconciliation | Footer rows = scanned rows = 8,095,075; all null partitions valid; repeat rows reconcile |
+| Privacy scan | `reports/phase02_identity_profile.*` contain no usernames, raw histories, host paths or account URLs; aggregate evidence only |
+| Raw-data safety | Read-only access; no raw file, manifest or checksum was modified |
+
+**Data/artifact changes:** Input remains the five authorized Parquet files (8,095,075 rows, 276,198,349 bytes, 30 fields). Reports are aggregate only. Exact global counters hold 28,459 users, 131,571 MBIDs, 36,504 artist MBIDs, 95,907 artist names and the 2022–2025 hash unions for 1,139,305 MSIDs, 703,434 titles and 206,354 artists; 2026 estimates are not added to those exact unions.
+
+**Decisions and deviations:** P02.4 uses exact counts where the row count is at most 2,000,000 (2022–2025) and the documented 1,000,000-row systematic sample plus Chao1 for 2026 high-cardinality fields, consistent with the P02.1 count policy. Cross-year high-cardinality unions and repeated-listen pairs use deterministic 64-bit hashes. Repeated listens are provisionally keyed on `recording_msid`; MBID/MSID resolution is deferred to Phase 03. Empty strings and nulls are excluded from distinct counts and counted as missing usable identifiers.
+
+**Issues and limitations:** 2026 estimates are not unique-event counts and must not be compared with exact 2022–2025 totals. 64-bit hash unions carry a negligible but non-zero collision risk. Artist name/MBID lists are aligned by position; 2,188 length mismatches are counted but not force-aligned. Repeated listens are not all duplicates; the zero same-timestamp groups defer duplicate confirmation to P02.5. R-005 (2026-11-29 concentration) remains an open P1 investigation risk for P02.5/P02.7/P02.8/P03.5.
+
+**Git activity:** None. No commit, push, reset or GC.
+
+**Tracking changes:** P02.4 VERIFIED; tasks 13/55 (24%); P02 4/9; active task P02.5; test execution 76 passed in 32.05s; handoff updated.
+
+**Owner approval:** Not requested; Phase 02 approval remains pending until P02.9.
+
+**Next action:** P02.5 — investigate duplicate flags, metadata conflicts, duration/played validity, provenance fields and genre/tag coverage by year, including the 2026-11-29 concentration.
+
+### U-0027 — P02.5 quality, duplicate-flag, provenance and coverage audit verified
+
+**Date/time:** 2026-12-09 18:54 +07:00  
+**Scope:** P02.5  
+**Author:** Coding agent  
+**Status:** VERIFIED — P02.5 complete; P02.6 next
+
+**Summary:** Audited the stored duplicate/conflict flags, duration and played-time validity, provenance labels, genre/tag coverage and independent duplicate candidates across all five files. The stored `possible_duplicate_event` flag is **false on every one of the 8,095,075 rows**, so it cannot be used as a duplicate rule. Exact `user_id + recording_msid + timestamp` duplicates are **zero**, matching P02.4, but a normalized `user_id + timestamp + title + artist` key yields **82,148 candidate groups and 83,000 excess events** (max group 4), mostly in 2026. `duration_ms` is null on **63.69%** of rows and `genre` is non-empty on only **623** rows, which limits content-based metadata features. No raw data was modified.
+
+| Change type | File | Description |
+|---|---|---|
+| Added | `src/data/quality.py` | Flag, duration/played, provenance, genre/tag coverage and duplicate-candidate profiler with JSON/Markdown writers |
+| Added | `scripts/audit_quality.py` | Reproducible P02.5 runner with atomic report writes |
+| Added | `tests/test_data_quality.py` | 4 fixture tests for flag partitions, duration/played thresholds, coverage, duplicate keys across files, null-typed tags and report output |
+| Added | `reports/phase02_quality_profile.json` | Full aggregate quality profile, duplicate candidates, provenance, coverage, checks and limitations |
+| Added | `reports/phase02_quality_profile.md` | Human-readable flags, duration/played validity, provenance, coverage, duplicate candidates and checks |
+| Modified | `docs/phase02_audit_design.md` | P02.5 targeted projection, measured scan cost and evidence outputs |
+| Modified | `README.md` | Status and next action moved to P02.6; P02.5 findings summarized |
+| Modified | `Tracking.md` | P02.5 verified; progress 14/55; P02 5/9; handoff updated |
+| Modified | `UPDATE.md` | This entry and latest-status summary |
+
+**Key findings:**
+
+| Finding | Evidence |
+|---|---|
+| Stored duplicate flag | `possible_duplicate_event` true on 0 rows; false on all 8,095,075; 0 null |
+| Stored conflict flags | `album_conflict` 9 true, `album_conflict_title_mismatch` 4, `music_service_conflict` 6; all in 2026 |
+| Exact duplicate candidates | Whole-dataset `user_id+recording_msid+timestamp`: 8,095,075 rows with a key, 8,095,075 distinct keys, 0 groups >1, 0 excess |
+| Metadata duplicate candidates | Normalized `user_id+timestamp+title+artist`: 82,148 groups >1 and 83,000 excess events (max group 4); 2026 contributes 80,991 groups and 81,843 excess; 2022–2025 contribute 97 / 772 / 250 / 38 groups, all groups of 2 |
+| Duration availability | `duration_ms` null on 5,155,598 rows (63.69%); 0 zero/negative; 3 rows under 1 s; 824 over 1 h; 73 over 6 h; 2 over 24 h; global p50 210,496 ms; max 1,730,455,161 ms (~20.0 days) |
+| Played availability | `played_ms` present on 89,402 rows (1.10%); 2022 has none; 11,518 exceed `duration_ms`, 534 exceed 1.5x, 454 exceed 2x and 252 exceed 10x; 2 exceed 24 h; max 148,261,322 ms (~41.2 h) |
+| Provenance | `duration_source` 4 labels including the typo `track_metadata.addtional_info.duration_ms` (5 rows); `submission_client` 535 distinct labels, led by `ListenBrainz lastfm importer v2` (4,229,158) and `Spotify Extended Streaming History Importer` (1,818,838); `music_service` 109 distinct labels, led by `spotify` (2,206,471) |
+| `spotify_reference` | Non-null on 381,001 rows (4.71%); reported as coverage only because of high cardinality |
+| Genre coverage | Non-empty on 623 rows (0.01%), all in 2026; 107 distinct values |
+| Tag coverage | Non-empty on 4,670 rows (0.06%), all in 2026; 6,798 elements; 581 distinct values; 2022–2025 `tags` entirely null |
+| Checks | 9/9 internal checks PASS |
+
+**Verification:**
+
+| Check | Actual result |
+|---|---|
+| New fixture tests | **4 passed in 6.71s**, 0 failed, 0 skipped |
+| Full suite | **80 passed in 30.49s**, 0 failed, 0 skipped |
+| Dependency consistency | `.venv/bin/python -m pip check` → `No broken requirements found.` |
+| Full P02.5 scan | **27.81s**, maximum RSS **918,320 KB** (~897 MiB), below the ~1 GiB audit target |
+| Row reconciliation | 8,095,075 rows; flag, duration, played, provenance, genre and tag partitions all valid; duplicate-key rows reconcile exactly |
+| Privacy scan | `reports/phase02_quality_profile.*` contain no usernames, raw histories, host paths or account URLs; aggregate evidence and metadata labels only |
+| Raw-data safety | Read-only access; no raw file, manifest or checksum was modified |
+
+**Data/artifact changes:** Input remains the five authorized Parquet files (8,095,075 rows, 276,198,349 bytes, 30 fields). Reports are aggregate only. Duplicate candidates are exact 64-bit hash groups; no row was removed. The metadata key is a candidate signal, not a confirmed duplicate count.
+
+**Decisions and deviations:** The audit reports the stored duplicate flag as-is and derives independent exact duplicate candidates instead of trusting the flag. Duration/played counts and thresholds are exact; quantiles use a deterministic systematic sample (up to 500,000 rows per file) and are labelled as such. `spotify_reference` is coverage-only to keep memory bounded. `played_ms` is compared with `duration_ms` only where both are present. No cleaning, duplicate removal or split is applied.
+
+**Issues and limitations:** The 82,148 metadata duplicate candidates are not confirmed duplicates: the normalized title/artist key can merge distinct recordings of the same work that share a user and second. 2026 dominates the candidates and must be cross-checked against the 2026-11-29 concentration (R-005) in P02.7 and against the actual cleaning policy in P03.3. Implausible duration/played outliers (for example two durations above 24 h and a 20-day maximum) need an explicit validity rule before feature use. Genre and tag coverage is too sparse for a content model on their own; title/artist features remain the main content signal. R-005 remains open.
+
+**Git activity:** None. No commit, push, reset or GC.
+
+**Tracking changes:** P02.5 VERIFIED; tasks 14/55 (25%); P02 5/9; active task P02.6; test execution 80 passed in 30.49s; handoff updated.
+
+**Owner approval:** Not requested; Phase 02 approval remains pending until P02.9.
+
+**Next action:** P02.6 — analyze activity, item popularity, long tail, unique user-item pairs and estimated/exact sparsity.
+
+### U-0028 — P02.6 activity, popularity, long-tail and sparsity profile verified
+
+**Date/time:** 2026-12-09 19:13 +07:00  
+**Scope:** P02.6  
+**Author:** Coding agent  
+**Status:** VERIFIED — P02.6 complete; P02.7 next
+
+**Summary:** Profiled activity, item popularity, long-tail concentration, unique user-item pairs and sparsity across all five files. The dataset has **28,459 users**, **2,130,618 distinct MSIDs** and **2,704,231 unique user-item pairs**; global sparsity is **99.9955%** and **5,390,844** rows repeat an existing user-item pair. The top 1% of users account for **84.04%** of events, and the annual cohorts differ sharply: 2022–2025 have only 107–135 users each with a median of 2,299–2,608 distinct items per user, while 2026 has 28,458 users with a median of 20. Almost all earlier users (106/107, 116/117, 124/125, 134/135) also appear in 2026. This cohort skew is recorded as **R-006** and must be investigated in P02.7 and handled explicitly in the split. A dense matrix is infeasible (225.88 GiB), so sparse CSR is required. No raw data was modified.
+
+| Change type | File | Description |
+|---|---|---|
+| Added | `src/data/activity.py` | User/item/pair unions, count distributions, long-tail, Lorenz, rank-frequency, user-overlap, resource estimates and JSON/Markdown/PNG writers |
+| Added | `scripts/audit_activity.py` | Reproducible P02.6 runner with atomic report and figure writes |
+| Added | `tests/test_data_activity.py` | 4 fixture tests for counts, sparsity, distributions, unique pairs, missing keys, overlap, rank points and writers |
+| Added | `reports/phase02_activity_profile.json` | Full aggregate activity, popularity, overlap, feasibility, checks and limitations |
+| Added | `reports/phase02_activity_profile.md` | Human-readable per-file activity, overlap, long-tail, top items, Lorenz, feasibility and checks |
+| Added | `reports/phase02_activity_profile.png` | Ranking-frequency and Lorenz figure |
+| Modified | `docs/phase02_audit_design.md` | P02.6 fields, method and measured scan cost |
+| Modified | `README.md` | Status and next action moved to P02.7; P02.6 findings summarized |
+| Modified | `Tracking.md` | P02.6 verified; progress 15/55; P02 6/9; R-006 added; handoff updated |
+| Modified | `UPDATE.md` | This entry and latest-status summary |
+
+**Key findings:**
+
+| Finding | Evidence |
+|---|---|
+| Population | 28,459 users, 2,130,618 distinct MSIDs, 2,704,231 unique user-item pairs; 0 rows without a usable user/item key |
+| Sparsity | 99.9955% globally; 98.9737% / 99.0507% / 99.1030% / 99.1678% / 99.9956% for 2022–2026 |
+| Repeated events | 5,390,844 rows repeat an existing user-item pair; repeated listens are retained, not duplicates |
+| User concentration | Events/user median 22, p99 748, max 354,736; top 1% of users 84.04% of events; Gini 0.935; single top user 4.38% |
+| Item concentration | Popularity median 1, p99 46, max 5,454; 1,376,421 singletons; top 1% of items 27.18% of events; Gini 0.659 |
+| Annual cohort skew | Users 107 / 117 / 125 / 135 / 28,458 for 2022–2026; median items/user 2,515 / 2,579 / 2,299 / 2,608 / 20 |
+| User overlap | 2022–2025 users shared with 2026: 106/107, 116/117, 124/125, 134/135; global users 28,459 |
+| Feasibility | Dense float32 225.88 GiB; CSR float32 ~20.74 MiB; CSR float64 ~31.06 MiB |
+| Checks | 13/13 internal checks PASS |
+
+**Verification:**
+
+| Check | Actual result |
+|---|---|
+| New fixture tests | **4 passed in 9.20s**, 0 failed, 0 skipped |
+| Full suite | **84 passed in 33.49s**, 0 failed, 0 skipped |
+| Dependency consistency | `.venv/bin/python -m pip check` → `No broken requirements found.` |
+| Full P02.6 scan | **33.62s**, maximum RSS **817,076 KB** (~798 MiB), below the ~1 GiB audit target |
+| Row reconciliation | 8,095,075 rows; event counts reconcile to rows minus 0 missing-key rows; pair and distribution checks all pass |
+| Privacy scan | `reports/phase02_activity_profile.*` contain no usernames, raw histories, host paths or account URLs; top-item labels are public metadata |
+| Raw-data safety | Read-only access; no raw file, manifest or checksum was modified |
+
+**Data/artifact changes:** Input remains the five authorized Parquet files (8,095,075 rows, 30 fields). Reports are aggregate only; the top-item table exposes public recording metadata but no listener identity. User/item/pair counts use exact 64-bit hash unions; collision risk is negligible but not zero. Item identity remains provisional `recording_msid` until P03.4.
+
+**Decisions and deviations:** Unique users, items and pairs are exact via hash unions, not sampled. Global `items_per_user` is reported as an average while the distribution is per file; this is labelled. Sparsity is shown to four decimal places because it is close to 1. User overlap compares exact IDs observed in each file and is not proof of the same person. Dense storage is rejected. No cleaning, duplicate removal or split was applied.
+
+**Issues and limitations:** **R-006** is opened as an open P1 risk: the annual files are not comparable cohorts, and nearly all earlier users also appear in 2026. This affects warm/cold coverage, validation/test representativeness and any claim that the model generalizes to new users. P02.7 must determine whether the files are filtered or sampled cohorts; P02.8/P03.5 must report per-split user/item coverage and avoid a split whose metrics are dominated by a few power users. R-005 (2026-11-29 concentration) remains open. The 84% top-1% user share means aggregate metrics can be dominated by heavy users, so evaluation should include per-user and cold-start diagnostics. Item identity is provisional.
+
+**Git activity:** None. No commit, push, reset or GC.
+
+**Tracking changes:** P02.6 VERIFIED; tasks 15/55 (27%); P02 6/9; active task P02.7; test execution 84 passed in 33.49s; R-006 added; handoff updated.
+
+**Owner approval:** Not requested; Phase 02 approval remains pending until P02.9.
+
+**Next action:** P02.7 — investigate dataset provenance, sampling/completeness and license/redistribution rights; protect raw usernames and record unknowns.
+
+### U-0029 — P02.7 provenance, sampling and governance review verified
+
+**Date/time:** 2026-12-09 19:25 +07:00  
+**Scope:** P02.7  
+**Author:** Coding agent  
+**Status:** VERIFIED — P02.7 complete; P02.8 next
+
+**Summary:** Reviewed what the local dataset can and cannot prove about provenance, sampling and redistribution. The five files are intact (8,095,075 rows, 276,198,349 bytes, all SHA-256 match), but **no local archive, license, notice, consent record or source URL exists**, and the Parquet footer metadata contains only `ARROW:schema`/`pandas`. The prepared files are not a uniform API export: 2022–2025 have 15/19/21/23 distinct submission clients each versus 534 in 2026, the top clients are `ListenBrainz lastfm importer v2` (4,229,158 rows) and `Spotify Extended Streaming History Importer` (1,818,838), and `spotify_reference` is non-null on 381,001 rows. Source, selection rule, extraction date, consent basis and terms remain **unknowns requiring owner input** (PV-01…PV-06). A new privacy check found 0 long-name and 0 host-path matches across 21 text files and never prints names. No raw data was modified, copied or published.
+
+| Change type | File | Description |
+|---|---|---|
+| Added | `src/data/privacy.py` | Exact user-name collection (aggregate only), long-name/host-path text scanning and path-safe reporting |
+| Added | `scripts/check_report_privacy.py` | Reproducible privacy check with atomic JSON evidence; names never printed |
+| Added | `tests/test_data_privacy.py` | 4 fixture tests for name profiling, empty sets, name/host-path detection and clean scans |
+| Added | `reports/phase02_provenance.md` | Provenance, completeness, privacy, license, unknowns, risks and reproduction notes |
+| Added | `reports/phase02_privacy_check.json` | Aggregate check evidence: 28,459 names, 5,834 checked, 21 files, 0/0 matches |
+| Modified | `docs/phase02_audit_design.md` | P02.7 evidence links and privacy method |
+| Modified | `README.md` | Status and next action moved to P02.8; provenance/privacy findings summarized |
+| Modified | `Tracking.md` | P02.7 verified; progress 16/55; P02 7/9; R-003 updated; R-007 added; handoff updated |
+| Modified | `UPDATE.md` | This entry and latest-status summary |
+
+**Key findings:**
+
+| Finding | Evidence |
+|---|---|
+| Integrity | 5 files, 8,095,075 rows, 276,198,349 bytes; all SHA-256 match the manifest |
+| Local provenance | Only `ARROW:schema`/`pandas` footer metadata; no `data.zip`, license, notice or provenance file in tree or Git history |
+| Sampling signal | Submission clients 15/19/21/23 for 2022–2025 vs 534 for 2026; top two clients 4,229,158 and 1,818,838 rows |
+| Service mix | 109 distinct `music_service` labels; `spotify` largest at 2,206,471 rows; `spotify_reference` non-null 381,001 rows |
+| Metadata coverage | Genre non-empty 623 rows; tags non-empty 4,670 rows / 6,798 elements / 581 distinct, all in 2026 |
+| Privacy | 28,459 names; 2–41 chars; 5,834 long names (≥12) checked; 0 name matches, 0 host-path matches in 21 files |
+| Cohort disclosure risk | 2022–2025 have only 107–135 users each, so even aggregate per-cohort tables may identify individuals (R-007) |
+| Checks | 2/2 privacy checks PASS |
+
+**Verification:**
+
+| Check | Actual result |
+|---|---|
+| New fixture tests | **4 passed in 6.14s**, 0 failed, 0 skipped |
+| Full suite | **88 passed in 33.21s** (post-documentation re-run), 0 failed, 0 skipped |
+| Dependency consistency | `.venv/bin/python -m pip check` → `No broken requirements found.` |
+| Privacy scan | **28,459 names, 5,834 long names, 21 text files, 0 name matches, 0 host-path matches**, 2/2 checks PASS |
+| Privacy scan runtime | 5.16s, maximum RSS 122,184 KB |
+| Raw-data safety | Read-only access; no raw file, manifest or checksum modified |
+
+**Data/artifact changes:** No raw data changed. The privacy checker projects only `user_name` to build an exact set and writes aggregate counts plus relative file paths; it never emits a name. The provenance report contains source-level counts and public metadata only.
+
+**Decisions and deviations:** The provenance review deliberately did not query external sites to “fill in” a license, because that would not establish the terms of this prepared extract. Long names (≥12 chars) are tested by exact substring; 2–3-character names (254 of 28,459) are excluded to avoid false positives and the limitation is recorded. R-003 remains open pending owner input, and R-007 is opened for small-cohort disclosure risk.
+
+**Issues and limitations:** The local files cannot prove lineage, selection, consent or redistribution rights. The annual files are almost certainly not a representative ListenBrainz sample (R-006), and the 2026 file is partial (ends 2026-11-30). No username or listener history was written to reports, but the scan covers project text outputs only, not external copies or Git objects. Publication and any public demo remain gated on owner-supplied terms.
+
+**Git activity:** None. No commit, push, reset or GC.
+
+**Tracking changes:** P02.7 VERIFIED; tasks 16/55 (29%); P02 7/9; active task P02.8; test execution 88 passed in 33.21s; R-003 updated; R-007 added; handoff updated.
+
+**Owner approval:** Not requested; Phase 02 approval remains pending until P02.9. Owner input on PV-01…PV-06 is required before publication, not before local analysis.
+
+**Next action:** P02.8 — consolidate findings into a cleaning/split proposal, EDA notebook and `reports/dataset_audit.md`.
+
+### U-0030 — P02.8 and P02.9 verified
+
+**Date/time** — 2026-12-09 21:21 +07:00  
+**Scope** — P02.8 and P02.9  
+**Author** — Coding agent  
+**Status** — VERIFIED. Phase in owner review.
+
+Consolidation now requires the configured per-source row baseline, complete file lists, valid row counts and explicit passing checks. The notebook compares the row-based baseline with two 14-calendar-day windows and records cold listener and item coverage.
+
+| Change | Files |
+|---|---|
+| Hardened report reconciliation | `src/data/consolidation.py`, `scripts/audit_data.py`, `tests/test_data_consolidation.py` |
+| Added and executed the EDA notebook | `notebooks/01_dataset_exploration.ipynb` |
+| Rebuilt the consolidated evidence | `reports/dataset_audit.md`, four plots under `reports/figures/` |
+| Extended and refreshed the privacy check | `scripts/check_report_privacy.py`, `reports/phase02_privacy_check.json` |
+| Prepared phase handoff | `reports/phase02_completion_report.md`, `README.md`, `Tracking.md`, `UPDATE.md` |
+
+The first test run flagged two cases where the synthetic temporal fixture placed its checks under the global section. The fixture now matches the production top-level layout. After fixing the fixture, the full suite passed 103 tests. The notebook privacy regression added one test. A subsequent README edit failed the documentation check until it restored the Phase 01 review history and Phase 03 lock wording. The final rerun passed 104 tests in 37.74s with zero failed or skipped. The real audit passed all 42 published checks across 8,095,075 rows. A tampered report failed with exit 1 and preserved the previous output. The notebook executed in 26.8s. The dependency check passed. The notebook privacy scan initially treated escaped newlines as Windows paths. Scanning decoded notebook text resolved the false positives, and a regression test verifies that paths and names in notebook output are still detected. The final scan checked 26 files with zero long-name or host-path matches.
+
+The proposed 14-day test window expands coverage outside November 29 from 6 to 107,558 rows, while reducing validation to 60,025 rows from 170 listeners. R-005/R-006 carry into cleaned-data verification before training. R-003/R-007 remain open for publication. Raw data stayed read-only and the tests checked source checksums. No Git commit, push or reset occurred.
+
+**Owner decision** — Requested for the Phase 02 audit and preprocessing policy. Phase 03 remains locked pending separate authorization.
+
+### U-0031 — Owner approved Phase 02 and authorized Phase 03
+
+**Date** — 2026-12-09 (Asia/Phnom_Penh)  
+**Scope** — P02 approval, separate P03 authorization, P03.1 start  
+
+The owner said, “I approve Phase 02 and the proposed preprocessing policy in reports/dataset_audit.md.” The owner separately authorized Phase 03 and directed work to resume at P03.1. P03.5 must stop at the provisional split comparison for owner review. Phase 04 requires separate approval.
+
+Retain genuine repeats, eligible November 29 events and unconfirmed metadata duplicate candidates. Keep row-local IDs separate from learned mappings and prevent future-derived training changes. Preserve private handling, traceable exclusions and row reconciliation. Compare cleaned-data split candidates with warm/cold listeners, items and evaluation support.
+
+The existing WSL interpreter reports Python 3.12.9. Phase 02 checks are carried forward from U-0030. Tracking now records two approved phases and P03.1 in progress.
+
+### U-0032 — P03.1 schema and lineage contract
+
+**Date** — 2026-12-09 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+Version 1 Arrow schemas, source-row lineage, owner-only storage and atomic immutable runs are implemented in src/preprocessing/contract.py. The policy and config are in docs/phase03_preprocessing_contract.md and configs/preprocessing.yaml.
+
+**Verification** — 4 targeted tests passed in 1.59s, exit 0.
+
+WSL pytest covered lineage and reconciliation, interrupted and immutable publication, and the README approval workflow. The documentation test now checks the stable approval workflow instead of requiring a completed phase to stay locked. No raw data was read for this task.
+
+**Next authorized action** — P03.2 in progress.
+
+### U-0033 — P03.2 staged source validation
+
+**Date** — 2026-12-09 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+src/preprocessing/clean.py staged 8,095,075 eligible events and zero exclusions across all five sources. It reconciled row counts per file and kept the Parquet output and ledgers in owner-only WSL storage.
+
+**Verification** — 2 targeted tests passed in 5.42s, exit 0.
+
+The staging command exited 0 in 32.58s, peak RSS 425,240 KiB. Source SHA-256, size, row count and schemas matched the authorized manifest. Fixtures exercised recovery of one missing timestamp representation, disagreement quarantine, ordered reasons, UUID normalization, and distinct null and empty tags. No optional numeric values required nullification on the baseline. Metadata candidates and source flags did not cause exclusions.
+
+**Next authorized action** — P03.3 in progress.
+
+### U-0034 — P03.3 exact duplicate adjudication
+
+**Date** — 2026-12-09 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+src/preprocessing/deduplicate.py found zero exact exclusions and reconciled all 8,095,075 events. It uses exact user, timestamp and direct recording IDs with a stable source-order survivor. Metadata-only matches are retained.
+
+**Verification** — 2 targeted tests passed in 5.71s, exit 0.
+
+The exact duplicate scan exited 0 in 12.41s, peak RSS 328,632 KiB. Fixtures checked cross-file survivor order, retained genuine repeats and conflicting recording IDs, and verified that a metadata-only candidate remains in the retained view. Hashes only select keys for exact comparison. Exclusion ledgers remain in private WSL storage.
+
+**Next authorized action** — P03.4 in progress.
+
+### U-0035 — P03.4 direct recording identity and training-scoped aliases
+
+**Date** — 2026-12-09 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+src/preprocessing/identity.py indexed 8,095,075 direct recording keys with intact source lineage: 237,011 observed MBIDs and 7,858,064 MSID fallbacks. The separate alias fitter accepts evidence strictly before a candidate training boundary and only applies inferred aliases to holdouts lacking a direct MBID.
+
+**Verification** — 2 targeted tests passed in 4.96s, exit 0.
+
+P03-I01 resolved. The first fixture run failed because Arrow requires namespace prefix scalars to match the large-string identifier type. Explicit large-string scalars fixed the join. The successful regression covered future conflicts, boundary equality, ambiguous train mappings and immutable training keys. The real private index run exited 0 in 19.34s, peak RSS 323,544 KiB. Learned lookup tables are computed independently per candidate and are not persisted as a final mapping.
+
+**Next authorized action** — P03.5 in progress.
+
+### U-0036 — P03.5 split comparison delivered for owner review
+
+**Date** — 2026-12-09 (Asia/Phnom_Penh)
+
+**Status** — Provisional comparison verified. Cutoff selection and finalized split outputs await the owner's decision, so P03.5 is not counted as a completed Plan task.
+
+Implemented group-preserving candidate partitioning and training-referenced coverage in src/preprocessing/split.py. scripts/compare_preprocessing.py publishes aggregate reports/phase03_split_comparison.md and its JSON companion. The existing data configuration still has null cutoffs. No finalized train, validation or test files were written.
+
+The comparison command exited 0 in 36.56s, peak RSS 840,236 KiB. All 12 targeted tests passed in 5.78s with zero failures or skips. Checks covered equal timestamp groups, train-only aliases, retained repeat listens, immutability, exclusion ledgers, and evaluation support outside the burst. Each candidate reconciled 8,095,075 retained rows, the source checksums still matched, and the new reports had zero host-path matches. The private run directories are mode 0700.
+
+All 1,377,522 burst-day events were retained. The burst includes 27,900 listeners, compared with 7,194 across the remainder of the same UTC year. The busiest hour has 72,138 events, and the largest same-second group has 50. The broad source categories show composition differences without establishing the cause. The row-based candidate uses the nearest whole timestamp-group boundary, which places 17 more events into validation than the Phase 02 diagnostic, with six non-burst test events and no qualifying catalog positives there. The 14-day candidate has 107,558 non-burst test events, including 31,444 warm-listener catalog-positive events across 145 listeners, and fewer validation positives. Both have severe cold start.
+
+**Owner decision** — Review the alternatives at P03.5. Work stops here pending cutoff direction. Phase 04 remains locked.
 
 ## 4. Entry template — copy for each future update
 
