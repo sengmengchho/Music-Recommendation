@@ -6,4 +6,4 @@ Primary exclusion precedence is invalid timestamp, invalid user ID, missing or u
 
 Use the existing WSL Python environment and owner-only storage outside the repository for row-level data. A completed run directory is published atomically after reconciliation. Partial runs stay in temporary storage and previously completed directories remain immutable. Aggregate comparison evidence can go under `reports/`.
 
-The direct identifier comes from the row's valid MBID, or its namespaced MSID. Learned aliases are a separate artifact scoped to the permitted training window. A held-out row or a learned mapping must never rewrite the direct identifiers of training rows. The split policy remains provisional pending the owner's P03.5 decision.
+The direct identifier comes from the row's valid MBID, or its namespaced MSID. Learned aliases are a separate artifact scoped to the permitted training window. A held-out row or a learned mapping must never rewrite the direct identifiers of training rows. The approved UTC cutoffs are in configs/data.yaml. The private splits-v1 manifest records source and artifact hashes, reconciliation and frozen test scoring.

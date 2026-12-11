@@ -1,0 +1,224 @@
+{
+  "authorization": {
+    "required": "Separate owner authorization of this reviewed lock digest before P06.4",
+    "test_payload_validation": "Expected digests copied from approved Phase 04 manifest; check actual test file hashes after authorization, before scoring"
+  },
+  "config_sha256": {
+    "data.yaml": "3f1a77de50fa4099c6902c4925a79c986ece545a770e9fe5a6cf4e3a0d0c2f95",
+    "evaluation.yaml": "a9414408f2b8dff4a602ac61335328df07d885d295eea603d385ddda0d50406c",
+    "hybrid.yaml": "28b53055f6345ff98c31a961d66971b50e7c041337b5cf5e78dabd316e29ec87",
+    "models.yaml": "b3168a1ad7c79956ce172711619996de776678de6d1fa04c56879aa6c79fb292",
+    "preprocessing.yaml": "e5a4876ffd1a90d553cb70e93b4dc9f080729b26eb8be91efc52148b13da22ee"
+  },
+  "deployment": {
+    "rule": "Among verified CPU models, maximize validation repeat-allowed NDCG@10. Break ties by lower recorded validation p95 latency, then by frozen candidate order. Final test evidence does not change selection, hyperparameters, or protocol.",
+    "scores_frozen_for_p06_6": {
+      "als": {
+        "validation_p95_ms_both_protocols": 40.6566319997637,
+        "validation_repeat_ndcg_at_10": 0.04915671074046767
+      },
+      "content_based": {
+        "validation_p95_ms_both_protocols": 61.668606700504824,
+        "validation_repeat_ndcg_at_10": 0.034336507320097825
+      },
+      "hybrid": {
+        "validation_p95_ms_both_protocols": 231.9551032000028,
+        "validation_repeat_ndcg_at_10": 0.054706089610010444
+      },
+      "item_knn": {
+        "validation_p95_ms_both_protocols": 14.484373099867296,
+        "validation_repeat_ndcg_at_10": 0.03516375392318417
+      },
+      "popularity": {
+        "validation_p95_ms_both_protocols": 235.04029544992582,
+        "validation_repeat_ndcg_at_10": 0.007873919851138838
+      }
+    },
+    "tie_order": [
+      "popularity",
+      "content_based",
+      "item_knn",
+      "als",
+      "hybrid"
+    ]
+  },
+  "evaluation": {
+    "denominators": {
+      "catalog_coverage": "distinct recommended items divided by frozen training catalog size",
+      "eligible_query": "at least one in-catalog relevant pair after protocol and slice filters",
+      "hit_rate": "queries with any hit divided by eligible queries",
+      "map": "sum of precision at hit positions divided by min(K, eligible relevant pairs)",
+      "ndcg": "binary DCG divided by ideal binary DCG at K",
+      "precision": "hits divided by K",
+      "recall": "hits divided by unique eligible relevant pairs",
+      "unsupported_query": "report count and omit from precision, recall, NDCG, MAP and hit-rate means"
+    },
+    "k": [
+      5,
+      10,
+      20
+    ],
+    "metrics": [
+      "precision",
+      "recall",
+      "ndcg",
+      "map",
+      "hit_rate",
+      "catalog_coverage"
+    ],
+    "novel": {
+      "candidate_mask": "training catalog minus this listener's training history",
+      "relevance": "unique eligible held-out pairs minus this listener's training history"
+    },
+    "ranking": "frozen model, ascending catalog index for score ties, frozen Phase 05 popularity fill",
+    "repeat_allowed": {
+      "candidate_mask": "training catalog",
+      "relevance": "unique held-out recording pairs in catalog"
+    },
+    "report": {
+      "burst_utc_day": "2026-11-29",
+      "fallback": "report queries with any fill, entirely fallback queries, and fallback positions",
+      "item_cohorts": "warm if training catalog index exists; otherwise cold and counted as ineligible",
+      "latency": "WSL CPU wall time per query for both protocols, one BLAS thread, include source retrieval",
+      "listener_cohorts": [
+        "all",
+        "warm",
+        "cold"
+      ],
+      "long_tail": "report share of recommended positions in lowest 80% of train catalog by raw play count; ties by ascending catalog index",
+      "slice_rule": "include listeners with held-out events in the slice; evaluate their same ranking against slice-local relevance",
+      "slices": [
+        "all",
+        "burst_utc_day",
+        "outside_burst_utc_day"
+      ],
+      "unsupported": "report zero-positive queries and excluded cold positives separately",
+      "user_coverage": "queries with a nonempty recommendation list divided by queries in the cohort"
+    },
+    "training_history": "fixed Phase 04 training histories; unseen listener history is empty",
+    "universe": "full frozen training catalog; hybrid rescoring is bounded to its eligible head union"
+  },
+  "expected_test_input_sha256": {
+    "test_queries.parquet": "7b1ec4689d1fb65438c744d163c8c7f97c131baf2d3888a1cec738ec49ef2708",
+    "test_relevance.parquet": "2b063c3001beff0b04dd464bb40302a04e36833bf9d5bd3a56262f68a05709b7"
+  },
+  "hybrid_configuration": {
+    "candidate_limit_per_source": 256,
+    "component_order": [
+      "popularity",
+      "content_based",
+      "item_knn",
+      "als"
+    ],
+    "parameters": {
+      "name": "adaptive_10000_minmax",
+      "normalizer": "minmax",
+      "short_history_max": 10000,
+      "short_weights": [
+        0.1,
+        0.4,
+        0.1,
+        0.4
+      ],
+      "weights": [
+        0.1,
+        0.2,
+        0.4,
+        0.3
+      ]
+    },
+    "seed": 42,
+    "selection_rule": {
+      "k": 10,
+      "metric": "ndcg",
+      "population": "eligible_queries",
+      "protocol": "repeat_allowed",
+      "tie_break": "configuration_order"
+    }
+  },
+  "phase03_cutoffs_utc": {
+    "test_start_utc": "2026-11-17T00:00:00Z",
+    "validation_start_utc": "2026-11-03T00:00:00Z"
+  },
+  "source_sha256": {
+    "scripts/train_models.py": "de7b16506a22e5512a9f22aa28aca1e08ee5997e96acbc39f7b8060cbcd9f168",
+    "scripts/tune_hybrid.py": "781f59ad45e7a7b642d4f2b1ffbc608fe042adbc9468c44bbef3b84b493df80c",
+    "src/evaluation/benchmark.py": "d45ded050bf59a4ecb3a8d858383d3fad45dc4c6adfa3c52c8643dadc083307a",
+    "src/evaluation/hybrid_validation.py": "53879d42074c95ecd04642c80a420400df353fd9172c2390021301c3ed67892b",
+    "src/evaluation/metrics.py": "9b4d271ac19397c93736631c022dbc8b41f659ed98423feb47c0baededea0104",
+    "src/evaluation/phase06_lock.py": "8ca7f1d4b3e4edc2ecaf4f97b1bfb7d6216cacc208c95ca5aad6492bc1915bc7",
+    "src/models/als.py": "54c65ead012cb7647210a6d0e35003a438f711a7ff59f5295a7c12ec66c6ebb7",
+    "src/models/bundle.py": "406c59841085ea43a539bdd840cc94d35f591be0db7aeb27bd60a0b83f4a6efe",
+    "src/models/content_based.py": "843b86ffed2dfc261bc3b422293fd75c2dc6f93c1e49ec5b705cf2ed18ab5522",
+    "src/models/contracts.py": "d970348590a9da8c79e75a6b5697b50c98b1cba6bb2f9c8e07b2a4926e2ee45a",
+    "src/models/hybrid.py": "2c00ad1fabe910f5335b9a9f510d4214dbd0fdf5f346227c79ae57c1f1ad3295",
+    "src/models/item_knn.py": "14f0fad0283de578ebf81a1e9cab2b4cd6a31fdd35e8659049c4de2f7da882f4",
+    "src/models/popularity.py": "228d03715f07925f52df15426c3b0395f56d480b519b0d81342161fe770aac68"
+  },
+  "standalone_configuration": {
+    "als": {
+      "confidence": "1 + confidence_scale * log1p(training_play_count)",
+      "confidence_scale": 40.0,
+      "estimator_alpha": 1.0,
+      "factors": 32,
+      "implicit_version": "0.7.3",
+      "iterations": 8,
+      "num_threads": 4,
+      "random_state": 42,
+      "regularization": 0.05,
+      "use_cg": true
+    },
+    "content_based": {
+      "profile_weights": "log1p_plays",
+      "similarity": "cosine"
+    },
+    "item_knn": {
+      "k_neighbors": 20,
+      "largest_block_nnz": 1660091,
+      "min_item_listeners": 3,
+      "min_shared_listeners": 2,
+      "shrink": 0.0,
+      "similarity": "binary_user_cosine",
+      "supported_items": 49876,
+      "working_rows": 128
+    },
+    "popularity": {
+      "min_listens": 1,
+      "score": "unique_users"
+    }
+  },
+  "standalone_manifests_sha256": {
+    "als": "9fe2a2b274fd050b4b5a4423a56b9747b55a304e8122802420626bf948bf7d9b",
+    "content_based": "34bc83ed8368068985467ff04b5012bad245dff2f3051a18c0c9f270a990ccc3",
+    "item_knn": "a16034022cc987f21027288b6182bc40ab7979c6a40954b66a055b10c085e2fc",
+    "popularity": "8f3c4ca6a4b2f5fa24e4852c84117c726a2542afde6432ff944630990b6334fb"
+  },
+  "standalone_payload_sha256": {
+    "als": {
+      "item_factors.npy": "081226fde02bf9addcd0e47e2e8b834a94939201a9801bf8de03a60915c6301b",
+      "user_factors.npy": "0a87c21ada9a1818519b68be302869634511324c590f31ec3f695269df76a422"
+    },
+    "content_based": {
+      "user_profiles.npz": "cbba11620cb015c7daf37952271033cd25d9de9de904ce8a5f7a1e5778ea9b15"
+    },
+    "item_knn": {
+      "neighbors.npz": "02e080a12ba7ac0ecd921904bece6d6f4567bf63e130798c1327d13f956076b7",
+      "supported_items.npy": "26d72ac3bb496ff1b454a13003d5f05a1df617a3ab5d6f9468bd11ad7dd43a87"
+    },
+    "popularity": {
+      "fallback_order.npy": "3b2d658933163b81141b701eb38b1e9e3c583a7ca963f9c7b79e3b67169f4683",
+      "scores.npy": "1a2bb20543639b07229afa49ca77e0273c4f22e9c4dd446c860747826a1a8bd7"
+    }
+  },
+  "status": "locked_pending_owner_test_authorization",
+  "test_scoring": "frozen",
+  "upstream_sha256": {
+    "hybrid_private_manifest": "cc44d876caef085dc9b76d013ffa3b07825656ce2a73594a7ae024569baa7570",
+    "hybrid_validation": "cc44d876caef085dc9b76d013ffa3b07825656ce2a73594a7ae024569baa7570",
+    "phase03_split": "6229d4db2ac79ace1be1677b59e501fbb6d5714d2f0a184066565a4b1f08344e",
+    "phase04_feature_manifest": "3ed759e2fb9bc19bf079e8442b3cc9c6890c5d65d3dca00d6602b366a1d9bed5",
+    "phase05_model_manifest": "801eef7f0c65c3c9d87d3151409ca4e0d862b3139aff1791bc4f772271275fc8",
+    "phase05_validation_baseline": "705d3ed04e885f0ea0f7d56dba554f04790b5fbb5004168f7f5fb4d014413dd6"
+  },
+  "version": 1
+}

@@ -36,7 +36,7 @@ als:
   alpha: 40.0
   iterations: 15
   confidence_input: log1p_play_count
-  confidence_note: "implicit applies 1 + alpha * value; verify the convention in P04/P05"
+  confidence_note: "Phase 04 stores 1 + alpha * log1p(count) for observed pairs; pass estimator alpha=1.0"
   use_gpu: false
   random_state: 42
 

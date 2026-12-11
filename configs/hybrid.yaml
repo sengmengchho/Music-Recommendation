@@ -1,0 +1,34 @@
+version: 1
+approved_standalone_manifest_sha256: "801eef7f0c65c3c9d87d3151409ca4e0d862b3139aff1791bc4f772271275fc8"
+seed: 42
+candidate_limit: 256
+selection: {protocol: repeat_allowed, metric: ndcg, k: 10, population: eligible_queries, tie_break: configuration_order}
+trials:
+  - {name: weighted_equal_minmax, normalizer: minmax, weights: [0.25, 0.25, 0.25, 0.25]}
+  - {name: weighted_als_minmax, normalizer: minmax, weights: [0.10, 0.20, 0.20, 0.50]}
+  - {name: weighted_knn_minmax, normalizer: minmax, weights: [0.10, 0.20, 0.45, 0.25]}
+  - {name: weighted_equal_rank, normalizer: reciprocal_rank, weights: [0.25, 0.25, 0.25, 0.25]}
+  - {name: weighted_als_rank, normalizer: reciprocal_rank, weights: [0.10, 0.20, 0.20, 0.50]}
+  - {name: weighted_knn_rank, normalizer: reciprocal_rank, weights: [0.10, 0.20, 0.45, 0.25]}
+  - name: adaptive_5000_minmax
+    normalizer: minmax
+    weights: [0.10, 0.15, 0.25, 0.50]
+    short_weights: [0.15, 0.40, 0.20, 0.25]
+    short_history_max: 5000
+  - name: adaptive_5000_rank
+    normalizer: reciprocal_rank
+    weights: [0.10, 0.15, 0.25, 0.50]
+    short_weights: [0.15, 0.40, 0.20, 0.25]
+    short_history_max: 5000
+  - name: adaptive_10000_minmax
+    normalizer: minmax
+    weights: [0.10, 0.20, 0.40, 0.30]
+    short_weights: [0.10, 0.40, 0.10, 0.40]
+    short_history_max: 10000
+  - name: adaptive_10000_rank
+    normalizer: reciprocal_rank
+    weights: [0.10, 0.20, 0.40, 0.30]
+    short_weights: [0.10, 0.40, 0.10, 0.40]
+    short_history_max: 10000
+  - {name: weighted_als_minmax_128, normalizer: minmax, weights: [0.10, 0.20, 0.20, 0.50], candidate_limit: 128}
+  - {name: weighted_als_rank_128, normalizer: reciprocal_rank, weights: [0.10, 0.20, 0.20, 0.50], candidate_limit: 128}

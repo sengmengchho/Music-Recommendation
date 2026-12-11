@@ -7,6 +7,7 @@ root so the project can move between machines without absolute paths.
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -89,6 +90,26 @@ def resolve_path(value: str | Path) -> Path:
     if path.is_absolute():
         return path
     return (PROJECT_ROOT / path).resolve()
+
+
+def split_cutoff_seconds(config: dict[str, Any]) -> tuple[int, int]:
+    """Read explicit, ordered UTC cutoffs at whole-second precision."""
+    cutoffs = _require_mapping(config["split"]["cutoffs"], "data.split.cutoffs")
+    seconds = []
+    for name in ("validation_start_utc", "test_start_utc"):
+        context = f"data.split.cutoffs.{name}"
+        value = _require_str(_get(cutoffs, name, "data.split.cutoffs"), context)
+        try:
+            instant = datetime.fromisoformat(value)
+        except ValueError as exc:
+            raise ConfigError(f"{context} must be an ISO 8601 UTC timestamp") from exc
+        if instant.utcoffset() != timedelta(0) or instant.microsecond:
+            raise ConfigError(f"{context} must explicitly use UTC at whole-second precision")
+        seconds.append(int(instant.timestamp()))
+    validation, test = seconds
+    if validation >= test:
+        raise ConfigError("data.split.cutoffs must put validation before test")
+    return validation, test
 
 
 def validate_data_config(config: dict[str, Any]) -> None:
@@ -241,6 +262,8 @@ def validate_data_config(config: dict[str, Any]) -> None:
         raise ConfigError("data.split fractions must sum to 1.0")
     if "cutoffs" not in split:
         raise ConfigError("data.split is missing required key 'cutoffs'")
+    if split["cutoffs"] is not None:
+        split_cutoff_seconds(config)
 
     identity = _require_mapping(_get(config, "identity", "data"), "data.identity")
     _require_str(_get(identity, "mbid_field", "data.identity"), "data.identity.mbid_field")
