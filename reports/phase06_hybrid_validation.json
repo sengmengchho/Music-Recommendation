@@ -1,0 +1,3505 @@
+{
+  "archived_cold_popularity_comparison": {
+    "play_count": {
+      "novel": {
+        "all_fallback_queries": 0,
+        "cold_item_positives": 1418,
+        "eligible_catalog_positives": 277,
+        "eligible_queries": 14,
+        "fallback_items": 0,
+        "metrics": {
+          "10": {
+            "catalog_coverage": 7.303908321342751e-06,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "20": {
+            "catalog_coverage": 1.4607816642685501e-05,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "5": {
+            "catalog_coverage": 3.6519541606713753e-06,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "queries": 32,
+        "queries_with_fallback": 0,
+        "returned_items": 640,
+        "unsupported_queries": 18
+      },
+      "repeat_allowed": {
+        "all_fallback_queries": 0,
+        "cold_item_positives": 1418,
+        "eligible_catalog_positives": 277,
+        "eligible_queries": 14,
+        "fallback_items": 0,
+        "metrics": {
+          "10": {
+            "catalog_coverage": 7.303908321342751e-06,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "20": {
+            "catalog_coverage": 1.4607816642685501e-05,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "5": {
+            "catalog_coverage": 3.6519541606713753e-06,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "queries": 32,
+        "queries_with_fallback": 0,
+        "returned_items": 640,
+        "unsupported_queries": 18
+      }
+    },
+    "unique_users": {
+      "novel": {
+        "all_fallback_queries": 0,
+        "cold_item_positives": 1418,
+        "eligible_catalog_positives": 277,
+        "eligible_queries": 14,
+        "fallback_items": 0,
+        "metrics": {
+          "10": {
+            "catalog_coverage": 7.303908321342751e-06,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "20": {
+            "catalog_coverage": 1.4607816642685501e-05,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "5": {
+            "catalog_coverage": 3.6519541606713753e-06,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "queries": 32,
+        "queries_with_fallback": 0,
+        "returned_items": 640,
+        "unsupported_queries": 18
+      },
+      "repeat_allowed": {
+        "all_fallback_queries": 0,
+        "cold_item_positives": 1418,
+        "eligible_catalog_positives": 277,
+        "eligible_queries": 14,
+        "fallback_items": 0,
+        "metrics": {
+          "10": {
+            "catalog_coverage": 7.303908321342751e-06,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "20": {
+            "catalog_coverage": 1.4607816642685501e-05,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "5": {
+            "catalog_coverage": 3.6519541606713753e-06,
+            "hit_rate": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "queries": 32,
+        "queries_with_fallback": 0,
+        "returned_items": 640,
+        "unsupported_queries": 18
+      }
+    }
+  },
+  "candidate_universe": "full_eligible_training_catalog",
+  "component_order": [
+    "popularity",
+    "content_based",
+    "item_knn",
+    "als"
+  ],
+  "effective_candidate_limit": 256,
+  "elapsed_seconds": 86.06,
+  "fit_split": "frozen_train_components",
+  "hybrid_config_sha256": "28b53055f6345ff98c31a961d66971b50e7c041337b5cf5e78dabd316e29ec87",
+  "peak_rss_kib": 733140,
+  "retrieval_cache_seconds": 26.67,
+  "retrieval_head_array_bytes": 3295296,
+  "seed": 42,
+  "selected_parameters": {
+    "name": "adaptive_10000_minmax",
+    "normalizer": "minmax",
+    "short_history_max": 10000,
+    "short_weights": [
+      0.1,
+      0.4,
+      0.1,
+      0.4
+    ],
+    "weights": [
+      0.1,
+      0.2,
+      0.4,
+      0.3
+    ]
+  },
+  "selected_validation": {
+    "latency_ms_both_protocols": {
+      "mean": 160.2640431411767,
+      "p50": 182.12642150000136,
+      "p95": 231.9551032000028
+    },
+    "protocols": {
+      "novel": {
+        "all": {
+          "all_fallback_queries": 32,
+          "cold_item_positives": 11872,
+          "eligible_catalog_positives": 3838,
+          "eligible_queries": 123,
+          "fallback_items": 640,
+          "metrics": {
+            "10": {
+              "catalog_coverage": 0.0008823121252182043,
+              "hit_rate": 0.016260162601626018,
+              "map": 0.0004336043360433604,
+              "ndcg": 0.001586902445452529,
+              "precision": 0.0016260162601626016,
+              "recall": 0.0008347851335656213
+            },
+            "20": {
+              "catalog_coverage": 0.001696697903047921,
+              "hit_rate": 0.04878048780487805,
+              "map": 0.0004164330939797224,
+              "ndcg": 0.002609602738714216,
+              "precision": 0.0028455284552845526,
+              "recall": 0.002160749258044116
+            },
+            "5": {
+              "catalog_coverage": 0.0004564942700839219,
+              "hit_rate": 0.016260162601626018,
+              "map": 0.0008672086720867208,
+              "ndcg": 0.002445407968692275,
+              "precision": 0.0032520325203252032,
+              "recall": 0.0008347851335656213
+            }
+          },
+          "queries": 170,
+          "queries_with_fallback": 32,
+          "returned_items": 3400,
+          "unsupported_queries": 47
+        },
+        "cold": {
+          "all_fallback_queries": 32,
+          "cold_item_positives": 1418,
+          "eligible_catalog_positives": 277,
+          "eligible_queries": 14,
+          "fallback_items": 640,
+          "metrics": {
+            "10": {
+              "catalog_coverage": 7.303908321342751e-06,
+              "hit_rate": 0.0,
+              "map": 0.0,
+              "ndcg": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "20": {
+              "catalog_coverage": 1.4607816642685501e-05,
+              "hit_rate": 0.0,
+              "map": 0.0,
+              "ndcg": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "5": {
+              "catalog_coverage": 3.6519541606713753e-06,
+              "hit_rate": 0.0,
+              "map": 0.0,
+              "ndcg": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          },
+          "queries": 32,
+          "queries_with_fallback": 32,
+          "returned_items": 640,
+          "unsupported_queries": 18
+        },
+        "warm": {
+          "all_fallback_queries": 0,
+          "cold_item_positives": 10454,
+          "eligible_catalog_positives": 3561,
+          "eligible_queries": 109,
+          "fallback_items": 0,
+          "metrics": {
+            "10": {
+              "catalog_coverage": 0.0008808513435539357,
+              "hit_rate": 0.01834862385321101,
+              "map": 0.0004892966360856268,
+              "ndcg": 0.0017907247778959732,
+              "precision": 0.001834862385321101,
+              "recall": 0.000942005242463958
+            },
+            "20": {
+              "catalog_coverage": 0.001696697903047921,
+              "hit_rate": 0.05504587155963303,
+              "map": 0.000469919913389962,
+              "ndcg": 0.0029447810721270513,
+              "precision": 0.003211009174311927,
+              "recall": 0.00243827668568281
+            },
+            "5": {
+              "catalog_coverage": 0.0004557638792517876,
+              "hit_rate": 0.01834862385321101,
+              "map": 0.0009785932721712537,
+              "ndcg": 0.0027594970655885308,
+              "precision": 0.003669724770642202,
+              "recall": 0.000942005242463958
+            }
+          },
+          "queries": 138,
+          "queries_with_fallback": 0,
+          "returned_items": 2760,
+          "unsupported_queries": 29
+        }
+      },
+      "repeat_allowed": {
+        "all": {
+          "all_fallback_queries": 32,
+          "cold_item_positives": 11872,
+          "eligible_catalog_positives": 24872,
+          "eligible_queries": 148,
+          "fallback_items": 640,
+          "metrics": {
+            "10": {
+              "catalog_coverage": 0.0008720866535683245,
+              "hit_rate": 0.20270270270270271,
+              "map": 0.035527134277134276,
+              "ndcg": 0.054706089610010444,
+              "precision": 0.0554054054054054,
+              "recall": 0.008039119567007345
+            },
+            "20": {
+              "catalog_coverage": 0.0017134968921870093,
+              "hit_rate": 0.2702702702702703,
+              "map": 0.028979693020424444,
+              "ndcg": 0.053274835048526356,
+              "precision": 0.05135135135135135,
+              "recall": 0.01316916747945397
+            },
+            "5": {
+              "catalog_coverage": 0.00044407762593763926,
+              "hit_rate": 0.12162162162162163,
+              "map": 0.039346846846846854,
+              "ndcg": 0.05113924752089626,
+              "precision": 0.05135135135135135,
+              "recall": 0.004590514647730873
+            }
+          },
+          "queries": 170,
+          "queries_with_fallback": 32,
+          "returned_items": 3400,
+          "unsupported_queries": 22
+        },
+        "cold": {
+          "all_fallback_queries": 32,
+          "cold_item_positives": 1418,
+          "eligible_catalog_positives": 277,
+          "eligible_queries": 14,
+          "fallback_items": 640,
+          "metrics": {
+            "10": {
+              "catalog_coverage": 7.303908321342751e-06,
+              "hit_rate": 0.0,
+              "map": 0.0,
+              "ndcg": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "20": {
+              "catalog_coverage": 1.4607816642685501e-05,
+              "hit_rate": 0.0,
+              "map": 0.0,
+              "ndcg": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "5": {
+              "catalog_coverage": 3.6519541606713753e-06,
+              "hit_rate": 0.0,
+              "map": 0.0,
+              "ndcg": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          },
+          "queries": 32,
+          "queries_with_fallback": 32,
+          "returned_items": 640,
+          "unsupported_queries": 18
+        },
+        "warm": {
+          "all_fallback_queries": 0,
+          "cold_item_positives": 10454,
+          "eligible_catalog_positives": 24595,
+          "eligible_queries": 134,
+          "fallback_items": 0,
+          "metrics": {
+            "10": {
+              "catalog_coverage": 0.0008698954810719215,
+              "hit_rate": 0.22388059701492538,
+              "map": 0.039238924425491595,
+              "ndcg": 0.06042165121105631,
+              "precision": 0.06119402985074626,
+              "recall": 0.008879027581470798
+            },
+            "20": {
+              "catalog_coverage": 0.0017120361105227408,
+              "hit_rate": 0.29850746268656714,
+              "map": 0.032007422141961325,
+              "ndcg": 0.05884086259090971,
+              "precision": 0.056716417910447764,
+              "recall": 0.01454505064894916
+            },
+            "5": {
+              "catalog_coverage": 0.0004418864534412364,
+              "hit_rate": 0.13432835820895522,
+              "map": 0.043457711442786075,
+              "ndcg": 0.056482153978303334,
+              "precision": 0.056716417910447764,
+              "recall": 0.005070120655702754
+            }
+          },
+          "queries": 138,
+          "queries_with_fallback": 0,
+          "returned_items": 2760,
+          "unsupported_queries": 4
+        }
+      }
+    },
+    "ranking_sha256": "18e921b2bc04fa634dbc258bf9bdc9fe4afeb86165a2884139fda3162dbb3e7e",
+    "scope": "validation_full_eligible_training_catalog"
+  },
+  "selection": {
+    "k": 10,
+    "metric": "ndcg",
+    "population": "eligible_queries",
+    "protocol": "repeat_allowed",
+    "tie_break": "configuration_order"
+  },
+  "selection_split": "validation",
+  "standalone_baseline_sha256": "705d3ed04e885f0ea0f7d56dba554f04790b5fbb5004168f7f5fb4d014413dd6",
+  "standalone_manifest_sha256": "801eef7f0c65c3c9d87d3151409ca4e0d862b3139aff1791bc4f772271275fc8",
+  "test_scoring": "frozen",
+  "trials": [
+    {
+      "cached_evaluation_seconds": 1.43,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "weighted_equal_minmax",
+        "normalizer": "minmax",
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      },
+      "selection_ndcg_at_10": 0.0480491361066263,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 8.207427205882526,
+          "p50": 7.50241150000619,
+          "p95": 12.306589350008322
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0006325184606282821,
+                  "hit_rate": 0.056910569105691054,
+                  "map": 0.002172538392050587,
+                  "ndcg": 0.007046657352146385,
+                  "precision": 0.007317073170731709,
+                  "recall": 0.003038189436384638
+                },
+                "20": {
+                  "catalog_coverage": 0.0012599241854316244,
+                  "hit_rate": 0.06504065040650407,
+                  "map": 0.001265829763216523,
+                  "ndcg": 0.005481546236251019,
+                  "precision": 0.004471544715447155,
+                  "recall": 0.0033449849571700343
+                },
+                "5": {
+                  "catalog_coverage": 0.0003016514136714556,
+                  "hit_rate": 0.024390243902439025,
+                  "map": 0.0024932249322493225,
+                  "ndcg": 0.0052028080115672035,
+                  "precision": 0.004878048780487806,
+                  "recall": 0.0004110873628769162
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0006325184606282821,
+                  "hit_rate": 0.06422018348623854,
+                  "map": 0.0024515800203873603,
+                  "ndcg": 0.007951732608385371,
+                  "precision": 0.008256880733944955,
+                  "recall": 0.0034284156025257842
+                },
+                "20": {
+                  "catalog_coverage": 0.0012599241854316244,
+                  "hit_rate": 0.07339449541284404,
+                  "map": 0.0014284134025287368,
+                  "ndcg": 0.0061855980464117005,
+                  "precision": 0.005045871559633028,
+                  "recall": 0.0037746160525863695
+                },
+                "5": {
+                  "catalog_coverage": 0.0003016514136714556,
+                  "hit_rate": 0.027522935779816515,
+                  "map": 0.002813455657492355,
+                  "ndcg": 0.005871058581860238,
+                  "precision": 0.005504587155963304,
+                  "recall": 0.0004638875746225752
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007252780963093352,
+                  "hit_rate": 0.19594594594594594,
+                  "map": 0.030694980694980695,
+                  "ndcg": 0.0480491361066263,
+                  "precision": 0.04797297297297297,
+                  "recall": 0.006393391259057137
+                },
+                "20": {
+                  "catalog_coverage": 0.0014162278235083593,
+                  "hit_rate": 0.3108108108108108,
+                  "map": 0.024648736628225792,
+                  "ndcg": 0.04941833603825419,
+                  "precision": 0.04932432432432433,
+                  "recall": 0.011638424181197593
+                },
+                "5": {
+                  "catalog_coverage": 0.00035204838108872057,
+                  "hit_rate": 0.10810810810810811,
+                  "map": 0.03729729729729729,
+                  "ndcg": 0.04852993220396186,
+                  "precision": 0.05,
+                  "recall": 0.002376659389833692
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007252780963093352,
+                  "hit_rate": 0.21641791044776118,
+                  "map": 0.03390191897654584,
+                  "ndcg": 0.053069195102840985,
+                  "precision": 0.05298507462686568,
+                  "recall": 0.007061357510003404
+                },
+                "20": {
+                  "catalog_coverage": 0.0014162278235083593,
+                  "hit_rate": 0.34328358208955223,
+                  "map": 0.027223977768488193,
+                  "ndcg": 0.05458144577359418,
+                  "precision": 0.054477611940298515,
+                  "recall": 0.012854378946397344
+                },
+                "5": {
+                  "catalog_coverage": 0.00035204838108872057,
+                  "hit_rate": 0.11940298507462686,
+                  "map": 0.041194029850746265,
+                  "ndcg": 0.05360022362825639,
+                  "precision": 0.05522388059701493,
+                  "recall": 0.002624967087279003
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "f54daecf6c3494a6273d68d062c4cb0a395cee01e6632cf4605d414e567fe026",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": null
+    },
+    {
+      "cached_evaluation_seconds": 1.36,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "weighted_als_minmax",
+        "normalizer": "minmax",
+        "weights": [
+          0.1,
+          0.2,
+          0.2,
+          0.5
+        ]
+      },
+      "selection_ndcg_at_10": 0.045842734151295216,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.834211376470284,
+          "p50": 7.3938735000069755,
+          "p95": 11.35262605000662
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0006953320721918299,
+                  "hit_rate": 0.024390243902439025,
+                  "map": 0.0004887727448703059,
+                  "ndcg": 0.0020556181071965645,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0005936590073096762
+                },
+                "20": {
+                  "catalog_coverage": 0.0012716104387457728,
+                  "hit_rate": 0.04878048780487805,
+                  "map": 0.0003879745094443426,
+                  "ndcg": 0.002483995225339459,
+                  "precision": 0.0028455284552845526,
+                  "recall": 0.001148237783054754
+                },
+                "5": {
+                  "catalog_coverage": 0.0003746904968848831,
+                  "hit_rate": 0.008130081300813009,
+                  "map": 0.0005420054200542005,
+                  "ndcg": 0.0013787000214374638,
+                  "precision": 0.0016260162601626016,
+                  "recall": 0.00025406504065040653
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0006953320721918299,
+                  "hit_rate": 0.027522935779816515,
+                  "map": 0.0005515508955875928,
+                  "ndcg": 0.00231964245124016,
+                  "precision": 0.002752293577981652,
+                  "recall": 0.0006699087880650473
+                },
+                "20": {
+                  "catalog_coverage": 0.0012716104387457728,
+                  "hit_rate": 0.05504587155963303,
+                  "map": 0.0004378060978133407,
+                  "ndcg": 0.00280304048363994,
+                  "precision": 0.0032110091743119264,
+                  "recall": 0.0012957178652819698
+                },
+                "5": {
+                  "catalog_coverage": 0.0003746904968848831,
+                  "hit_rate": 0.009174311926605505,
+                  "map": 0.0006116207951070336,
+                  "ndcg": 0.0015557807581358537,
+                  "precision": 0.001834862385321101,
+                  "recall": 0.00028669724770642203
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007764054545587344,
+                  "hit_rate": 0.12837837837837837,
+                  "map": 0.03098884598884599,
+                  "ndcg": 0.045842734151295216,
+                  "precision": 0.045270270270270266,
+                  "recall": 0.006217402171791022
+                },
+                "20": {
+                  "catalog_coverage": 0.0015119090225179494,
+                  "hit_rate": 0.25675675675675674,
+                  "map": 0.028383038502523793,
+                  "ndcg": 0.05168499159215678,
+                  "precision": 0.05337837837837838,
+                  "recall": 0.01285616962138781
+                },
+                "5": {
+                  "catalog_coverage": 0.00040536691183452265,
+                  "hit_rate": 0.08783783783783784,
+                  "map": 0.03752252252252252,
+                  "ndcg": 0.046879143392442105,
+                  "precision": 0.048648648648648644,
+                  "recall": 0.002530850404370261
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007764054545587344,
+                  "hit_rate": 0.1417910447761194,
+                  "map": 0.03422648661454632,
+                  "ndcg": 0.05063227354023651,
+                  "precision": 0.049999999999999996,
+                  "recall": 0.0068669815031721735
+                },
+                "20": {
+                  "catalog_coverage": 0.0015119090225179494,
+                  "hit_rate": 0.2835820895522388,
+                  "map": 0.031348430584877025,
+                  "ndcg": 0.05708491608685973,
+                  "precision": 0.05895522388059702,
+                  "recall": 0.01419935152212982
+                },
+                "5": {
+                  "catalog_coverage": 0.00040463652100238836,
+                  "hit_rate": 0.09701492537313433,
+                  "map": 0.041442786069651745,
+                  "ndcg": 0.051776964343891285,
+                  "precision": 0.05373134328358209,
+                  "recall": 0.0027952676107970047
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "e1de2190b3d47be04339be91772eeab6dcd96d95d276d72c903b55a0c888d82d",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": null
+    },
+    {
+      "cached_evaluation_seconds": 1.28,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "weighted_knn_minmax",
+        "normalizer": "minmax",
+        "weights": [
+          0.1,
+          0.2,
+          0.45,
+          0.25
+        ]
+      },
+      "selection_ndcg_at_10": 0.04599202569427303,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.369499652941827,
+          "p50": 6.609089500003051,
+          "p95": 11.022698249996665
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008720866535683245,
+                  "hit_rate": 0.032520325203252036,
+                  "map": 0.0013679184410891729,
+                  "ndcg": 0.00401873819716648,
+                  "precision": 0.0032520325203252032,
+                  "recall": 0.00220468894249382
+                },
+                "20": {
+                  "catalog_coverage": 0.0016419185906378503,
+                  "hit_rate": 0.08130081300813008,
+                  "map": 0.0011663924157316891,
+                  "ndcg": 0.005588348284472191,
+                  "precision": 0.004878048780487805,
+                  "recall": 0.004483649971133391
+                },
+                "5": {
+                  "catalog_coverage": 0.00045503348841965333,
+                  "hit_rate": 0.016260162601626018,
+                  "map": 0.002168021680216802,
+                  "ndcg": 0.004136100064312392,
+                  "precision": 0.0032520325203252032,
+                  "recall": 0.0007891837160129842
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008706258719040559,
+                  "hit_rate": 0.03669724770642202,
+                  "map": 0.001543614387651085,
+                  "ndcg": 0.004534906405976854,
+                  "precision": 0.003669724770642202,
+                  "recall": 0.002487859999327889
+                },
+                "20": {
+                  "catalog_coverage": 0.0016404578089735818,
+                  "hit_rate": 0.09174311926605505,
+                  "map": 0.0013162042856421816,
+                  "ndcg": 0.006306117788899813,
+                  "precision": 0.005504587155963304,
+                  "recall": 0.005059531618801899
+                },
+                "5": {
+                  "catalog_coverage": 0.0004543030975875191,
+                  "hit_rate": 0.01834862385321101,
+                  "map": 0.0024464831804281344,
+                  "ndcg": 0.0046673422744075614,
+                  "precision": 0.003669724770642202,
+                  "recall": 0.000890546762106395
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008187681228225223,
+                  "hit_rate": 0.22972972972972974,
+                  "map": 0.019498873873873872,
+                  "ndcg": 0.04599202569427303,
+                  "precision": 0.04932432432432433,
+                  "recall": 0.004252579112590582
+                },
+                "20": {
+                  "catalog_coverage": 0.0015842177148992426,
+                  "hit_rate": 0.2972972972972973,
+                  "map": 0.01908700757771965,
+                  "ndcg": 0.05056512717692933,
+                  "precision": 0.05337837837837838,
+                  "recall": 0.011089478252469346
+                },
+                "5": {
+                  "catalog_coverage": 0.000422165900973611,
+                  "hit_rate": 0.14864864864864866,
+                  "map": 0.02231981981981982,
+                  "ndcg": 0.039912069545396965,
+                  "precision": 0.04054054054054054,
+                  "recall": 0.0018360119367941763
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008165769503261195,
+                  "hit_rate": 0.2537313432835821,
+                  "map": 0.021536069651741294,
+                  "ndcg": 0.05079716270710752,
+                  "precision": 0.054477611940298515,
+                  "recall": 0.00469687842286124
+                },
+                "20": {
+                  "catalog_coverage": 0.0015812961515707055,
+                  "hit_rate": 0.3283582089552239,
+                  "map": 0.02108117254852618,
+                  "ndcg": 0.05584805091183239,
+                  "precision": 0.05895522388059702,
+                  "recall": 0.012248080457951217
+                },
+                "5": {
+                  "catalog_coverage": 0.0004214355101414767,
+                  "hit_rate": 0.16417910447761194,
+                  "map": 0.02465174129353234,
+                  "ndcg": 0.04408198725909515,
+                  "precision": 0.04477611940298507,
+                  "recall": 0.0020278340794443145
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "a27338f65d9edbad07bede2d7ebc5a870d042cc6d803a451397c837b4cd23ff0",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": null
+    },
+    {
+      "cached_evaluation_seconds": 1.32,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "weighted_equal_rank",
+        "normalizer": "reciprocal_rank",
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      },
+      "selection_ndcg_at_10": 0.03381230396350421,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.620002488235233,
+          "p50": 6.98590899999374,
+          "p95": 11.29023505000077
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0006369008056210879,
+                  "hit_rate": 0.032520325203252036,
+                  "map": 0.0009033423667570009,
+                  "ndcg": 0.003199681458989097,
+                  "precision": 0.0032520325203252032,
+                  "recall": 0.0010691407353284003
+                },
+                "20": {
+                  "catalog_coverage": 0.0012438555871246704,
+                  "hit_rate": 0.056910569105691054,
+                  "map": 0.0006239514776100141,
+                  "ndcg": 0.0031303640708602973,
+                  "precision": 0.0028455284552845526,
+                  "recall": 0.0015073094274280668
+                },
+                "5": {
+                  "catalog_coverage": 0.00031187688532133544,
+                  "hit_rate": 0.016260162601626018,
+                  "map": 0.0013550135501355016,
+                  "ndcg": 0.0031184257509864685,
+                  "precision": 0.0032520325203252032,
+                  "recall": 0.0007891837160129842
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0006369008056210879,
+                  "hit_rate": 0.03669724770642202,
+                  "map": 0.001019367991845056,
+                  "ndcg": 0.003610649719776687,
+                  "precision": 0.003669724770642202,
+                  "recall": 0.001206461563719204
+                },
+                "20": {
+                  "catalog_coverage": 0.0012438555871246704,
+                  "hit_rate": 0.06422018348623854,
+                  "map": 0.0007040920343672636,
+                  "ndcg": 0.003532429180879051,
+                  "precision": 0.003211009174311927,
+                  "recall": 0.0017009088034280022
+                },
+                "5": {
+                  "catalog_coverage": 0.00031187688532133544,
+                  "hit_rate": 0.01834862385321101,
+                  "map": 0.0015290519877675843,
+                  "ndcg": 0.003518957498819593,
+                  "precision": 0.003669724770642202,
+                  "recall": 0.000890546762106395
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0006398223689496249,
+                  "hit_rate": 0.18243243243243243,
+                  "map": 0.014321911196911199,
+                  "ndcg": 0.03381230396350421,
+                  "precision": 0.029054054054054052,
+                  "recall": 0.004823055345376058
+                },
+                "20": {
+                  "catalog_coverage": 0.0012416644146282677,
+                  "hit_rate": 0.23648648648648649,
+                  "map": 0.011974952625268672,
+                  "ndcg": 0.03502954216804863,
+                  "precision": 0.03175675675675676,
+                  "recall": 0.009459472263064608
+                },
+                "5": {
+                  "catalog_coverage": 0.00031772001197840965,
+                  "hit_rate": 0.13513513513513514,
+                  "map": 0.021734234234234234,
+                  "ndcg": 0.038452578211134306,
+                  "precision": 0.03513513513513514,
+                  "recall": 0.0036017549367023567
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0006376311964532221,
+                  "hit_rate": 0.20149253731343283,
+                  "map": 0.0158182302771855,
+                  "ndcg": 0.037344932735810625,
+                  "precision": 0.03208955223880597,
+                  "recall": 0.00532695665011684
+                },
+                "20": {
+                  "catalog_coverage": 0.001240203632963999,
+                  "hit_rate": 0.26119402985074625,
+                  "map": 0.013226067078654952,
+                  "ndcg": 0.03868934508112833,
+                  "precision": 0.035074626865671636,
+                  "recall": 0.01044777533532509
+                },
+                "5": {
+                  "catalog_coverage": 0.00031625923031414107,
+                  "hit_rate": 0.14925373134328357,
+                  "map": 0.02400497512437811,
+                  "ndcg": 0.04247001175558117,
+                  "precision": 0.03880597014925373,
+                  "recall": 0.0039780576912832
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "5acdb5c74625de83e56d987c94b08e8b9837bb5d81a06c623ad5b79aeb2f1bcd",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": null
+    },
+    {
+      "cached_evaluation_seconds": 1.33,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "weighted_als_rank",
+        "normalizer": "reciprocal_rank",
+        "weights": [
+          0.1,
+          0.2,
+          0.2,
+          0.5
+        ]
+      },
+      "selection_ndcg_at_10": 0.04005016507211232,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.670811758822872,
+          "p50": 6.997438499993791,
+          "p95": 11.519446550001788
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007406163037841549,
+                  "hit_rate": 0.024390243902439025,
+                  "map": 0.0006368563685636856,
+                  "ndcg": 0.0023575395541480634,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0010432487566633907
+                },
+                "20": {
+                  "catalog_coverage": 0.0014147670418440908,
+                  "hit_rate": 0.04065040650406504,
+                  "map": 0.0004800192434697456,
+                  "ndcg": 0.0025166683529317794,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0014087347019876698
+                },
+                "5": {
+                  "catalog_coverage": 0.00042289629180574523,
+                  "hit_rate": 0.024390243902439025,
+                  "map": 0.0012737127371273713,
+                  "ndcg": 0.0036329555283890753,
+                  "precision": 0.004878048780487806,
+                  "recall": 0.0010432487566633907
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007406163037841549,
+                  "hit_rate": 0.027522935779816515,
+                  "map": 0.0007186544342507646,
+                  "ndcg": 0.002660342799634971,
+                  "precision": 0.002752293577981652,
+                  "recall": 0.001177244009812817
+                },
+                "20": {
+                  "catalog_coverage": 0.0014140366510119564,
+                  "hit_rate": 0.045871559633027525,
+                  "map": 0.0005416730912548506,
+                  "ndcg": 0.002839910159730356,
+                  "precision": 0.002752293577981651,
+                  "recall": 0.0015896731040778293
+                },
+                "5": {
+                  "catalog_coverage": 0.0004214355101414767,
+                  "hit_rate": 0.027522935779816515,
+                  "map": 0.0014373088685015291,
+                  "ndcg": 0.004099573669650058,
+                  "precision": 0.005504587155963304,
+                  "recall": 0.001177244009812817
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007515721662661691,
+                  "hit_rate": 0.17567567567567569,
+                  "map": 0.02051587301587302,
+                  "ndcg": 0.04005016507211232,
+                  "precision": 0.03986486486486487,
+                  "recall": 0.0059691363103233685
+                },
+                "20": {
+                  "catalog_coverage": 0.0014293748584867762,
+                  "hit_rate": 0.22972972972972974,
+                  "map": 0.017510772874066216,
+                  "ndcg": 0.041417381721206875,
+                  "precision": 0.04087837837837838,
+                  "recall": 0.011564141381209661
+                },
+                "5": {
+                  "catalog_coverage": 0.00042289629180574523,
+                  "hit_rate": 0.11486486486486487,
+                  "map": 0.026801801801801802,
+                  "ndcg": 0.04021268388919456,
+                  "precision": 0.041891891891891894,
+                  "recall": 0.004090153501664536
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007493809937697663,
+                  "hit_rate": 0.19402985074626866,
+                  "map": 0.02265932243544184,
+                  "ndcg": 0.044234510676661364,
+                  "precision": 0.04402985074626865,
+                  "recall": 0.006592777417372079
+                },
+                "20": {
+                  "catalog_coverage": 0.001428644467654642,
+                  "hit_rate": 0.2537313432835821,
+                  "map": 0.01934025660717761,
+                  "ndcg": 0.04574457085625835,
+                  "precision": 0.04514925373134328,
+                  "recall": 0.01277233525685843
+                },
+                "5": {
+                  "catalog_coverage": 0.0004207051193093424,
+                  "hit_rate": 0.12686567164179105,
+                  "map": 0.029601990049751243,
+                  "ndcg": 0.04441400907164771,
+                  "precision": 0.04626865671641791,
+                  "recall": 0.0045174829719876975
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "f4504dd593ac2e370d4de65144bca3d5c73988ea4a9d8923c91798b727bf9e20",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": null
+    },
+    {
+      "cached_evaluation_seconds": 1.36,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "weighted_knn_rank",
+        "normalizer": "reciprocal_rank",
+        "weights": [
+          0.1,
+          0.2,
+          0.45,
+          0.25
+        ]
+      },
+      "selection_ndcg_at_10": 0.03387241375323512,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.824116023529204,
+          "p50": 7.2038300000016875,
+          "p95": 11.68960885000842
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007815181903836744,
+                  "hit_rate": 0.016260162601626018,
+                  "map": 0.0016260162601626016,
+                  "ndcg": 0.0035787279072858565,
+                  "precision": 0.0016260162601626016,
+                  "recall": 0.0007891837160129842
+                },
+                "20": {
+                  "catalog_coverage": 0.0015009531600359352,
+                  "hit_rate": 0.056910569105691054,
+                  "map": 0.0011990783009434372,
+                  "ndcg": 0.0043816209703765605,
+                  "precision": 0.002845528455284553,
+                  "recall": 0.0025266116868289494
+                },
+                "5": {
+                  "catalog_coverage": 0.0004448080167697735,
+                  "hit_rate": 0.016260162601626018,
+                  "map": 0.0032520325203252032,
+                  "ndcg": 0.005514800085749855,
+                  "precision": 0.0032520325203252032,
+                  "recall": 0.0007891837160129842
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007815181903836744,
+                  "hit_rate": 0.01834862385321101,
+                  "map": 0.001834862385321101,
+                  "ndcg": 0.004038381032992297,
+                  "precision": 0.001834862385321101,
+                  "recall": 0.000890546762106395
+                },
+                "20": {
+                  "catalog_coverage": 0.001500222769203801,
+                  "hit_rate": 0.06422018348623854,
+                  "map": 0.0013530883579453464,
+                  "ndcg": 0.004944397975746027,
+                  "precision": 0.0032110091743119264,
+                  "recall": 0.002851130619082209
+                },
+                "5": {
+                  "catalog_coverage": 0.00044334723510550497,
+                  "hit_rate": 0.01834862385321101,
+                  "map": 0.003669724770642202,
+                  "ndcg": 0.006223123032543415,
+                  "precision": 0.003669724770642202,
+                  "recall": 0.000890546762106395
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007559545112589747,
+                  "hit_rate": 0.20270270270270271,
+                  "map": 0.013355587730587731,
+                  "ndcg": 0.03387241375323512,
+                  "precision": 0.03310810810810811,
+                  "recall": 0.0053201217813850475
+                },
+                "20": {
+                  "catalog_coverage": 0.0014680855725898929,
+                  "hit_rate": 0.2702702702702703,
+                  "map": 0.012700712647984318,
+                  "ndcg": 0.03938432338467374,
+                  "precision": 0.04054054054054054,
+                  "recall": 0.01025232206708432
+                },
+                "5": {
+                  "catalog_coverage": 0.0004272786367985509,
+                  "hit_rate": 0.14864864864864866,
+                  "map": 0.018507882882882885,
+                  "ndcg": 0.03550625980868743,
+                  "precision": 0.03648648648648649,
+                  "recall": 0.0035884878468361954
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007530329479304375,
+                  "hit_rate": 0.22388059701492538,
+                  "map": 0.014750947642738687,
+                  "ndcg": 0.03741132265282685,
+                  "precision": 0.03656716417910448,
+                  "recall": 0.005875955400335723
+                },
+                "20": {
+                  "catalog_coverage": 0.0014644336184292215,
+                  "hit_rate": 0.29850746268656714,
+                  "map": 0.014027652775385665,
+                  "ndcg": 0.04349910343978891,
+                  "precision": 0.04477611940298507,
+                  "recall": 0.011323460193496115
+                },
+                "5": {
+                  "catalog_coverage": 0.0004243570734700138,
+                  "hit_rate": 0.16417910447761194,
+                  "map": 0.020441542288557213,
+                  "ndcg": 0.03921586904243089,
+                  "precision": 0.04029850746268657,
+                  "recall": 0.003963404487550426
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "f28c71e28b52d8e241e2d2799bde4d9679a7c753452e9df054c77c0d7c97d032",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": null
+    },
+    {
+      "cached_evaluation_seconds": 1.35,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "adaptive_5000_minmax",
+        "normalizer": "minmax",
+        "short_history_max": 5000,
+        "short_weights": [
+          0.15,
+          0.4,
+          0.2,
+          0.25
+        ],
+        "weights": [
+          0.1,
+          0.15,
+          0.25,
+          0.5
+        ]
+      },
+      "selection_ndcg_at_10": 0.046932444477042715,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.7471735352939755,
+          "p50": 7.122630999994328,
+          "p95": 11.38275455000297
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.000860400400254176,
+                  "hit_rate": 0.016260162601626018,
+                  "map": 0.0002177700348432056,
+                  "ndcg": 0.0011609361303751,
+                  "precision": 0.0016260162601626016,
+                  "recall": 0.0003851953842119066
+                },
+                "20": {
+                  "catalog_coverage": 0.0016521440622877302,
+                  "hit_rate": 0.04065040650406504,
+                  "map": 0.00025054617976350214,
+                  "ndcg": 0.0019310259364564587,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0013573419879618668
+                },
+                "5": {
+                  "catalog_coverage": 0.0004484599709304449,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.000860400400254176,
+                  "hit_rate": 0.01834862385321101,
+                  "map": 0.00024574049803407604,
+                  "ndcg": 0.0013100471929920854,
+                  "precision": 0.001834862385321101,
+                  "recall": 0.0004346700207161882
+                },
+                "20": {
+                  "catalog_coverage": 0.0016521440622877302,
+                  "hit_rate": 0.045871559633027525,
+                  "map": 0.00028272642303587853,
+                  "ndcg": 0.0021790476163682975,
+                  "precision": 0.002752293577981652,
+                  "recall": 0.0015316794910028404
+                },
+                "5": {
+                  "catalog_coverage": 0.0004477295800983106,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008750082168968615,
+                  "hit_rate": 0.16891891891891891,
+                  "map": 0.029166666666666664,
+                  "ndcg": 0.046932444477042715,
+                  "precision": 0.0472972972972973,
+                  "recall": 0.007690684235455528
+                },
+                "20": {
+                  "catalog_coverage": 0.0016791685230766983,
+                  "hit_rate": 0.25,
+                  "map": 0.02193610839524797,
+                  "ndcg": 0.04417548366759736,
+                  "precision": 0.04155405405405406,
+                  "recall": 0.012316270050704438
+                },
+                "5": {
+                  "catalog_coverage": 0.0004491903617625792,
+                  "hit_rate": 0.0945945945945946,
+                  "map": 0.03405405405405405,
+                  "ndcg": 0.04374703798592054,
+                  "precision": 0.04459459459459459,
+                  "recall": 0.004906440647532439
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008750082168968615,
+                  "hit_rate": 0.1865671641791045,
+                  "map": 0.0322139303482587,
+                  "ndcg": 0.051835834198524784,
+                  "precision": 0.05223880597014925,
+                  "recall": 0.00849418855856282
+                },
+                "20": {
+                  "catalog_coverage": 0.001678438132244564,
+                  "hit_rate": 0.27611940298507465,
+                  "map": 0.024227940615647012,
+                  "ndcg": 0.04879083270749559,
+                  "precision": 0.045895522388059704,
+                  "recall": 0.013603044533613856
+                },
+                "5": {
+                  "catalog_coverage": 0.0004477295800983106,
+                  "hit_rate": 0.1044776119402985,
+                  "map": 0.037611940298507465,
+                  "ndcg": 0.04831762404415105,
+                  "precision": 0.04925373134328358,
+                  "recall": 0.00541905384951344
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "807b67e158db23bc9f3d59a3964c97a1a54a7c631472c6560e61b06aa43d9ac2",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": 62
+    },
+    {
+      "cached_evaluation_seconds": 1.38,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "adaptive_5000_rank",
+        "normalizer": "reciprocal_rank",
+        "short_history_max": 5000,
+        "short_weights": [
+          0.15,
+          0.4,
+          0.2,
+          0.25
+        ],
+        "weights": [
+          0.1,
+          0.15,
+          0.25,
+          0.5
+        ]
+      },
+      "selection_ndcg_at_10": 0.03395737137388409,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.946031499999986,
+          "p50": 7.50417649999946,
+          "p95": 11.451198849999855
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007676407645731231,
+                  "hit_rate": 0.024390243902439025,
+                  "map": 0.0005555555555555556,
+                  "ndcg": 0.0021825612659962814,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0010432487566633907
+                },
+                "20": {
+                  "catalog_coverage": 0.0014534777559472073,
+                  "hit_rate": 0.04878048780487805,
+                  "map": 0.00042160599908089145,
+                  "ndcg": 0.0024456843064364613,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0016519422622684008
+                },
+                "5": {
+                  "catalog_coverage": 0.00040901886599519405,
+                  "hit_rate": 0.016260162601626018,
+                  "map": 0.000948509485094851,
+                  "ndcg": 0.002566247581134264,
+                  "precision": 0.0032520325203252032,
+                  "recall": 0.0007891837160129842
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007676407645731231,
+                  "hit_rate": 0.027522935779816515,
+                  "map": 0.0006269113149847094,
+                  "ndcg": 0.0024628902359407575,
+                  "precision": 0.002752293577981652,
+                  "recall": 0.001177244009812817
+                },
+                "20": {
+                  "catalog_coverage": 0.0014534777559472073,
+                  "hit_rate": 0.05504587155963303,
+                  "map": 0.000475757228320639,
+                  "ndcg": 0.002759808896253988,
+                  "precision": 0.002752293577981652,
+                  "recall": 0.0018641183326514983
+                },
+                "5": {
+                  "catalog_coverage": 0.00040828847516305976,
+                  "hit_rate": 0.01834862385321101,
+                  "map": 0.0010703363914373089,
+                  "ndcg": 0.002895857362197381,
+                  "precision": 0.003669724770642202,
+                  "recall": 0.000890546762106395
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007610672470839146,
+                  "hit_rate": 0.17567567567567569,
+                  "map": 0.01442192192192192,
+                  "ndcg": 0.03395737137388409,
+                  "precision": 0.033783783783783786,
+                  "recall": 0.005991799931687722
+                },
+                "20": {
+                  "catalog_coverage": 0.0014476346292901332,
+                  "hit_rate": 0.25,
+                  "map": 0.012235463221337834,
+                  "ndcg": 0.03545596036588126,
+                  "precision": 0.034459459459459454,
+                  "recall": 0.010315577871697495
+                },
+                "5": {
+                  "catalog_coverage": 0.00040536691183452265,
+                  "hit_rate": 0.10135135135135136,
+                  "map": 0.016013513513513513,
+                  "ndcg": 0.02913668658811633,
+                  "precision": 0.02702702702702703,
+                  "recall": 0.00363584638660462
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007581456837553775,
+                  "hit_rate": 0.19402985074626866,
+                  "map": 0.01592868988391376,
+                  "ndcg": 0.03750515644279736,
+                  "precision": 0.03731343283582089,
+                  "recall": 0.006617808879774498
+                },
+                "20": {
+                  "catalog_coverage": 0.0014461738476258645,
+                  "hit_rate": 0.27611940298507465,
+                  "map": 0.013513795199686564,
+                  "ndcg": 0.039160314433958406,
+                  "precision": 0.03805970149253731,
+                  "recall": 0.011393324813516638
+                },
+                "5": {
+                  "catalog_coverage": 0.00040317573933811983,
+                  "hit_rate": 0.11194029850746269,
+                  "map": 0.0176865671641791,
+                  "ndcg": 0.032180818022695644,
+                  "precision": 0.029850746268656716,
+                  "recall": 0.0040157109344588346
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "3d5f234f42cc64ef1eb9454feead49a83456e1a37a6260fc1a03d0b3b04c8f55",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": 62
+    },
+    {
+      "cached_evaluation_seconds": 1.35,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "adaptive_10000_minmax",
+        "normalizer": "minmax",
+        "short_history_max": 10000,
+        "short_weights": [
+          0.1,
+          0.4,
+          0.1,
+          0.4
+        ],
+        "weights": [
+          0.1,
+          0.2,
+          0.4,
+          0.3
+        ]
+      },
+      "selection_ndcg_at_10": 0.054706089610010444,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.773596888235007,
+          "p50": 7.10918249999537,
+          "p95": 11.587257500003998
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008823121252182043,
+                  "hit_rate": 0.016260162601626018,
+                  "map": 0.0004336043360433604,
+                  "ndcg": 0.001586902445452529,
+                  "precision": 0.0016260162601626016,
+                  "recall": 0.0008347851335656213
+                },
+                "20": {
+                  "catalog_coverage": 0.001696697903047921,
+                  "hit_rate": 0.04878048780487805,
+                  "map": 0.0004164330939797224,
+                  "ndcg": 0.002609602738714216,
+                  "precision": 0.0028455284552845526,
+                  "recall": 0.002160749258044116
+                },
+                "5": {
+                  "catalog_coverage": 0.0004564942700839219,
+                  "hit_rate": 0.016260162601626018,
+                  "map": 0.0008672086720867208,
+                  "ndcg": 0.002445407968692275,
+                  "precision": 0.0032520325203252032,
+                  "recall": 0.0008347851335656213
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008808513435539357,
+                  "hit_rate": 0.01834862385321101,
+                  "map": 0.0004892966360856268,
+                  "ndcg": 0.0017907247778959732,
+                  "precision": 0.001834862385321101,
+                  "recall": 0.000942005242463958
+                },
+                "20": {
+                  "catalog_coverage": 0.001696697903047921,
+                  "hit_rate": 0.05504587155963303,
+                  "map": 0.000469919913389962,
+                  "ndcg": 0.0029447810721270513,
+                  "precision": 0.003211009174311927,
+                  "recall": 0.00243827668568281
+                },
+                "5": {
+                  "catalog_coverage": 0.0004557638792517876,
+                  "hit_rate": 0.01834862385321101,
+                  "map": 0.0009785932721712537,
+                  "ndcg": 0.0027594970655885308,
+                  "precision": 0.003669724770642202,
+                  "recall": 0.000942005242463958
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008720866535683245,
+                  "hit_rate": 0.20270270270270271,
+                  "map": 0.035527134277134276,
+                  "ndcg": 0.054706089610010444,
+                  "precision": 0.0554054054054054,
+                  "recall": 0.008039119567007345
+                },
+                "20": {
+                  "catalog_coverage": 0.0017134968921870093,
+                  "hit_rate": 0.2702702702702703,
+                  "map": 0.028979693020424444,
+                  "ndcg": 0.053274835048526356,
+                  "precision": 0.05135135135135135,
+                  "recall": 0.01316916747945397
+                },
+                "5": {
+                  "catalog_coverage": 0.00044407762593763926,
+                  "hit_rate": 0.12162162162162163,
+                  "map": 0.039346846846846854,
+                  "ndcg": 0.05113924752089626,
+                  "precision": 0.05135135135135135,
+                  "recall": 0.004590514647730873
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0008698954810719215,
+                  "hit_rate": 0.22388059701492538,
+                  "map": 0.039238924425491595,
+                  "ndcg": 0.06042165121105631,
+                  "precision": 0.06119402985074626,
+                  "recall": 0.008879027581470798
+                },
+                "20": {
+                  "catalog_coverage": 0.0017120361105227408,
+                  "hit_rate": 0.29850746268656714,
+                  "map": 0.032007422141961325,
+                  "ndcg": 0.05884086259090971,
+                  "precision": 0.056716417910447764,
+                  "recall": 0.01454505064894916
+                },
+                "5": {
+                  "catalog_coverage": 0.0004418864534412364,
+                  "hit_rate": 0.13432835820895522,
+                  "map": 0.043457711442786075,
+                  "ndcg": 0.056482153978303334,
+                  "precision": 0.056716417910447764,
+                  "recall": 0.005070120655702754
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "18e921b2bc04fa634dbc258bf9bdc9fe4afeb86165a2884139fda3162dbb3e7e",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": 88
+    },
+    {
+      "cached_evaluation_seconds": 1.38,
+      "effective_candidate_limit": 256,
+      "parameters": {
+        "name": "adaptive_10000_rank",
+        "normalizer": "reciprocal_rank",
+        "short_history_max": 10000,
+        "short_weights": [
+          0.1,
+          0.4,
+          0.1,
+          0.4
+        ],
+        "weights": [
+          0.1,
+          0.2,
+          0.4,
+          0.3
+        ]
+      },
+      "selection_ndcg_at_10": 0.039416270893294914,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.977849370588116,
+          "p50": 7.3060110000042755,
+          "p95": 11.649588049997561
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007800574087194058,
+                  "hit_rate": 0.024390243902439025,
+                  "map": 0.001091753774680604,
+                  "ndcg": 0.003078039073488302,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0010432487566633907
+                },
+                "20": {
+                  "catalog_coverage": 0.0014958404242109953,
+                  "hit_rate": 0.04065040650406504,
+                  "map": 0.0008265728638755898,
+                  "ndcg": 0.003158865482288856,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.00172927554180467
+                },
+                "5": {
+                  "catalog_coverage": 0.0004331217634556251,
+                  "hit_rate": 0.016260162601626018,
+                  "map": 0.0019512195121951222,
+                  "ndcg": 0.0038241079901297392,
+                  "precision": 0.0032520325203252032,
+                  "recall": 0.0008347851335656213
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007800574087194058,
+                  "hit_rate": 0.027522935779816515,
+                  "map": 0.0012319790301441678,
+                  "ndcg": 0.003473383541642763,
+                  "precision": 0.002752293577981652,
+                  "recall": 0.001177244009812817
+                },
+                "20": {
+                  "catalog_coverage": 0.0014958404242109953,
+                  "hit_rate": 0.045871559633027525,
+                  "map": 0.0009327381858412619,
+                  "ndcg": 0.0035645913240507274,
+                  "precision": 0.002752293577981652,
+                  "recall": 0.0019513843269905913
+                },
+                "5": {
+                  "catalog_coverage": 0.00043166098179135654,
+                  "hit_rate": 0.01834862385321101,
+                  "map": 0.0022018348623853213,
+                  "ndcg": 0.004315277823724385,
+                  "precision": 0.003669724770642202,
+                  "recall": 0.000942005242463958
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007712927187337944,
+                  "hit_rate": 0.16216216216216217,
+                  "map": 0.019035285285285284,
+                  "ndcg": 0.039416270893294914,
+                  "precision": 0.03783783783783783,
+                  "recall": 0.006415605410318239
+                },
+                "20": {
+                  "catalog_coverage": 0.001495110033378861,
+                  "hit_rate": 0.2635135135135135,
+                  "map": 0.017274108052778073,
+                  "ndcg": 0.04314213657105952,
+                  "precision": 0.04222972972972973,
+                  "recall": 0.012079134361580614
+                },
+                "5": {
+                  "catalog_coverage": 0.000430200200127088,
+                  "hit_rate": 0.12162162162162163,
+                  "map": 0.02164414414414414,
+                  "ndcg": 0.037367684208524016,
+                  "precision": 0.03648648648648649,
+                  "recall": 0.003848743586941085
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007683711554052574,
+                  "hit_rate": 0.1791044776119403,
+                  "map": 0.021024046434494195,
+                  "ndcg": 0.04353438874781827,
+                  "precision": 0.041791044776119404,
+                  "recall": 0.007085892542739548
+                },
+                "20": {
+                  "catalog_coverage": 0.001492188470050324,
+                  "hit_rate": 0.291044776119403,
+                  "map": 0.019078865610531,
+                  "ndcg": 0.047649523974006035,
+                  "precision": 0.04664179104477612,
+                  "recall": 0.013341133473984558
+                },
+                "5": {
+                  "catalog_coverage": 0.0004272786367985509,
+                  "hit_rate": 0.13432835820895522,
+                  "map": 0.02390547263681592,
+                  "ndcg": 0.04127177061836981,
+                  "precision": 0.04029850746268657,
+                  "recall": 0.004250851125875228
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "c9bb239e1bccb1280b254e4a9ffda1bfc3954112d0901778f6136680c7f718cc",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": 88
+    },
+    {
+      "cached_evaluation_seconds": 1.3,
+      "effective_candidate_limit": 128,
+      "parameters": {
+        "candidate_limit": 128,
+        "name": "weighted_als_minmax_128",
+        "normalizer": "minmax",
+        "weights": [
+          0.1,
+          0.2,
+          0.2,
+          0.5
+        ]
+      },
+      "selection_ndcg_at_10": 0.046420597999766375,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.4596964117644164,
+          "p50": 6.568219500003636,
+          "p95": 11.673701249991806
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007084791071702468,
+                  "hit_rate": 0.024390243902439025,
+                  "map": 0.0004887727448703059,
+                  "ndcg": 0.0020556181071965645,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0005936590073096762
+                },
+                "20": {
+                  "catalog_coverage": 0.001322007406163038,
+                  "hit_rate": 0.04878048780487805,
+                  "map": 0.00039123060105843464,
+                  "ndcg": 0.0024958754173998268,
+                  "precision": 0.0028455284552845526,
+                  "recall": 0.001148237783054754
+                },
+                "5": {
+                  "catalog_coverage": 0.00037542088771701736,
+                  "hit_rate": 0.008130081300813009,
+                  "map": 0.0005420054200542005,
+                  "ndcg": 0.0013787000214374638,
+                  "precision": 0.0016260162601626016,
+                  "recall": 0.00025406504065040653
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007084791071702468,
+                  "hit_rate": 0.027522935779816515,
+                  "map": 0.0005515508955875928,
+                  "ndcg": 0.00231964245124016,
+                  "precision": 0.002752293577981652,
+                  "recall": 0.0006699087880650473
+                },
+                "20": {
+                  "catalog_coverage": 0.001322007406163038,
+                  "hit_rate": 0.05504587155963303,
+                  "map": 0.00044148040302924275,
+                  "ndcg": 0.002816446571928245,
+                  "precision": 0.0032110091743119264,
+                  "recall": 0.0012957178652819698
+                },
+                "5": {
+                  "catalog_coverage": 0.00037542088771701736,
+                  "hit_rate": 0.009174311926605505,
+                  "map": 0.0006116207951070336,
+                  "ndcg": 0.0015557807581358537,
+                  "precision": 0.001834862385321101,
+                  "recall": 0.00028669724770642203
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007785966270551372,
+                  "hit_rate": 0.12837837837837837,
+                  "map": 0.030401115401115397,
+                  "ndcg": 0.046420597999766375,
+                  "precision": 0.0472972972972973,
+                  "recall": 0.0067866869572927495
+                },
+                "20": {
+                  "catalog_coverage": 0.0015067962866930095,
+                  "hit_rate": 0.22972972972972974,
+                  "map": 0.02619830764954604,
+                  "ndcg": 0.04794883365631407,
+                  "precision": 0.04864864864864865,
+                  "recall": 0.012309937046415576
+                },
+                "5": {
+                  "catalog_coverage": 0.000400984566841717,
+                  "hit_rate": 0.08108108108108109,
+                  "map": 0.033671171171171174,
+                  "ndcg": 0.0427724869588953,
+                  "precision": 0.043243243243243246,
+                  "recall": 0.0023346570454803785
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007785966270551372,
+                  "hit_rate": 0.1417910447761194,
+                  "map": 0.033577351338545364,
+                  "ndcg": 0.051270511223622556,
+                  "precision": 0.05223880597014925,
+                  "recall": 0.007495743803577066
+                },
+                "20": {
+                  "catalog_coverage": 0.001506065895860875,
+                  "hit_rate": 0.2537313432835821,
+                  "map": 0.028935444269647864,
+                  "ndcg": 0.05295841329204837,
+                  "precision": 0.05373134328358209,
+                  "recall": 0.013596049872160485
+                },
+                "5": {
+                  "catalog_coverage": 0.00040025417600958273,
+                  "hit_rate": 0.08955223880597014,
+                  "map": 0.037189054726368166,
+                  "ndcg": 0.04724125425310824,
+                  "precision": 0.04776119402985075,
+                  "recall": 0.002578576438291761
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "a25f3f0ea1ec7ddae4a7f4fb2fde3444050c291cec42f6536c2d823c47c24d44",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": null
+    },
+    {
+      "cached_evaluation_seconds": 1.36,
+      "effective_candidate_limit": 128,
+      "parameters": {
+        "candidate_limit": 128,
+        "name": "weighted_als_rank_128",
+        "normalizer": "reciprocal_rank",
+        "weights": [
+          0.1,
+          0.2,
+          0.2,
+          0.5
+        ]
+      },
+      "selection_ndcg_at_10": 0.03985309833917961,
+      "validation": {
+        "latency_ms_both_protocols": {
+          "mean": 7.830936488235054,
+          "p50": 7.275222000004078,
+          "p95": 11.190633799999716
+        },
+        "protocols": {
+          "novel": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 3838,
+              "eligible_queries": 123,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007398859129520206,
+                  "hit_rate": 0.024390243902439025,
+                  "map": 0.0006368563685636856,
+                  "ndcg": 0.0023575395541480634,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0010432487566633907
+                },
+                "20": {
+                  "catalog_coverage": 0.0014147670418440908,
+                  "hit_rate": 0.04065040650406504,
+                  "map": 0.0004800192434697456,
+                  "ndcg": 0.0025166683529317794,
+                  "precision": 0.002439024390243903,
+                  "recall": 0.0014087347019876698
+                },
+                "5": {
+                  "catalog_coverage": 0.00042289629180574523,
+                  "hit_rate": 0.024390243902439025,
+                  "map": 0.0012737127371273713,
+                  "ndcg": 0.0036329555283890753,
+                  "precision": 0.004878048780487806,
+                  "recall": 0.0010432487566633907
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 47
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 3561,
+              "eligible_queries": 109,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007398859129520206,
+                  "hit_rate": 0.027522935779816515,
+                  "map": 0.0007186544342507646,
+                  "ndcg": 0.002660342799634971,
+                  "precision": 0.002752293577981652,
+                  "recall": 0.001177244009812817
+                },
+                "20": {
+                  "catalog_coverage": 0.0014140366510119564,
+                  "hit_rate": 0.045871559633027525,
+                  "map": 0.0005416730912548506,
+                  "ndcg": 0.002839910159730356,
+                  "precision": 0.002752293577981651,
+                  "recall": 0.0015896731040778293
+                },
+                "5": {
+                  "catalog_coverage": 0.0004214355101414767,
+                  "hit_rate": 0.027522935779816515,
+                  "map": 0.0014373088685015291,
+                  "ndcg": 0.004099573669650058,
+                  "precision": 0.005504587155963304,
+                  "recall": 0.001177244009812817
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 29
+            }
+          },
+          "repeat_allowed": {
+            "all": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 11872,
+              "eligible_catalog_positives": 24872,
+              "eligible_queries": 148,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007523025570983033,
+                  "hit_rate": 0.17567567567567569,
+                  "map": 0.02030941655941656,
+                  "ndcg": 0.03985309833917961,
+                  "precision": 0.03986486486486487,
+                  "recall": 0.0059691363103233685
+                },
+                "20": {
+                  "catalog_coverage": 0.0014293748584867762,
+                  "hit_rate": 0.22972972972972974,
+                  "map": 0.017422757226840044,
+                  "ndcg": 0.04129978776533998,
+                  "precision": 0.04087837837837838,
+                  "recall": 0.011564141381209661
+                },
+                "5": {
+                  "catalog_coverage": 0.00042289629180574523,
+                  "hit_rate": 0.11486486486486487,
+                  "map": 0.026689189189189187,
+                  "ndcg": 0.040053820694639815,
+                  "precision": 0.041891891891891894,
+                  "recall": 0.004090153501664536
+                }
+              },
+              "queries": 170,
+              "queries_with_fallback": 32,
+              "returned_items": 3400,
+              "unsupported_queries": 22
+            },
+            "cold": {
+              "all_fallback_queries": 32,
+              "cold_item_positives": 1418,
+              "eligible_catalog_positives": 277,
+              "eligible_queries": 14,
+              "fallback_items": 640,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 7.303908321342751e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "20": {
+                  "catalog_coverage": 1.4607816642685501e-05,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                },
+                "5": {
+                  "catalog_coverage": 3.6519541606713753e-06,
+                  "hit_rate": 0.0,
+                  "map": 0.0,
+                  "ndcg": 0.0,
+                  "precision": 0.0,
+                  "recall": 0.0
+                }
+              },
+              "queries": 32,
+              "queries_with_fallback": 32,
+              "returned_items": 640,
+              "unsupported_queries": 18
+            },
+            "warm": {
+              "all_fallback_queries": 0,
+              "cold_item_positives": 10454,
+              "eligible_catalog_positives": 24595,
+              "eligible_queries": 134,
+              "fallback_items": 0,
+              "metrics": {
+                "10": {
+                  "catalog_coverage": 0.0007501113846019005,
+                  "hit_rate": 0.19402985074626866,
+                  "map": 0.022431295901445155,
+                  "ndcg": 0.04401685488207897,
+                  "precision": 0.04402985074626865,
+                  "recall": 0.006592777417372079
+                },
+                "20": {
+                  "catalog_coverage": 0.001428644467654642,
+                  "hit_rate": 0.2537313432835821,
+                  "map": 0.019243045295315873,
+                  "ndcg": 0.045614690964703865,
+                  "precision": 0.04514925373134328,
+                  "recall": 0.01277233525685843
+                },
+                "5": {
+                  "catalog_coverage": 0.0004207051193093424,
+                  "hit_rate": 0.12686567164179105,
+                  "map": 0.029477611940298507,
+                  "ndcg": 0.044238548229900684,
+                  "precision": 0.04626865671641791,
+                  "recall": 0.0045174829719876975
+                }
+              },
+              "queries": 138,
+              "queries_with_fallback": 0,
+              "returned_items": 2760,
+              "unsupported_queries": 4
+            }
+          }
+        },
+        "ranking_sha256": "45440d50d63aaf7cd292fe6971140ecbe946ef499c8288c27f4bb73b727aa87a",
+        "scope": "validation_full_eligible_training_catalog"
+      },
+      "warm_short_history_queries": null
+    }
+  ],
+  "version": 1
+}

@@ -8,13 +8,13 @@ This file is the chronological, append-only record of project changes. `README.m
 
 | Field | Current value |
 |---|---|
-| Latest entry | U-0036 |
-| Active phase | P03 — P03.5 owner cutoff decision |
-| Phases approved | 2 / 7 |
-| Tasks verified | 22 / 55 |
-| Implementation state | P03.1–P03.4 verified. P03.5 candidate comparison verified, cutoffs provisional. |
-| Tests | 12 targeted tests passed in 5.78s |
-| Next task | Owner reviews P03.5 split alternatives before final cutoff selection |
+| Latest entry | U-0077 |
+| Active phase | P06A.1 accepted. P06A.2 authorization proposal ready. Phase 06 closed and Phase 07 locked |
+| Phases approved | 6 / 7 |
+| Tasks verified | 48 / 55 |
+| Implementation state | P06A.1 owner acceptance recorded. P06A.2 proposal only. Frozen Phase 06 remains the reference |
+| Tests | P06A.1 targeted 6 passed in 7.66s. Documentation and frozen SHA-256 checks passed |
+| Next task | Await separate explicit P06A.2 source and task authorization. Phase 07 locked |
 
 The latest-status table is a mutable summary; the entries below are append-only. Update this summary after every new entry. Keep it consistent with Tracking.md.
 
@@ -1427,6 +1427,512 @@ The comparison command exited 0 in 36.56s, peak RSS 840,236 KiB. All 12 targeted
 All 1,377,522 burst-day events were retained. The burst includes 27,900 listeners, compared with 7,194 across the remainder of the same UTC year. The busiest hour has 72,138 events, and the largest same-second group has 50. The broad source categories show composition differences without establishing the cause. The row-based candidate uses the nearest whole timestamp-group boundary, which places 17 more events into validation than the Phase 02 diagnostic, with six non-burst test events and no qualifying catalog positives there. The 14-day candidate has 107,558 non-burst test events, including 31,444 warm-listener catalog-positive events across 145 listeners, and fewer validation positives. Both have severe cold start.
 
 **Owner decision** — Review the alternatives at P03.5. Work stops here pending cutoff direction. Phase 04 remains locked.
+
+### U-0037 — Owner approved the 14-day primary split
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+The owner approved the two 14-calendar-day holdouts as the primary policy and authorized completion of P03.5–P03.7. Validation starts inclusively at 2026-11-03T00:00:00Z and test starts inclusively at 2026-11-17T00:00:00Z. The configured cutoffs are in configs/data.yaml.
+
+The cleaned comparison supported 107,558 test events outside November 29, including 31,444 warm-listener catalog positives across 145 listeners, versus six events and zero supported listeners in the row-based alternative. The chosen validation population was only 170 listeners. Severe test cold start remains an evaluation risk. The decision used support and temporal coverage, with frozen test scoring and no use of model performance. All eligible burst events remain in test, and identical timestamps are kept together.
+
+### U-0038 — P03.5 published approved chronological splits
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+Published owner-only splits-v1 with 6,549,970 train, 60,025 validation and 1,485,080 test events. The cutoff manifest records the UTC boundaries, per-source counts, configuration hashes and SHA-256 values for the three splits and separate training alias table.
+
+**Verification** — 9 targeted tests passed in 6.91s.
+
+Publication exited 0 in 31.56s, peak RSS 459,436 KiB. Whole-second half-open intervals assign equal timestamps together. Train keys use direct observations. Holdout aliases come from the training interval only. The cutoff loader rejects reversed, non-UTC and sub-second boundaries.
+
+**Next action** — P03.6 independent artifact validation.
+
+### U-0039 — P03.6 validated finalized artifacts and coverage
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+scripts/prepare_data.py and src/preprocessing/validate.py verified all five source SHA-256 values, output hashes, complete non-overlapping lineage, timestamp membership, recording identities and evaluation support. reports/phase03_validation.json and notebooks/02_data_preprocessing.ipynb contain aggregate evidence.
+
+**Verification** — 12 targeted tests passed in 6.83s.
+
+The validation-only command exited 0 in 34.39s, peak RSS 1,188,948 KiB. The saved training split reproduced exactly 25,139 aliases and 233 ambiguous MSIDs. Recomputed cohorts and novelty agreed with the approved comparison. The first notebook test could not bind an IPC socket on the mounted project drive (P03-I02). Running the kernel socket in a WSL temporary directory resolved it. The notebook executed in 9.64s and contains no saved outputs.
+
+**Next action** — P03.7 phase completion report.
+
+### U-0040 — P03.7 phase report and owner review
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase03_completion_report.md documents all seven tasks, frozen cutoffs, versioned private files and SHA-256 values, identity validation and separate burst, non-burst, repeat and novel support.
+
+**Verification** — 12 targeted tests passed in 6.83s.
+
+Phase 03 verification is complete. All 8,095,075 retained rows reconcile, including all 1,377,522 eligible November 29 events. The validation set contains 170 listeners and test cold-start is severe. The source checksums matched, test scoring remains frozen, and row-level outputs remain private. The owner may review the complete evidence at the Phase 03 gate.
+
+**Next action** — owner approval requested.
+
+### U-0041 — Full regression before Phase 03 approval
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+Ran the complete pytest suite in the existing WSL CPython 3.12.9 environment using `.venv/bin/python -B -m pytest -p no:cacheprovider -ra`. Pytest 9.2.0 collected 122 tests. All 122 passed, with zero failures, skips or errors. Pytest reported 38.22 seconds and exited 0.
+
+This run adds full-suite evidence to the earlier 12-test targeted run. It reused the verified Phase 03 artifacts, with no dataset regeneration or separate audit. No new P0–P3 regression findings were recorded. Phase 03 remains in owner review and Phase 04 remains locked.
+
+### U-0042 — Owner approved Phase 03 and authorized Phase 04
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+The owner officially approved Phase 03, accepted all verified deliverables and the 122 passing tests, and separately authorized Phase 04 in dependency order. P04.1 starts with frozen Phase 03 training data. The approved identity and chronological policies carry forward. Fit transformations on train only, keep sparse artifacts private, preserve warm/cold cohorts and frozen test scoring, and run targeted tests per task and a full suite at the Phase 04 gate.
+
+### U-0043 — P04.1 deterministic training mappings
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+Private features-v1/mappings contains fingerprinted forward and inverse indices for 188 listeners and 1,369,130 approved recording keys. The manifest pins the frozen train hash.
+
+**Verification** — 1 targeted test passed in 6.41s.
+
+Build exited 0 in 5.56s, peak RSS 566,080 KiB. All 6,549,970 training events reconciled to Phase 03. Ascending identities give deterministic indices and unseen identities return -1. Plan mapping deliverables are in owner-only WSL storage to protect user IDs.
+
+**Next action** — P04.2 in progress.
+
+### U-0044 — P04.2 sparse play counts
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+Private features-v1/interactions/play_counts.npz is a canonical 188 × 1,369,130 CSR matrix with 1,630,714 nonzeros and a sum of 6,549,970 training listens. Sparsity is 99.3665%.
+
+**Verification** — 2 targeted tests passed in 7.28s.
+
+Build exited 0 in 14.72s, peak RSS 555,828 KiB. CSR arrays use 13,046,468 bytes. The aggregate exactly matches the frozen training counts, including repeat plays. Fixture checks cover repeated observations, empty dimensions and rejection of unseen training IDs.
+
+**Next action** — P04.3 in progress.
+
+### U-0045 — P04.3 sparse play and ALS confidence weights
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+Private features-v1/weights stores float32 log1p play weights and observed confidence 1 + 40 × log1p(count), with implicit estimator alpha fixed at 1.0. The installed implicit 0.7.3 consumed the saved convention in a synthetic fixed-factor calculation.
+
+**Verification** — 1 targeted test passed in 7.96s (OpenBLAS threading warning).
+
+Build exited 0 in 3.54s, peak RSS 180,256 KiB. Confidence range 28.7259–337.8889, 1,630,714 observed entries. Missing pairs stay sparse with solver baseline confidence 1. No model was fitted. The fixed-factor test will constrain BLAS threads during regression.
+
+**Next action** — P04.4 in progress.
+
+### U-0046 — P04.4 training metadata catalog
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+Private features-v1/catalog/items.parquet has 1,369,130 index-aligned recording rows, with latest usable training values and field-level source-file/row/time provenance. Titles and artists cover all items; 1,267,180 items have album, 670 have tags and zero have genre in train.
+
+**Verification** — 2 targeted tests passed in 5.66s.
+
+Build exited 0 in 30.94s, peak RSS 1,252,372 KiB. The source scan reconciled 6,549,970 frozen training events before validation UTC start. Equal-time metadata ties follow stable physical training order. Empty metadata does not overwrite earlier usable evidence.
+
+**Next action** — P04.5 in progress.
+
+### U-0047 — P04.5 bounded training content vectors
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+Private features-v1/content stores a reloadable encoder and a 1,369,130 × 50,000 float32 CSR matrix with 20,651,920 nonzeros. All item rows are nonempty. IDF and bucket document-frequency filtering use the training catalog only.
+
+**Verification** — 1 targeted test passed in 15.92s.
+
+Build exited 0 in 71.71s, peak RSS 737,476 KiB and 170,691,884 CSR array bytes. Field-namespaced n-grams and categorical tokens use bounded feature hashing before TF-IDF. This avoids unbounded vocabulary growth and permits hash collisions. The reusable profile function aggregates sparse training history only.
+
+**Next action** — P04.6 in progress.
+
+### U-0048 — P04.6 frozen evaluation inputs
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+Private features-v1/evaluation stores fixed train-history query spans and deduplicated relevance for 170 validation and 28,444 test listeners. All cold listeners and items remain in the contract, including queries with no eligible positive.
+
+**Verification** — 1 targeted test passed in 7.05s.
+
+Build exited 0 in 7.94s, peak RSS 1,064,340 KiB. Classified repeat-only, repeat-allowed and novel support reconcile to the independent Phase 03 evidence for full, burst and outside-burst slices. Preserved 28,268 empty-history test queries and 12,563 test queries with no repeat-allowed catalog positive. Test scoring stays frozen.
+
+**Next action** — P04.7 in progress.
+
+### U-0049 — P04.7 artifact reload and resource benchmark
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase04_feature_statistics.json records artifact sizes, stage elapsed times and peak RSS, verified warm/cold cohorts, and the frozen input and stage fingerprints. notebooks/03_feature_engineering.ipynb displays aggregate evidence.
+
+**Verification** — 2 targeted tests passed in 14.56s.
+
+Artifact reload exited 0 in 8.47s, peak RSS 1,131,132 KiB. Reapplied the encoder to 224 distributed catalog rows and reproduced the saved vectors. The completed stages occupy 318,002,079 file bytes, and peak feature build RSS was 1,252,372 KiB. The notebook executed in 8.82s in WSL with no saved outputs.
+
+**Next action** — P04.8 in progress.
+
+### U-0050 — P04.8 frozen feature bundle and phase review
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase04_completion_report.md records every deliverable, validation checks and risks. The private feature manifest freezes the approved Phase 03 input, configuration and feature artifact fingerprints.
+
+**Verification** — 131 collected, 131 passed, 0 failed, 0 skipped in 39.64s (full WSL regression, exit 0).
+
+The command was .venv/bin/python -B -m pytest -p no:cacheprovider -ra. Scope and checkpoints were verified with existing WSL CPython 3.12.9. The final report links resolved and aggregate evidence contained no host-path matches. The 318,002,079 bytes of private artifacts remain owner-only and test scoring is frozen. No new P0–P3 failures were recorded. The burst, sparse metadata and cold-start risks carry forward.
+
+**Next action** — owner approval requested.
+
+### U-0051 — Owner approved Phase 04 and authorized Phase 05
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+The owner accepted all eight Phase 04 deliverables, the frozen feature bundle, saved-artifact validation and 131 passing regression tests. Phase 05 is separately authorized in dependency order. Fit on training only, tune on validation, preserve fixed cohorts and candidate policy, and keep scores for test frozen. Keep row-level data and models in private storage. Phase 06 requires separate authorization.
+
+### U-0052 — P05.1 shared recommendation contract
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+src/models/contracts.py defines full-catalog scores, deterministic top-N ties, candidate filtering, unseen handling and common popularity fallback. Private model artifacts pin the approved feature manifest.
+
+**Verification** — 1 targeted test passed in 1.39s.
+
+The toy fixture exercised a tie crossing K, invalid and repeated explicit indices, exclusions, fallback and unknown -1. Phase 05 feature access is restricted to training artifacts and validation evaluation rows. The fixed configuration selects by validation NDCG@10 under repeat-allowed eligibility.
+
+**Next action** — P05.2 in progress.
+
+### U-0053 — P05.2 validation-only ranking metrics
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+src/evaluation/metrics.py and benchmark.py implement precision, recall, NDCG, MAP and hit rate at K=5, 10 and 20, with catalog coverage, fallback and full-catalog rankings.
+
+**Verification** — 2 targeted tests passed in 7.45s.
+
+Hand-calculated fixtures verified duplicate predictions, empty relevance, zero hits, and shared denominators. Reloaded 170 frozen validation queries including 32 cold listeners. Eligible queries total 148 for repeat-allowed and 123 for novel. Unsupported queries stay visible and are excluded from metric means. The benchmark opens neither frozen test queries nor relevance.
+
+**Next action** — P05.3 in progress.
+
+### U-0054 — P05.3 popularity fit and validation
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase05_popularity_validation.json records the selected settings, all validation trials and private artifact hashes. Selected repeat-allowed NDCG@10 is 0.00787392.
+
+**Verification** — 1 targeted test passed in 7.15s.
+
+Stage exited 0 in 29.54s, peak RSS 318,112 KiB. Distinct-listener popularity won over play-count popularity (0.007874 versus 0.000938 NDCG@10). The stored rank supplies the common cold-start fallback. Notebook 04 displays aggregate evidence.
+
+**Next action** — P05.4 in progress.
+
+### U-0055 — P05.4 content_based fit and validation
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase05_content_based_validation.json records the selected settings, all validation trials and private artifact hashes. Selected repeat-allowed NDCG@10 is 0.03433651.
+
+**Verification** — 1 targeted test passed in 15.01s.
+
+Stage exited 0 in 37.87s, peak RSS 534,364 KiB. Log-play profiles won over binary profiles (0.034337 versus 0.022639 NDCG@10). Sparse item vectors are reused, with one query-sized score vector at a time. Seed-track, unseen listener and missing-vector behavior are covered by the fixture. Notebook 05 displays aggregate evidence.
+
+**Next action** — P05.5 in progress.
+
+### U-0056 — P05.5 item_knn fit and validation
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase05_item_knn_validation.json records the selected settings, all validation trials and private artifact hashes. Selected repeat-allowed NDCG@10 is 0.03516375.
+
+**Verification** — 1 targeted test passed in 7.52s.
+
+Stage exited 0 in 25.99s, peak RSS 311,532 KiB. Exact binary cosine is computed in sparse 128-row blocks over 49,876 items meeting train support >=3, with at least two shared listeners per retained edge and common popularity fill outside the graph. The 20-neighbor variant beat 50 (0.035164 vs 0.030759 NDCG@10). Notebook 06 displays aggregate evidence.
+
+**Next action** — P05.6 in progress.
+
+### U-0057 — P05.6 als fit and validation
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase05_als_validation.json records the selected settings, all validation trials and private artifact hashes. Selected repeat-allowed NDCG@10 is 0.04915671.
+
+**Verification** — 4 targeted tests passed in 9.67s.
+
+Stage exited 0 in 136.71s, peak RSS 711,484 KiB. Five CPU fits tuned factor count, regularization, iterations and confidence scale on validation only. Implicit 0.7.3 matched the Phase 04 confidence contract and estimator alpha stayed 1.0. The fit emitted an OpenBLAS threadpool warning when the native runtime loaded; the CLI now imports the estimator before applying its BLAS limit for subsequent runs. Notebook 07 displays aggregate evidence.
+
+**Next action** — P05.7 in progress.
+
+### U-0058 — P05.7 standalone validation comparison and reload checks
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase05_model_comparison.json records every validation trial, K=5/10/20 metrics, cohort denominators, timing, configuration, resource use and verified artifact hashes.
+
+**Verification** — 2 targeted tests passed in 6.46s.
+
+The full eligible training-catalog rebenchmark exited 0 in 57.92s with peak RSS 518,844 KiB. All four reloaded artifacts reproduced ranking digests, metrics and cohort denominators. The four aggregate notebooks executed in WSL in 44.16s and have no saved outputs.
+
+**Next action** — P05.8 in progress.
+
+### U-0059 — P05.8 standalone model bundle and Phase 05 review
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase05_completion_report.md contains all eight deliverables, the full-catalog leaderboard, resource measurements and remaining risks. The private models-v1 manifest pins four selected models, upstream features, configuration and validation evidence.
+
+**Verification** — 141 collected, 141 passed, 0 failed, 0 skipped in 44.94s (full WSL regression, exit 0).
+
+Boundary command: .venv/bin/python -B -m pytest -p no:cacheprovider -ra. The Phase 05 report links and aggregate-only path checks passed. ALS led repeat-allowed validation NDCG@10 (0.049157); Item-KNN led novel validation NDCG@10 (0.006068). All evaluation used frozen training history and validation-only relevance. Phase 06 remains locked.
+
+**Next action** — owner approval requested.
+
+### U-0060 — Owner approved and closed Phase 05
+
+**Date** — 2026-12-10 (Asia/Phnom_Penh)
+
+The owner officially approved Phase 05 and accepted all eight tasks based on the completion report, validation evidence, artifact reproduction, and successful regression. Phase 05 is closed. Phase 06 requires separate owner authorization.
+
+The selected popularity, content-based, Item-KNN, and implicit ALS configurations and private artifacts stay frozen under the existing model manifest. Its SHA-256 is `801eef7f0c65c3c9d87d3151409ca4e0d862b3139aff1791bc4f772271275fc8`. The standalone validation baseline is `reports/phase05_model_comparison.json`, SHA-256 `705d3ed04e885f0ea0f7d56dba554f04790b5fbb5004168f7f5fb4d014413dd6`. The closeout verified all four model configurations and payload fingerprints against the manifest, the baseline and policy hashes, the frozen test-scoring setting, and owner-only model directories.
+
+Carry forward R-003, R-005, R-006, and R-007. Preserve warm and cold cohorts, unsupported-query counts, and fallback reporting for both ranking protocols. Model and row-level artifacts remain private. The latest regression result is 141 passed in 44.94s.
+
+### U-0061 — Owner authorized Phase 06 validation and freeze preparation
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+The owner authorized Phase 06 and its independent review workflow. P06.1 starts from the approved standalone baseline and frozen feature inputs. Develop and compare weighted and adaptive approaches on validation only. Preserve warm and cold cohorts, unsupported-query and fallback reporting, and November 29 test slices. Test scoring requires separate owner authorization after review of the P06.3 lock, so P06.4–P06.7 await that gate.
+
+### U-0062 — P06.1 bounded hybrid contract
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+docs/phase06_hybrid_contract.md and src/models/hybrid.py define a bounded source union, min-max and reciprocal-rank normalization, adaptive training-history weights, and shared popularity fallback.
+
+**Verification** — 2 targeted tests passed in 1.62s.
+
+Fixtures checked novelty exclusion before retrieval, tied candidate limits, missing scores, normalization and adaptive weight renormalization. Unknown or empty histories use the approved fallback and no validation or test scores were produced for this task.
+
+**Next action** — P06.2 in progress.
+
+### U-0063 — P06.2 validation-only hybrid comparison
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase06_hybrid_validation.json and notebooks/08_hybrid_recommendation.ipynb record 12 fixed and adaptive trials and comparable K=5/10/20 results for all four frozen standalone baselines.
+
+**Verification** — 5 targeted tests passed in 9.37s.
+
+Adaptive min-max at 10,000 training items led the primary validation metric (0.054706), ahead of ALS (0.049157). Best fixed repeat trial reached 0.048049. The selected hybrid scored 0.001587 on novel NDCG@10, below the best fixed hybrid (0.007047) and Item-KNN (0.006068). Both archived cold popularity strategies had zero NDCG@10 among 14 eligible cold queries. Training-history adaptation used the short regime for 88 warm validation queries. Build exited 0 in 86.06s, peak RSS 733,140 KiB. Live and cached rankings matched. The notebook executed in 9.76s with no persisted outputs.
+
+**Next action** — P06.3 in progress.
+
+### U-0064 — P06.3 reviewed pre-test evaluation lock
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED
+
+reports/phase06_evaluation_lock.json and reports/phase06_freeze_review.md pin all five models, frozen cutoffs, candidate and relevance rules, declared test-input hashes, K=5/10/20, cohort and burst reporting, and the deployment selection rule.
+
+**Verification** — 4 targeted tests passed in 8.46s, full WSL regression 145 passed in 38.29s with 0 failed and 0 skipped.
+
+The builder generated lock SHA-256 f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472. Independent Codex reviewer verdict: PASS for P06.1–P06.3, with no confirmed P0–P3 defects. Read-only reviewer checks reproduced the lock digest, pinned evidence, all 12 trials' six metrics at all K values, shared denominators, and selected live-ranking digest. The full regression and model run are builder evidence. Expected test digests came from the approved feature manifest. Score only after the owner authorizes this lock and the actual test payload hashes are verified.
+
+**Next action** — awaiting owner authorization for test scoring.
+
+### U-0065 — Owner authorized P06.4 under the reviewed lock
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+The owner approved P06.4 test scoring only under the exact Phase 06 lock SHA-256 `f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472`. The WSL preflight matched the lock and calculated both actual test-input hashes before parsing test records or scoring.
+
+| Test input | Actual SHA-256 | Check against lock |
+| --- | --- | --- |
+| test_queries.parquet | `7b1ec4689d1fb65438c744d163c8c7f97c131baf2d3888a1cec738ec49ef2708` | Match |
+| test_relevance.parquet | `2b063c3001beff0b04dd464bb40302a04e36833bf9d5bd3a56262f68a05709b7` | Match |
+
+The authorization covers five models, both ranking protocols, and aggregate reporting under the approved rules. Test results cannot change the models or selection. P06.5–P06.7, deployment and public release are outside this authorization.
+
+### U-0066 — P06.4 locked test scoring completed
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED under the owner authorization in U-0065. No execution failures or protocol deviations.
+
+Verified lock SHA-256 `f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472` and calculated both actual input digests before loading test rows. Both matched.
+
+- `test_queries.parquet` SHA-256 `7b1ec4689d1fb65438c744d163c8c7f97c131baf2d3888a1cec738ec49ef2708` (match).
+- `test_relevance.parquet` SHA-256 `2b063c3001beff0b04dd464bb40302a04e36833bf9d5bd3a56262f68a05709b7` (match).
+
+**Execution** — `.venv/bin/python -B scripts/evaluate_models.py --approved-lock-sha256 f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472` in WSL Ubuntu, CPython 3.12.9, with one BLAS thread. The benchmark exited 0 in 165.55s with peak RSS 1,117,912 KiB. 6 targeted tests passed in 8.65s, exit 0. The notebook executed in 9.04s and persists no outputs.
+
+All five models used the same locked training catalog and history masks. Test contained 28,444 queries, with 15,881 repeat-allowed and 15,860 novel eligible queries. 12,563 repeat-allowed and 12,584 novel queries had no catalog positives and were retained in aggregate coverage. The checked output covers all K=5/10/20 metrics, warm and cold cohorts, November 29 UTC and outside-burst slices, fallback, long-tail exposure, and latency. Cold rankings were reused only for the identical empty-history request, and cold initialization timing is recorded separately.
+
+**Evidence** — reports/phase06_test_execution.md, reports/phase06_test_evaluation.json, and notebooks/09_model_evaluation.ipynb record the authorized five-model, two-protocol benchmark, test hashes, cohort and burst results, fallback, and latency. Aggregate JSON SHA-256 `0de3772bac2bf49e0fbe80d10808dd22c640193fa43696db908a1bd525e694f3`. The lock and selected model settings remain unchanged, with no tuning or selection from test scores. Row-level artifacts remain private.
+
+**Next action** — Await owner review and separate authorization before P06.5. P06.5–P06.7 remain pending.
+
+### U-0067 — Owner authorized P06.5 reporting only
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+The owner authorized P06.5 test-results analysis and reporting from the verified P06.4 aggregates. The evaluation lock, frozen model configuration, deployment rule, and existing test evidence are preserved. This task covers comparisons, figures and verification of recorded metrics only. P06.6 and P06.7 remain pending separate owner authorization.
+
+### U-0068 — P06.5 test results analysis verified
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Status** — VERIFIED under the reporting-only authorization in U-0067.
+
+reports/phase06_test_analysis.md, reports/figures/phase06_test_comparison.png and scripts/report_phase06_test.py cover both protocols and all three K values, listener and item cohorts, coverage, fallback, latency, date slices and limitations from frozen aggregates. The report distinguishes coverage from accuracy and pooled cached latency from fresh warm and first-cold timing. Exact cache-only latency quantiles, cold-item ranking accuracy, and statistical superiority remain NOT VERIFIED from aggregates.
+
+**Verification** — `.venv/bin/python -B scripts/report_phase06_test.py --check` in WSL CPython 3.12.9 exited 0. The check reproduced the report and figure byte-for-byte, verified 1,620 metric values across 270 model, protocol, scope, cohort and K combinations, reconciled all 30 archived P06.4 metric rows, and checked eligibility, pooled means, catalog and exposure counts, fallback, and both frozen SHA-256 values. An independent read-only parse of the report matched 150 displayed ranking values, verified seven analysis sections and evidence links, and found zero host-path matches. The chart was visually inspected.
+
+The report records the low absolute ranking scores, the identical cold-cohort NDCG, small warm support, differing burst and outside-burst results, limited catalog coverage, and the hybrid warm latency trade-off. No rescore, retraining, configuration change, or selection decision occurred. Tracking.md and UPDATE.md were updated. The P06.4 execution record remains intact.
+
+**Next action** — STOP after P06.5. Await owner review and separate authorization before P06.6. P06.6 and P06.7 remain pending.
+
+### U-0069 — Owner approved P06.5 and authorized P06.6
+
+**Date** — 2026-12-11
+
+The owner approved P06.5 and separately authorized P06.6. Apply the deployment rule from the approved evaluation lock to validation results and existing CPU eligibility requirements. Keep test evidence descriptive and frozen. P06.7 requires separate authorization.
+
+### U-0070 — P06.6 deployment candidate selected and verified
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Scope and status** — P06.6 VERIFIED. Owner approval pending.
+
+**Changes** — Added reports/experiment_results.md, scripts/select_deployment.py and tests/test_deployment_selection.py. Created the private WSL deployment-v1 manifest and updated Tracking.md and UPDATE.md.
+
+**Decision** — All five frozen models met the existing CPU requirements. The predeclared validation rule selected Frozen Hybrid (adaptive_10000_minmax) at repeat-allowed NDCG@10 0.05470609, versus ALS at 0.04915671. Validation p95 was 231.96 ms versus 40.66 ms. The report records both protocols, latency, the load-only memory comparison, operational costs, and test evidence as descriptive only. There is no project latency cap.
+
+**Artifact evidence** — Approved lock SHA-256 `f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472`. Private deployment manifest SHA-256 `3aaaa923aa38c94ff1004ce6706695daf68fbcd4a130c3be1231a6cea7b6ca57`. It references existing frozen artifacts and records their hashes and the selected configuration. P06.4 and the scored test aggregate were preserved.
+
+**Verification** — WSL CPython 3.12.9 ran the selector and verified the private manifest in a second run with a test-file open guard. The targeted deployment and lock tests passed (6 passed, 0 failed, 0 skipped, 7.41 seconds). Read-only comparison checked 35 displayed numeric cells, source links, frozen configuration and evidence digests. The load-only checks used frozen dependencies and issued no queries. No full regression or test rescore was run. Concurrent serving throughput and steady-state inference RSS are NOT VERIFIED.
+
+**Tracking and next action** — Phase 06 has 6 of 7 tasks verified and overall progress is 47 of 55. Await owner review of P06.6 and separate P06.7 authorization. No commit, push or deployment occurred.
+
+### U-0071 — Owner approved P06.6 and authorized P06.7
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+The owner approved the frozen Hybrid (adaptive_10000_minmax) as the P06.6 deployment candidate, accepting its latency, memory and maintenance costs. The owner separately authorized P06.7 final verification, including targeted and full regressions, frozen artifact and evidence checks, and a non-test recommendation check. The authorization excludes test re-scoring, training, tuning, publication and Phase 07.
+
+### U-0072 — P06.7 verified and Phase 06 ready for owner review
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Status** — P06.7 VERIFIED. Phase 06 owner approval pending.
+
+**Changes** — Added reports/phase06_completion_report.md and scripts/verify_phase06.py. Updated Tracking.md and UPDATE.md. The approved Frozen Hybrid configuration, weights, lock, splits, test aggregate and private artifact files were preserved.
+
+**Verification** — In WSL CPython 3.12.9, the validation-only verifier exited 0 in 91.49s and matched the five ranking hashes and full protocol aggregates. Synthetic warm and unknown-listener checks passed repeat-allowed and novel at K=5, 10 and 20. Deployment verification matched the approved manifest hash, 17 dependencies and their byte counts, 18 source and configuration hashes, and 128 installed dependency pins. Private permissions passed. The aggregate-only report checker matched 1,620 metrics and 30 archived rows and reproduced the report and figure byte-for-byte. The two test input bytes-only hashes matched P06.4 and the approved lock. Nine recorded frozen evidence files matched their pre-verification digests.
+
+**Regression** — Targeted 14 passed (0 failed, 0 skipped) in 8.79s. Full regression 152 passed (0 failed, 0 skipped) in 44.46s. Both exited 0. Commands are in the completion report. The independent reviewer passed the scoped checks with no confirmed P0–P3 defects and performed no scoring. No test re-scoring, training, tuning, Git operation, deployment or release occurred.
+
+**Privacy and limitations** — Eleven scoped artifacts passed the host-path scan. The two saved validation notebook HTML displays reproduced from aggregates, and the final evaluation notebook has no saved outputs. No row-level Parquet or model array payload is tracked. R-003, R-005, R-006 and R-007 remain open. Steady-state inference memory, concurrent throughput and production serving latency remain unverified.
+
+**Next action** — Phase 06 is in review with 7/7 verified tasks and 48/55 verified overall. STOP for owner approval of Phase 06. Phase 07 remains locked pending separate authorization.
+
+### U-0073 — Owner approved and closed Phase 06
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Owner decision** — The owner officially approved Phase 06 and accepted P06.1–P06.7 based on the completion report, regression results, independent review, artifact verification and reproducibility evidence. The accepted regression evidence is 14 targeted tests and 152 full regression tests passed. See reports/phase06_completion_report.md and U-0072.
+
+**Approval conditions** — Freeze the selected Frozen Hybrid (`adaptive_10000_minmax`). Preserve the evaluation lock and all historical test results. Keep all model configurations and artifacts unchanged. Retain all documented limitations and unresolved risks, including R-003, R-005, R-006 and R-007. Keep row-level data and model artifacts private. Additional serving benchmarks are required before claiming production readiness. Steady-state inference memory, concurrent throughput and production serving latency remain unverified.
+
+**Verification and status** — Only Tracking.md and UPDATE.md were updated. The approved evaluation lock, frozen test aggregate and private deployment manifest SHA-256 values matched before and after recording approval. Phase 06 is closed. Overall progress is 6 of 7 phases approved and 48 of 55 tasks verified. Phase 07 remains locked until separately authorized.
+
+### U-0074 — Owner approved the revised P06A objective and authorized P06A.1 only
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+The owner approved improving the five existing approaches across data quality and listening history, metadata, cold start, Hybrid quality, discovery, diversity and CPU speed and memory. A sixth model is optional only with specific evidence and separate approval. P06A.1 covers documentation and feasibility auditing. The owner requested Codex as the primary engineer and an independent read-only review from OpenCode.
+
+The Frozen Hybrid (`adaptive_10000_minmax`), historical evaluation evidence, lock and artifacts stay frozen. No acquisition, training, tuning, implementation, deployment, Git commit/push or Phase 07 work is authorized. P06A.2 requires separate owner authorization.
+
+### U-0075 — P06A.1 audit delivered and independent read-only review requested
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Scope and status** — P06A.1 documentation and desk audit complete, builder checks passed. Independent OpenCode verdict pending. P06A.1 remains IMPLEMENTED in Tracking.md pending review. No later tasks authorized.
+
+**Changes** — Updated README.md, Plan.md, Tracking.md, UPDATE.md and AGENTS.md. Added docs/model_development.md, reports/phase06a/feasibility_audit.md and reports/phase06a/evaluation_plan.md. Approval entries U-0073 and earlier remain historical. The audit links official source documentation and distinguishes baseline provenance gaps from available future sources. Evaluation thresholds are predeclared for owner review.
+
+**Builder evidence** — Existing WSL Python 3.12.9 passed 6 targeted tests (0 failed, 0 skipped) in 7.66s using `.venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_phase06_lock.py tests/test_deployment_selection.py`. The deployment manifest matched with `.venv/bin/python -B scripts/select_deployment.py --verify`. SHA-256 checks matched the Phase 06 lock and four historical test evidence artifacts. Documentation checks verified workstream IDs, scope, links, chronological UPDATE entries and a scoped host-path scan. The Phase 06 full regression remains historical evidence.
+
+**Independent review** — Requested from the configured read-only OpenCode reviewer using the current confirmed free model. The reviewer opened the project documents and checked aggregate evidence. A final verdict had not returned when this entry was recorded.
+
+**Unresolved** — Existing data provenance and terms, potential history source overlap and sufficient cold cohort support, data and metadata join coverage and accuracy, fresh holdout delivery, and measured serving performance remain open. No external data was acquired, and no model training, tuning, test scoring, deployment, commit or push occurred.
+
+**Next action** — Stop at owner review. P06A.2 and Phase 07 remain locked pending separate authorization.
+
+### U-0076 — P06A.1 independent review addressed and gate evidence verified
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Independent review** — The configured read-only OpenCode reviewer returned PASS WITH WARNINGS, with no confirmed P0 or P1 defects. It inspected only project documents and aggregate evidence and executed no tests or commands. It issued P06A-I01/I02 (fingerprint and completion evidence) and P06A-I03–I06 (status header, resource and memory evidence, MAP formula, and metadata baseline).
+
+**Codex follow-up** — Resolved I01 by verifying the five reference digests and listing them in the audit. I02 was covered by U-0075, appended after the reviewer read the history. Updated the tracker header and task counts (I03), persisted the WSL capacity command and readings and clarified loaded RSS (I04), added the frozen MAP denominator (I05), and documented the Phase 02 and 04 metadata and duplicate baselines (I06). Codex rechecked the amended documentation and evidence. The independent verdict above covers the pre-remediation documents.
+
+**Status and limitations** — P06A.1 is VERIFIED and awaiting owner acceptance. The Phase 06 freeze and its historical approval remain unchanged. P06A is tracked separately at 1 of 7 tasks verified. Source rights, availability and overlap, new joins, cohort support, fresh holdout and serving benchmarks remain unresolved. None of these follow-on investigations were executed.
+
+**Next action** — Stop for owner review of P06A.1. No P06A.2, acquisition, implementation or Phase 07 work without separate authorization.
+
+### U-0077 — Owner accepted P06A.1 and requested the P06A.2 authorization proposal
+
+**Date** — 2026-12-11 (Asia/Phnom_Penh)
+
+**Owner decision** — P06A.1 accepted. Acceptance covers the feasibility audit, proposed evaluation plan, model development workflow, documentation and verification evidence, independent review and documented limitations. P06A.2 acquisition and implementation are not authorized.
+
+**Changes** — Updated Tracking.md and UPDATE.md and created reports/phase06a/p06a2_authorization_request.md. The proposal limits future acquisition to separately authorized official ListenBrainz export lineage and MusicBrainz core metadata. It predeclares the fields, windows, sample and resource caps, identity and overlap rules, match validation, privacy, retention and stop conditions. Spotify and Last.fm remain deferred.
+
+**Documentation verification** — Checked required proposal sections, local evidence links, chronological entry IDs, preservation of prior entry text, acceptance date, and the P06A.2 and Phase 07 gates. No tests, API requests, downloads, account access, joins, training, tuning, evaluation, deployment, commit or push ran. The Frozen Hybrid (`adaptive_10000_minmax`) and frozen Phase 06 evidence remain unchanged.
+
+**Next action** — Stop for owner review of the proposal. Separate explicit P06A.2 source and task authorization is required before acquisition or implementation. Phase 07 remains locked.
 
 ## 4. Entry template — copy for each future update
 

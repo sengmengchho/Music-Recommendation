@@ -1,6 +1,6 @@
 # Music_Recommendation — Master Implementation Plan
 
-**Version:** 1.0 | **Date:** 2026-12-03 | **Status:** Proposed, ready for Phase 01
+**Version:** 1.0 | **Date:** 2026-12-03 | **Status:** Phase 06 approved and closed. Phase 06A objective approved. P06A.1 audit only authorized. Phase 07 locked.
 
 This plan operationalizes `README.md` for an AI coding agent. `Tracking.md` is the current execution/approval ledger; `UPDATE.md` is the append-only implementation history. Keep all four files at the repository root. The owner approves each phase before the next begins. This plan does not authorize future phases by itself.
 
@@ -17,7 +17,7 @@ Build a reproducible implicit-feedback recommendation system using prepared List
 | listenbrainz_2026_prepared.parquet | 2,810,946 |
 | **Total** | **8,095,075** |
 
-Source: owner-confirmed extracted files in `data/raw/`; the original `data.zip` is not required and must not be recreated or downloaded. Each file has 30 top-level fields. These are raw row counts, not unique valid events. `tags` has a scalar INT32 physical representation in 2022–2025 and a nested list in 2026; logical type and values must be audited. Actual timestamps, unique users/items, data quality, licensing and local hardware remain unverified.
+Source: owner-confirmed extracted files in `data/raw/`; the original `data.zip` is not required and must not be recreated or downloaded. Each file has 30 top-level fields. These are raw row counts, not unique valid events. `tags` has a scalar INT32 physical representation in 2022–2025 and a nested list in 2026; logical type and values must be audited. Phases 01–03 verified timestamps, user and item counts, data quality and the local environment. The prepared dataset's provenance and licensing remain unverified.
 
 ## 2. Execution and approval protocol
 
@@ -60,7 +60,8 @@ flowchart TD
 | 04 Feature engineering | Week 3 | P03 approved | Versioned sparse features and mappings |
 | 05 Individual models | Weeks 4–5 | P04 approved | Four trained and validated models |
 | 06 Hybrid and evaluation | Week 6 | P05 approved | Final benchmark and model selection |
-| 07 Application and delivery | Week 7 | P06 approved | Working demo and final deliverables |
+| 06A Improvement track | Separately gated | P06 closed and explicit task authorization | Feasibility audit, then approved improvements to the five existing approaches |
+| 07 Application and delivery | Week 7 | Separate owner authorization | Working demo and final deliverables |
 
 Calendar targets are estimates, not deadlines or permission to bypass gates.
 
@@ -166,6 +167,22 @@ Calendar targets are estimates, not deadlines or permission to bypass gates.
 
 **Gate:** identical benchmark conditions, documented denominators and cold cases, validation-only tuning, frozen test run, reproducible artifacts and transparent final selection. If test protocol changes due to a bug, disclose invalidated results and rerun under an approved corrected protocol; never silently optimize against test data.
 
+## 9A. Phase 06A — Improve the existing recommendation system
+
+Phase 06 is closed under U-0073. Phase 06A has its own task ledger, experiment registry and approvals. Its reference is the Frozen Hybrid (`adaptive_10000_minmax`) and four frozen standalone baselines. Preserve the original configurations, artifacts, split, evaluation lock and historical outcomes. A new algorithm requires documented failed or inadequate existing-approach alternatives for a specific limitation and separate owner approval.
+
+| ID | Workstream | Dependencies and acceptance evidence |
+|---|---|---|
+| P06A.1 | Performance, data quality and listening-history feasibility | Phase 06 closed and audit authorization. Deliver the feasibility audit and predeclared evaluation plan, check frozen fingerprints and request independent read-only OpenCode review. Stop for owner review. |
+| P06A.2 | Metadata enrichment and permitted listening-history pilots | Owner accepts P06A.1 and separately approves named sources, data limits and purpose. Record rights, consent, sizing, UTC overlap, join quality, time availability and lineage before any downstream use. |
+| P06A.3 | Cold-start personalization | P06A.1 protocol approved, any required P06A.2 inputs approved, and separate task authorization. Compare seed/history scenarios and unknown-item eligibility against the frozen fallback. |
+| P06A.4 | Hybrid recommendation quality | P06A.1 protocol and reusable source evidence from approved P06A.2/P06A.3 where applicable, plus separate authorization. Compare existing-source ablations on shared validation queries. |
+| P06A.5 | Novel music discovery | Approved P06A.1 protocol and P06A.4 candidate set or locked existing candidates explicitly approved as a substitute. Preserve novelty masking and include Item-KNN as a reference. |
+| P06A.6 | Recommendation diversity | Approved P06A.1 protocol and candidate evidence from P06A.4/P06A.5, or an explicitly approved baseline substitute. Report exposure and diversity with ranking guardrails. |
+| P06A.7 | CPU inference speed and memory efficiency | Approved P06A.1 benchmark protocol. Profile the frozen reference or an approved P06A.3–P06A.6 candidate. Compare paired ranking parity or predeclared quality trade-offs and measured resource cost. |
+
+P06A.1 authorizes documentation and desk audit only. The owner must separately authorize acquisition, each implementation workstream, and any new holdout scoring after a reviewed lock. Those gates apply even where technical dependencies are already met. Promotion requires separate owner approval, reproducible results and a rollback check. Phase 07 remains locked independently of this track. See [development workflow](docs/model_development.md) and [evaluation plan](reports/phase06a/evaluation_plan.md).
+
 ## 10. Phase 07 — Application, testing and final delivery
 
 **Goal:** deliver usable demo and complete academic/engineering documentation without retraining per request.
@@ -200,4 +217,4 @@ Calendar targets are estimates, not deadlines or permission to bypass gates.
 
 ## 13. Immediate action
 
-Authorize Phase 01 only. The initial workspace may contain just `README.md`, the authorized extracted Parquet files in `data/raw/` and these control documents. The original `data.zip` is not required. The agent must inspect reality rather than assume any directories, dependencies, tests or models already exist.
+Historical initialization instruction. At setup, authorization covered Phase 01 only. The initial workspace may contain just `README.md`, the authorized extracted Parquet files in `data/raw/` and these control documents. The original `data.zip` is not required. The agent must inspect reality rather than assume any directories, dependencies, tests or models already exist.

@@ -1,0 +1,21 @@
+version: 1
+approved_feature_manifest_sha256: "3ed759e2fb9bc19bf079e8442b3cc9c6890c5d65d3dca00d6602b366a1d9bed5"
+selection:
+  metric: ndcg
+  k: 10
+  protocol: repeat_allowed
+  population: eligible_queries
+  tie_break: configuration_order
+item_knn:
+  min_item_listeners: 3
+  min_shared_listeners: 2
+  working_rows: 128
+  neighbor_trials: [20, 50]
+als:
+  threads: 4
+  trials:
+    - {factors: 16, regularization: 0.05, iterations: 8, confidence_scale: 40.0}
+    - {factors: 32, regularization: 0.05, iterations: 8, confidence_scale: 40.0}
+    - {factors: 16, regularization: 0.10, iterations: 8, confidence_scale: 40.0}
+    - {factors: 16, regularization: 0.05, iterations: 5, confidence_scale: 40.0}
+    - {factors: 16, regularization: 0.05, iterations: 8, confidence_scale: 20.0}

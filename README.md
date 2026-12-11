@@ -3,7 +3,7 @@
 A personalized music recommendation system built with Python and machine learning using prepared ListenBrainz listening-event data from 2022–2026. The project compares popularity-based, content-based, collaborative filtering and hybrid approaches to recommend relevant songs from user listening history and track metadata.
 
 **Project name:** `Music_Recommendation`  
-**Project status** — Phase 01 was approved after its third independent audit. Phase 02 and its proposed preprocessing policy are approved. The audit reconciled 8,095,075 rows across five Parquet files. The [EDA notebook](notebooks/01_dataset_exploration.ipynb) compares two chronological holdouts and quantifies the effect of the November 29 burst on coverage. See the [completion report](reports/phase02_completion_report.md) for the proposed preprocessing policy and open provenance questions. Phase 03 is paused at the P03.5 owner decision on provisional split cutoffs.
+**Project status** — Phase 01 was approved after its third independent audit. Phase 02 and its proposed preprocessing policy are approved. The audit reconciled 8,095,075 rows across five Parquet files. The [EDA notebook](notebooks/01_dataset_exploration.ipynb) compares two chronological holdouts and quantifies the effect of the November 29 burst on coverage. See the [completion report](reports/phase02_completion_report.md) for the proposed preprocessing policy and open provenance questions. Phase 03 is approved. The primary split uses two 14-calendar-day holdouts. Phase 04 is approved. Phase 05 is approved and closed. Phase 06 is approved and closed. Only P06A.1 documentation and feasibility are authorized. Phase 07 remains locked.
 **Dataset:** Five authorized extracted Parquet files in `data/raw/` (prepared ListenBrainz data; extracted from the supplied `data.zip`; the archive is not required).
 
 ## Table of contents
@@ -237,7 +237,7 @@ Earlier events                                      Later events
                   Fit models                      Tune      Final score
 ```
 
-Training-only mappings, popularity counts, TF-IDF vocabulary and interaction weights must not use validation or test interactions. Content metadata must have been available at the relevant recommendation time, or the limitation must be explicitly disclosed. Keep future-only users/items in the evaluation data and report their coverage separately.
+Training-only mappings, popularity counts, TF-IDF document frequencies and interaction weights must not use validation or test interactions. Content metadata must have been available at the relevant recommendation time, or the limitation must be explicitly disclosed. Keep future-only users/items in the evaluation data and report their coverage separately.
 
 ### 5.3 Interaction and content features
 
@@ -307,7 +307,7 @@ Report results for warm-start users/items and cold-start cases separately. Pure 
 
 ## 8. Development roadmap
 
-The authoritative seven-phase roadmap, task IDs, deliverables and approval gates are in `Plan.md`; live status is in `Tracking.md`. The schedule is an estimate, not permission to bypass gates.
+`Plan.md` defines the seven-phase roadmap and the separately gated Phase 06A improvement track, including task IDs, deliverables and approval gates. Live status is in `Tracking.md`. The schedule is an estimate, not permission to bypass gates.
 
 | Phase | Target | Main deliverable |
 |---|---|---|
@@ -317,9 +317,16 @@ The authoritative seven-phase roadmap, task IDs, deliverables and approval gates
 | 04 | Week 3 | Sparse interaction/content features and evaluation contract |
 | 05 | Weeks 4–5 | Four reproducible standalone models |
 | 06 | Week 6 | Tuned hybrid, frozen evaluation and model selection |
-| 07 | Week 7 | Streamlit application, tests and final deliverables |
+| 06A | Separately gated | Feasibility audit and a staged plan to improve the five existing approaches |
+| 07 | Week 7 | Locked pending separate authorization |
 
 **Phase approval workflow:** Plan → Implement → Validate → Report → Owner approval → Next phase. No phase should begin before the required previous phase is approved. In particular, do not train models until the data audit, cleaning, split and feature engineering gates pass.
+
+### 8.1 Phase 06A improvement track
+
+Phase 06 is approved and closed under U-0073. The Frozen Hybrid (`adaptive_10000_minmax`), its configuration and artifacts, the evaluation lock, and historical test results remain frozen. Phase 06A is a separate improvement track for data quality and listening history, music metadata, cold-start personalization, Hybrid quality, novel discovery, diversity, and CPU inference efficiency. A sixth model is optional only after evidence shows a specific limitation the five approaches cannot adequately address and the owner separately approves the proposal.
+
+The owner approved the objective and authorized the documentation and P06A.1 feasibility audit only. Further work requires separate approval. See the [development workflow](docs/model_development.md), [feasibility audit](reports/phase06a/feasibility_audit.md), and [evaluation plan](reports/phase06a/evaluation_plan.md). Phase 07 remains locked.
 
 ## 9. Application features
 
@@ -458,4 +465,4 @@ Background reading for the planned implementation (these links are not a verific
 
 ---
 
-**Next action** — Review the [P03.5 provisional split comparison](reports/phase03_split_comparison.md) and decide which cutoff policy to use.
+**Next action** — Review the [Phase 06 pre-test freeze](reports/phase06_freeze_review.md) and separately authorize P06.4 test scoring.

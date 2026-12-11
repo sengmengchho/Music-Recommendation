@@ -1,0 +1,11 @@
+# Phase 06 hybrid contract
+
+The candidate universe remains the frozen training catalog from Phase 05. For a warm listener, take at most L finite scores from each of the four approved standalone models after applying the protocol's eligibility rules. Repeat-allowed uses the whole catalog. Novel discovery removes the listener's frozen training-history items before candidate retrieval and from relevance. Each head ranks ties by ascending item index. The union has at most 4L items. Scores and ranking use at most query-sized vectors, and the validation search can reuse the small candidate heads.
+
+Two score normalizations are compared on validation. Min-max uses the highest and lowest values in a source's retrieved head and sets constant heads to one. Reciprocal rank uses one divided by the one-based rank. An item absent from a source head contributes zero for that source. An empty source loses its weight for that query, and the remaining weights are divided by their sum. An item whose fused score is zero receives no native score. Final ranking uses the existing stable tie rule and fills unused positions from the frozen Phase 05 popularity order.
+
+Fixed and history-adaptive policies use nonnegative weights that sum to one. The adaptive policy uses one weight vector for short training histories and another for longer histories. It has access only to frozen training-history size and source availability. Missing or empty histories and queries with no weighted personalized source use the same popularity fallback as Phase 05. The Phase 05 reach versus frequency trials provide separate cold-start evidence. All cold listeners, cold items, and unsupported queries remain visible in evaluation.
+
+For example, if two retrieved heads are ALS [item 2 at 0.9, item 1 at 0.4] and content [item 1 at 0.8, item 3 at 0.6], min-max normalizes each first item to 1 and each second item to 0. With weights 0.6 on ALS and 0.4 on content, the positive scores are item 2 at 0.6 and item 1 at 0.4. Item 3 can appear through popularity fill. If both personalized heads are empty, shared popularity supplies the ranking.
+
+P06.2 selects by validation repeat-allowed NDCG@10 on eligible queries, breaks ties by configured trial order, and reports the novel and warm/cold results independently. Test outcome files stay sealed until the owner authorizes the locked protocol.

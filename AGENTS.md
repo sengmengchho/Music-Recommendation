@@ -91,7 +91,7 @@ Order issues P0 → P1 → P2 → P3; within priority, prerequisite blockers fir
 - Follow the Plan evaluation contract: NDCG@10 for initial tuning, K=5/10/20, Precision/Recall/NDCG/MAP/Hit Rate, coverage and applicable cohort results. Never claim the hybrid must win.
 - Verify ALS confidence conventions, sparse dimensions, mapping alignment, artifact reload and hand-calculated ranking metrics before trusting full-scale runs.
 
-## 8. Seven phase boundaries
+## 8. Phase boundaries and the Phase 06A track
 
 | Phase | Scope boundary |
 |---|---|
@@ -101,9 +101,12 @@ Order issues P0 → P1 → P2 → P3; within priority, prerequisite blockers fir
 | P04 Features | Train/as-of-time mappings, sparse features and evaluation contracts |
 | P05 Standalone models | Four models; train/validation only, no test scoring or hybrid tuning |
 | P06 Hybrid and evaluation | Validation tuning, freeze, final test comparison, deployment selection |
+| P06A Improvement track | Separate authorization for each task. P06A.1 covers documentation and feasibility only. Frozen Phase 06 remains the reference. |
 | P07 Application and delivery | Serving, Streamlit, integration tests, final documentation and release review |
 
 Use exact task details and acceptance gates from Plan.md instead of expanding scope.
+
+For P06A use [model development rules](docs/model_development.md). Register experiments before running them. Keep approved source, consent, lineage, snapshot, split and artifact fingerprints, validation eligibility, reproduction steps and rollback evidence. Keep Phase 06 immutable and historical test evidence descriptive. Codex leads the authorized documentation and audit. Request the owner-authorized independent read-only OpenCode review at the P06A.1 gate using the configured reviewer and confirmed free model. Give the reviewer aggregate documents and evidence only. Phase 07 requires separate authorization.
 
 ## 9. Review, handoff and approval
 
