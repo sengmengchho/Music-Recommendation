@@ -1,0 +1,44 @@
+{
+  "advancement_blocker": "W3",
+  "authorization": "Project owner U-0114",
+  "files": {
+    "configs/hybrid.yaml": "28b53055f6345ff98c31a961d66971b50e7c041337b5cf5e78dabd316e29ec87",
+    "configs/hybrid_h03.json": "0a0087c32a112b0b9ef50d78086f09d780c591b31629ef2d3fa4fa225cb62157",
+    "configs/novel_discovery_d01.json": "0703479afcebcc41e830eff2cc3929412a062783eb02bde81d6cd61843e5a3dd",
+    "configs/novel_discovery_d02_e01_execution.json": "e049a55bd10a59c0e63cd083e68af6d903f21203728d3caad77799b4b8c4cb09",
+    "configs/standalone.yaml": "a3d7c60972f76972cbfbe85ded84185d96208fb45c6c55b7b154f742c498772a",
+    "experiments/diversity_v1/rule.py": "90bbaf5fb4270d18738e1ecbc0cf5fad801bd0497778ed60cb390728c30cbaf2",
+    "experiments/diversity_v1/test_rule.py": "752caf6faa043946c544e98a9c4bfad01421a7e960b7aea66d54d2d3b31f91a7",
+    "reports/phase06_evaluation_lock.json": "f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472",
+    "reports/phase06a/diversity_experiment_registry.md": "3a98559f3281244bccbe8ff72208beff11b392c569bcf7ad7af13e7ee37c2ad9",
+    "reports/phase06a/diversity_improvement_plan.md": "c4d3c6b574720263479ac47463825edc23c5afa41d95c11d071d6d59eaf0b65a",
+    "reports/phase06a/evaluation_plan.md": "fc2db7aeec6114fda0e45ef4cb300de7985a7e7148b4545021369b66e24e5747",
+    "reports/phase06a/novel_discovery_closure.md": "fe68a9c06047bb6fa3455f783084c1cf4bbb620546a55e549f312d05abaaf9ee",
+    "reports/phase06a/novel_discovery_closure_review.md": "4dcccc6e1af382f798a0d7b91089b8aea2e911197d673b5537b083f02c70b8dc",
+    "reports/phase06a/novel_discovery_d02_results.json": "ae2c85add05d05b5e1c782853d68eb0e8da51aa7705ec92c9002fc1383757d8d",
+    "reports/phase06a/novel_discovery_d02_verification_receipt.json": "734e4a9e7dfd4fa8525ed83291946739b23bfe6f885dc747d878e2bb600c7dfa",
+    "requirements.lock": "430a67c426a606fc2c08d5956513de7cc841d851dd4bd0010f662a13ea9a2d8c"
+  },
+  "frozen": "adaptive_10000_minmax",
+  "live_authorized": false,
+  "python_sha256": "8a652c48c5e74e4d635e9d8d37bb075dab25c336c6b14223b7eb2e3be52171e9",
+  "reference_digests_scope": "D02 combined protocol order per original arm, no live verification",
+  "reference_sha256": {
+    "frozen": "18e921b2bc04fa634dbc258bf9bdc9fe4afeb86165a2884139fda3162dbb3e7e",
+    "h03": "b41a6b9b33d0cb22aaa685589ef9c4cc7eb52326c6213605be9134e20cbd56e9",
+    "item_knn": "f018470841b4a366da246b97cec6ef8e9707d2337e88adedcc3b22b3abba9843"
+  },
+  "registered_utc": "2026-12-16T06:00:55.609718+00:00",
+  "routes": {
+    "V-N": [
+      "novel",
+      "item_knn"
+    ],
+    "V-R": [
+      "repeat_allowed",
+      "h03"
+    ]
+  },
+  "scope": "P06A.6 Stages 1-2, synthetic only",
+  "version": 1
+}

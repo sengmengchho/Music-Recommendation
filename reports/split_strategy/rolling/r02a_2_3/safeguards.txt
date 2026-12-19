@@ -1,0 +1,30 @@
+RUN 41462cca531b45d7847435b0aa414ffb
+CASE empty PASS 0.00009608
+CASE missing PASS 0.00001502
+CASE enumeration_failure PASS 0.00007010
+CASE inaccessible PASS 0.00004101
+CASE symlink PASS 0.00001907
+CASE redirected_parent PASS 0.00008702
+CASE nonempty PASS 0.00005913
+CASE active_lease PASS 0.00004792
+PASS runtime inventory
+CASE dependency_drift PASS 16.2806
+CLEAN 9b9af0b0f2064aaebec109a966611e3d recover
+CASE abrupt_recovery PASS 0.372044
+CASE incomplete_stdio PASS 0.04175750600001038
+CASE unexpected_fd PASS 0.04540447699997685
+CASE unsealed_fd PASS 0.045021469000005254
+PASS startup sentinel, hidden canary, socket denial, public read-only mount
+CASE child_stdio_only PASS 0.08080054499998823
+PASS scratch, alias denial and fresh child startup
+PASS pinned supervisor, dependency imports and post-import denials
+CASE sealed_worker PASS 0.1525565340000128
+CASE worker_cancel_cleanup PASS 0.25509230999998067
+PASS worker cancellation, group reap and cleanup
+PASS scratch empty
+CASE check PASS 5.90589
+EXPECTED fault 1
+CASE fault PASS 0.124921
+EXPECTED tamper 65
+CASE tamper PASS 0.10673
+CLEAN 41462cca531b45d7847435b0aa414ffb finish

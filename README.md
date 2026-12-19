@@ -3,8 +3,12 @@
 A personalized music recommendation system built with Python and machine learning using prepared ListenBrainz listening-event data from 2022–2026. The project compares popularity-based, content-based, collaborative filtering and hybrid approaches to recommend relevant songs from user listening history and track metadata.
 
 **Project name:** `Music_Recommendation`  
-**Project status** — Phase 01 was approved after its third independent audit. Phase 02 and its proposed preprocessing policy are approved. The audit reconciled 8,095,075 rows across five Parquet files. The [EDA notebook](notebooks/01_dataset_exploration.ipynb) compares two chronological holdouts and quantifies the effect of the November 29 burst on coverage. See the [completion report](reports/phase02_completion_report.md) for the proposed preprocessing policy and open provenance questions. Phase 03 is approved. The primary split uses two 14-calendar-day holdouts. Phase 04 is approved. Phase 05 is approved and closed. Phase 06 is approved and closed. Only P06A.1 documentation and feasibility are authorized. Phase 07 remains locked.
+**Project status** — Phases 01–06 are approved. P06A.1 is accepted, P06A.2 closed inconclusive, and P06A.3 Stages A/B are accepted with effectiveness deferred. P06A.4 and P06A.5 are closed. The owner accepted P06A.6 Stages 1–2 and the W3 synthetic package as builder evidence. Independent W3 review remains pending. W3 execution is blocked and Phase 07 remains locked. See the [tracking ledger](Tracking.md).
 **Dataset:** Five authorized extracted Parquet files in `data/raw/` (prepared ListenBrainz data; extracted from the supplied `data.zip`; the archive is not required).
+
+[Notebook 03](notebooks/03_feature_engineering.ipynb) follows the approved global split through sparse feature construction using artificial examples and published project aggregates. Its training cutoff remains 3 November 2026 at 00:00 UTC.
+
+**Rolling research deferred by the owner (U-0127).** S01 and R01 remain accepted. The [R02-A synthetic evidence](reports/split_strategy/rolling/r02a/verification.md) is preserved. R02-A.2.3 remains incomplete at 46 of 55 checks, with nine checks and four output fingerprint comparisons unverified. The owner accepted the [R02-A.2.4 investigation](reports/split_strategy/rolling/r02a_2_4/monitoring_investigation.md). Six artificial diagnostics passed and all 6,382 intervals met the 100 ms limit. The historical cause remains inconclusive (D). R023-01 stays open and deferred. All technical findings, independent reviews still due and approval gates remain in force. R02-B, R02-C, W2 and W3-roll are unauthorized. No real rolling training or recommendation-quality result exists.
 
 ## Table of contents
 
@@ -57,38 +61,40 @@ The owner has confirmed that the five Parquet files already extracted into `data
 | `listenbrainz_2026_prepared.parquet` | 2,810,946 |
 | **Total** | **8,095,075** |
 
-The five extracted files total 276,198,349 bytes (approximately 263 MiB). Each file has 30 top-level fields. The filenames indicate the nominal years; actual timestamp coverage, sampling method, completeness, source provenance and licensing still need verification. Counts above are raw prepared rows, not verified unique or valid listens.
+The five extracted files total 276,198,349 bytes (about 263 MiB). The [exploration notebook](notebooks/01_dataset_exploration.ipynb) describes 8,095,075 submitted listens from January 1, 2022 through November 30, 2026 UTC. Sampling, completeness, source provenance and licensing remain unresolved.
+
+[Notebook 02](notebooks/02_data_preprocessing.ipynb) demonstrates preprocessing with synthetic events and approved aggregate evidence. Each file has 30 fields. Projection removes `user_name`, then `source_file` and `source_row` bring the staged schema to 31 fields. Adding `direct_recording_key` and `recording_key` produces 33 fields in each event partition. The [approved run](reports/phase03_completion_report.md) retained all 8,095,075 rows with zero exclusions. Repeated plays and metadata-only duplicate candidates remain. Row-level outputs are private.
 
 ### 2.2 Data dictionary
 
-| Field(s) | Intended use / interpretation to validate |
+| Field(s) | Interpretation |
 |---|---|
-| `user_id`, `user_name` | Listener identity; prefer the stable validated ID; avoid exposing usernames |
+| `user_id`, `user_name` | Only the numeric ID enters preprocessing. Usernames stay in the private source. |
 | `timestamp`, `timestamp_utc` | Event time and chronological split |
 | `recording_msid`, `recording_mbid` | Recording identifiers; resolve identity carefully |
 | `title`, `artist`, `album` | Display metadata and content similarity |
 | `artist_names`, `artist_mbids` | Artist lists and identity information |
 | `duration_ms`, `played_ms` | Track duration and listening duration; optional engagement features |
 | `spotify_reference` | Optional external track reference |
-| `genre`, `tags` | Candidate content features; coverage and encoding must be audited |
+| `genre`, `tags` | Sparse metadata. The audit found 623 events with genre and 4,670 with tags. |
 | `submission_client`, `music_service` | Listening source metadata; primarily for data quality analysis |
 | `album_source`, `duration_source`, `submission_client_source`, `played_source`, `music_service_source` | Metadata provenance |
 | `album_conflict`, `album_conflict_title_mismatch`, `music_service_conflict` | Existing conflict indicators |
-| `timestamp_issue`, `user_id_issue`, `recording_id_issue`, `possible_duplicate_event` | Existing quality indicators to investigate before exclusion |
+| `timestamp_issue`, `user_id_issue`, `recording_id_issue`, `possible_duplicate_event` | Source flags retained for audit. Flags alone do not exclude events. |
 
-**Known schema differences:** `tags` is stored as a scalar INT32 physical field with Arrow `null` type in 2022–2025 and as a nested `list<string>` in 2026. The earlier Arrow type does not prove null-only values; inspect actual values before defining a common nullable list-of-strings representation. In 2026, `recording_mbid` and `spotify_reference` use Arrow `large_string` instead of `string`. The manifest records these differences; harmonization is a Phase 02/03 decision. Do not silently cast or discard meaningful data.
+**Verified schema differences** — Phase 02 confirmed null-only `tags` in 2022–2025 and list-valued tags in 2026. Phase 03 preserves missing and empty lists separately. It widens earlier `recording_mbid` and `spotify_reference` strings to match the 2026 `large_string` fields.
 
 ### 2.3 Dataset audit checklist
 
 - [x] Identify authorized source files, row counts and physical schemas.
 - [x] Verify file sizes, SHA-256, footer schemas and readability (P01.5).
-- [ ] Verify actual `tags` values, logical compatibility and harmonization (P02/P03).
-- [ ] Calculate actual timestamp ranges, unique users, unique recordings and artists.
-- [ ] Check missingness, invalid identifiers, duplicate candidates and conflicting metadata.
-- [ ] Inspect genre/tag coverage and listening-duration reliability by year.
-- [ ] Investigate user activity, item popularity, long-tail distributions and sparsity.
+- [x] Verified tag values and harmonized Arrow types.
+- [x] Measured UTC coverage, listener counts and provisional recording identities.
+- [x] Checked nulls, invalid identifiers, duplicates and metadata conflicts.
+- [x] Measured genre and tag availability and playback quality.
+- [x] Profiled activity, popularity and sparsity.
 - [ ] Verify source provenance, redistribution permissions and dataset sampling.
-- [ ] Produce an audit report and obtain approval before preprocessing.
+- [x] Completed the [audit](reports/dataset_audit.md) and obtained preprocessing approval.
 
 ## 3. System architecture
 
@@ -229,11 +235,11 @@ Prefer valid MusicBrainz recording identifiers (`recording_mbid`) where reliable
 
 ### 5.2 Chronological split
 
-Proposed initial allocation: 80% training, 10% validation, 10% testing using global timestamp cutoffs. Choose boundaries after inspecting the actual dates and preserve same-timestamp groups when possible. Actual proportions may differ slightly. Random event splitting is not the default because it can leak future listening behavior.
+The owner approved two 14-calendar-day holdouts. Training ends before 2026-11-03 00:00 UTC, validation starts at that instant and test starts at 2026-11-17 00:00 UTC. Equal timestamps stay together. The earlier 80/10/10 alternative left only six test events outside November 29, compared with 107,558 under this policy. See the [split comparison](reports/phase03_split_comparison.md).
 
 ```text
 Earlier events                                      Later events
-|---------------- Train (~80%) ----------------|-- Val --|-- Test --|
+|--------- Train 6,549,970 ---------| Val 60,025 | Test 1,485,080 |
                   Fit models                      Tune      Final score
 ```
 
@@ -326,7 +332,7 @@ Report results for warm-start users/items and cold-start cases separately. Pure 
 
 Phase 06 is approved and closed under U-0073. The Frozen Hybrid (`adaptive_10000_minmax`), its configuration and artifacts, the evaluation lock, and historical test results remain frozen. Phase 06A is a separate improvement track for data quality and listening history, music metadata, cold-start personalization, Hybrid quality, novel discovery, diversity, and CPU inference efficiency. A sixth model is optional only after evidence shows a specific limitation the five approaches cannot adequately address and the owner separately approves the proposal.
 
-The owner approved the objective and authorized the documentation and P06A.1 feasibility audit only. Further work requires separate approval. See the [development workflow](docs/model_development.md), [feasibility audit](reports/phase06a/feasibility_audit.md), and [evaluation plan](reports/phase06a/evaluation_plan.md). Phase 07 remains locked.
+The owner accepted P06A.1 under U-0077. Under U-0093 the owner closed MusicBrainz API feasibility as inconclusive after one successful record across four HTTP attempts. Further external metadata and ListenBrainz are deferred. The [P06A.3 cold-start plan](reports/phase06a/cold_start_improvement_plan.md) uses existing authorized data and approaches. The owner accepted Stage A synthetic verification, Stage B feasibility and the independent review under U-0096. Cold-start effectiveness is unverified, and [Stage C is deferred](reports/phase06a/cold_start_stage_c_authorization_request.md) under unchanged support thresholds. The experimental routes stay separate from Frozen Hybrid deployment. The [P06A.4 closure](reports/phase06a/hybrid_quality_closure.md) records H01 diagnostics, H02 and H03 experimental passes, and the accepted H04 negative result. The deployment reference remains 256-head min-max. The owner accepted the [P06A.5 discovery plan](reports/phase06a/novel_discovery_improvement_plan.md). [D01 preflight](reports/phase06a/novel_discovery_d01_preflight.md) used synthetic checks and hash-only verification. The owner rejected Combined RRF60 512 after both discovery comparisons failed. [D03 closure](reports/phase06a/novel_discovery_closure.md) records regression and integrity checks. The [closure review](reports/phase06a/novel_discovery_closure_review.md) records W1–W3. The owner accepted the [diversity proposal](reports/phase06a/diversity_improvement_plan.md) for planning only. The [immutable registration](reports/phase06a/diversity_experiment_registry.md) supersedes the proposal’s rank wording. Ranks 1–9 remain fixed. Each protocol independently requires at least 28 swaps for 138 complete warm lists. [Synthetic checks](reports/phase06a/diversity_stage12_verification.md) passed and [OpenCode](reports/phase06a/diversity_stage12_review.md) returned PASS WITH WARNINGS. The owner accepted the registration and synthetic stages. The [W3 synthetic preflight](reports/phase06a/diversity_w3_final_preflight.md) is accepted as builder evidence only. W3 blocks advancement. No real opportunity or relevance checks have been authorized. See the [development workflow](docs/model_development.md), [feasibility audit](reports/phase06a/feasibility_audit.md), and [accepted evaluation plan](reports/phase06a/evaluation_plan.md). Phase 07 remains locked.
 
 ## 9. Application features
 
@@ -465,4 +471,4 @@ Background reading for the planned implementation (these links are not a verific
 
 ---
 
-**Next action** — Review the [Phase 06 pre-test freeze](reports/phase06_freeze_review.md) and separately authorize P06.4 test scoring.
+**Next action** — Owner review of [Notebook 03](notebooks/03_feature_engineering.ipynb). The optional rolling track is deferred. P06A.6 W3 remains blocked and Phase 07 stays locked.

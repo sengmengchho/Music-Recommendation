@@ -1,0 +1,11 @@
+# W3 · Resource and privacy evidence
+
+16 December 2026 · Codex builder only. [Checks](../../experiments/diversity_w3/checks.py) · [Synthetic tests](../../experiments/diversity_w3/test_checks.py) · [Monitoring contract](diversity_w3_lock.md)
+
+**Demonstrated on synthetic fixtures.** The reader walks absolute path components with no-follow directory descriptors, accepts only evidence.json, checks owner and modes, rejects links and oversized or changing files, and returns a bounded hash-verified buffer. The temporary synthetic directory was under WSL /tmp. The fixture was removed on exit. A separate disposable child applied native filters and verified denial of a file open and socket creation. No network connection or real input was attempted. Pre-masked synthetic slots contain no real user information.
+
+**Demonstrated with artificial telemetry.** The predicate accepted exact inclusive boundaries and rejected elapsed 900 seconds, either RSS cap breach, scratch over 1 GiB, insufficient space on either volume, swap-out increase and missing availability. RUSAGE_CHILDREN high-water marks observed after the public check and after the suite were 27,360 and 43,040 KiB respectively. These are process measurements across completed children, not live process-tree benchmarks.
+
+**Unverified operational requirements.** The predicate is not an active monitor. No live paths, supervisor, approval reader, model scoring, ranking reconstruction, output writer or publication interface are enabled. A future reviewed supervisor must bind the only allowed directory and expected digest from a trusted lock, close inherited descriptors, enforce native filters and thread limits, identify the actual Windows hosting volume, sample and enforce the full limits, terminate and reap on breach and produce protected evidence with a separate receipt. Test the integrated worker, cancellation, missing telemetry, output permissions and redaction on synthetic data before any live authority. The standalone reader accepts a trusted directory argument solely to support the synthetic harness. It is not an authorization boundary on its own.
+
+No private validation, listener, model or historical test files were read. No independent assessment was requested under the Codex-only restriction.

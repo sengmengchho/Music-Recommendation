@@ -1,0 +1,38 @@
+RUN 54da42b533d04d198a9526897424a635
+PASS runtime inventory
+CASE incomplete_stdio PASS 0.05016565400001127
+CASE unexpected_fd PASS 0.04325532099994689
+CASE unsealed_fd PASS 0.04321170600002233
+PASS startup sentinel, hidden canary, socket denial, public read-only mount
+CASE child_stdio_only PASS 0.07170412199997145
+PASS scratch, alias denial and fresh child startup
+PASS pinned supervisor, dependency imports and post-import denials
+CASE sealed_worker PASS 0.16557127999999466
+CASE worker_cancel_cleanup PASS 0.25682012600003645
+PASS worker cancellation, group reap and cleanup
+Traceback (most recent call last):
+  File "/project/experiments/rolling_r02a/runner.py", line 221, in <module>
+    main()
+  File "/project/experiments/rolling_r02a/runner.py", line 211, in main
+    first,s1=sequence(lock)
+             ^^^^^^^^^^^^^^
+  File "/project/experiments/rolling_r02a/runner.py", line 188, in sequence
+    suffix=run(mon,'evaluation',{'artifact':bundle,'selection':receipt,'evaluation':routed['evaluation']},'C-synthetic')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/project/experiments/rolling_r02a/guard.py", line 184, in run
+    mon.sample(p.pid)
+  File "/project/experiments/rolling_r02a/guard.py", line 97, in sample
+    check(delta<=100,'interval')
+  File "/project/experiments/rolling_r02a/a2.py", line 15, in check
+    raise ValueError(msg)
+ValueError: interval
+INTERVALS [["altered execution digest", 24914982], ["UTC boundaries and ties", 5255338], ["late arrival excluded in strict, retained in event", 15899], ["unknown arrival fails strict", 12123], ["unknown arrival event-time label", 6061], ["invalid arrival order", 7054], ["strict NI boundary and zero", 13645], ["exact synthetic whitelist", 10373850], ["outcome mixing rejected by stage pins", 3785937], ["strict route parity for timely records", 723575], ["invalid signed authority", 1579166], ["wrong manifest grant", 91461], ["spent grant replay", 43564183], ["validation denied to training", 1825938], ["evaluation denied to training", 9498], ["evaluation denied to validation", 5440], ["A cannot unlock evaluation", 6743], ["B cannot unlock evaluation", 5219], ["invalid descriptor digest", 107313064], ["unregistered fixture", 105085382], ["publication failure", 35183755], ["failed output removed", 117430], ["overwrite denied", 10383778], ["original receipt intact", 87604], ["unsafe output mode", 74630], ["scratch cleanup", 331160], ["real worker stop wall", 361097582], ["real worker stop cpu", 273942106], ["real worker stop rss", 19128849], ["real worker stop cancel", 189450046], ["bounded scratch write", 39443940], ["storage prevents overflow", 56335], ["swap sentinel", 12634], ["missing telemetry", 4939], ["low storage sentinel", 4889], ["monitor stall", 6282], ["routed partitions match fixture False", 142750633], ["training-only sparse and metadata False", 5915348035], ["tamper origin", 15860423], ["tamper alias", 43141], ["tamper artifact", 7384043], ["inadequate support", 6034687489], ["mismatched denominators", 22021], ["receipt tamper", 10791940], ["unrelated release key False", 317785], ["spent release False", 3143388]]
+Traceback (most recent call last):
+  File "/probe.py", line 127, in <module>
+    main()
+  File "/probe.py", line 124, in main
+    subprocess.run([sys.executable, "-I", "-B", str(HERE/"runner.py"), "--synthetic", LOCK], check=True)
+  File "/runtime/lib/python3.12/subprocess.py", line 573, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/venv/bin/python', '-I', '-B', '/project/experiments/rolling_r02a/runner.py', '--synthetic', '6ecc91c10744857714cbdacc2fc590cfde532d8985389edaa9e846a8902662e3']' returned non-zero exit status 1.
+CLEAN 54da42b533d04d198a9526897424a635 failed

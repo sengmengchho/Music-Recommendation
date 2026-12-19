@@ -1,0 +1,17 @@
+# P06A4-H01 experiment registry
+
+Registered 2026-12-13 (Asia/Phnom_Penh) before implementation or experimental execution. The owner authorized only frozen-reference validation parity, retrieval diagnosis and independent single-head ablations. H02–H04, fitting and historical test access remain locked.
+
+The [immutable configuration](../../configs/hybrid_h01.json) has SHA-256 `a5fa3a58e2f68c7371c8274162bcc14570fe033e8761a9f5200dac3fd307aabb`. It pins the Phase 06 lock and evaluation policy, existing validation inputs and reference ranking, hybrid and standalone manifests, dependency lock, and all inherited payload fingerprints through the approved deployment and evaluation locks. The recorded ranking digest encodes each ordered catalog-index list with its native boundary, which also fixes all appended positions. The pinned training catalog binds those indices to recording identities. Stop before ablation if any reference evidence or parity check fails.
+
+## Population and diagnostics
+
+Use the paired warm population for support checks, and report all, warm, genuine cold, warm short (1–10,000 distinct training recordings), warm long (>10,000) and effective meaningful-head counts (0–4) for both protocols. Require 100 paired eligible warm listeners and 100 distinct listener–recording positives per protocol. Mark cold and other undersupported slices descriptive. Count the shared full training catalog for repeat; subtract prior training history from both candidate eligibility and relevance for novel. Preserve frozen index ties and fill. Report all registered strata, retaining zero-count strata.
+
+Measure raw finite and meaningful native source support, per-source recall and exclusive positive contributions, raw union reach and oracle metrics, positive fusion, native hits and appended fill, plus mutually exclusive residual relevance loss at K=5,10,20. ALS uses finite numeric defaults for zero factor rows. Meaningful ALS support requires an available listener factor and a nonzero item factor, with finite scores. Content and KNN require supported positive scores. Popularity requires positive finite training reach. Use these flags as diagnostics only. Frozen head membership still follows finiteness and frozen ranking logic. Report pairwise intersections and Jaccard (omit both-empty denominators and count those separately). Descriptively drop one head at a time at size 256; preserve all remaining heads, the original weights and availability normalization, and the independent popularity fill. No model selection or inferential superiority claim.
+
+## Execution and rollback
+
+Use WSL Ubuntu CPython 3.12.9, one active worker and one BLAS/OpenMP thread, query-local score vectors and sparse training artifacts. Time limit 900 s; peak process-tree RSS is the lower of 2 GiB and half launch-time available WSL memory; owner-only artifact allowance 1 GiB; require at least 8 GiB free on both WSL and the Windows VHD host. Stop on swap growth, ceilings, mismatched fingerprints, unsafe paths, support or parity failures. Keep scratch and the single aggregate run output under the registered WSL path (0700 directory, 0600 file). Export only approved aggregate evidence. No source rows, IDs, recommendation lists or scores leave WSL. Rollback is to cease using the experimental entry point; no deployment migration is required.
+
+[Accepted plan](hybrid_quality_improvement_plan.md) · [Evaluation protocol](evaluation_plan.md) · [Frozen evaluation lock](../phase06_evaluation_lock.json)

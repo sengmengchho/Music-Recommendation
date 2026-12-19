@@ -1,0 +1,14 @@
+experiments/rolling_r02a_2_3/remediation.sha256 18
+experiments/rolling_r02a_2_1/remediation.sha256 8
+experiments/rolling_r02a_2_1/public.sha256 87
+execution_manifest.json matched
+decision_supplement.md matched
+execution_lock.md matched
+independent_review.md matched
+r02b_authorization_draft.md matched
+verification.md matched
+synthetic_results.json matched
+remediation.sha256 matched
+old suite matched
+246635871AC82785F1408F4334EB6A5EBAF913347E11B32AC7916E5D99592E0A
+Exit 0. Both final run directories confirmed absent. Sanitized WSL failure receipt confirmed 0600.
