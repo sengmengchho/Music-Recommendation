@@ -1,0 +1,14 @@
+{
+  "origin": "Builder attestation after static review, from completed local verifier exit and projected output",
+  "run_record_sha256": "e912582b6510d178eef34fd010c9250d16c275c83b87b3692aa2c527a2ef53c6",
+  "execution_sha256": "e049a55bd10a59c0e63cd083e68af6d903f21203728d3caad77799b4b8c4cb09",
+  "evidence_sha256": "f0c0bbace68c6c04e1648bf0ef4e5ca2f82b19e95c2adb40833eb1f7a7ae1c26",
+  "verification_module": "experiments.discovery_e01.verify",
+  "verifier_exit": 0,
+  "paired_statistics_exact": true,
+  "decision_exact": true,
+  "archive_checks_passed": true,
+  "public_projection_sha256": "ae2c85add05d05b5e1c782853d68eb0e8da51aa7705ec92c9002fc1383757d8d",
+  "quality": false,
+  "aggregate_reconciliation": true
+}

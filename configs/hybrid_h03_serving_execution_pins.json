@@ -1,0 +1,18 @@
+{
+  "registered_sha256": "b5d1b3bd1375dd1cdd5cb56a955e67b552f1e2083a52eb795e7e58a71a4f7d13",
+  "code_sha256": {
+    "scripts/hybrid_h03_serving_benchmark.py": "451aa962ae5ac6fa7cb9ab8b2ad2684b4b45de0d92fdc93e5a8d6c5aaf4787b7",
+    "scripts/hybrid_h03_serving_worker.py": "048f84afb93d08de1fe0e7a7f157302e1b676ae5f6b64a7b4f3f3ad231bd91b7",
+    "tests/test_hybrid_h03_serving.py": "4770a497175adba9b5dffba9052a69a52867786561a925d9642256557f684f7b",
+    "scripts/hybrid_h02_serving_benchmark.py": "9084976e0b323456b24016400fa1be9359806a2205de463bd05fbd9f10e57b87",
+    "scripts/hybrid_h02_serving_worker.py": "c30a64fd9374b1f45ee2a194984078aefb44458c43b03ffe8a1e09ac43797a7e",
+    "src/evaluation/hybrid_h02_serving.py": "51977e06c8a14d0390ef6a01c1eef207b9a404ad5479f86e95490247540b24d3",
+    "src/evaluation/hybrid_h03.py": "98a6ecf352fa355a49470d2cf91dae79c641371a95bbae74ee346384d739021f",
+    "src/evaluation/hybrid_validation.py": "53879d42074c95ecd04642c80a420400df353fd9172c2390021301c3ed67892b",
+    "src/models/hybrid.py": "2c00ad1fabe910f5335b9a9f510d4214dbd0fdf5f346227c79ae57c1f1ad3295",
+    "src/models/contracts.py": "d970348590a9da8c79e75a6b5697b50c98b1cba6bb2f9c8e07b2a4926e2ee45a",
+    "scripts/hybrid_h01.py": "0ebb790436a1b4740ff0cc6ef45b5268d5821b7b7cb44e8493a59f96acf506c5",
+    "scripts/verify_phase06.py": "73528eaa26a50aac21889ef691f6e705f1c4b12cc13a0e20221b5b35942a12a4",
+    "src/models/bundle.py": "406c59841085ea43a539bdd840cc94d35f591be0db7aeb27bd60a0b83f4a6efe"
+  }
+}

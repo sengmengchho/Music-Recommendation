@@ -1,0 +1,362 @@
+{
+  "status": "feasibility_counts_only",
+  "input_sha256": {
+    "train.parquet": "a0bf9f8f9524e94eb8cb0edd80d781d1f842b6a4d29cc3e5882855ddca121058",
+    "validation.parquet": "5ed0a849fcda96cefed716e15e2bf60ef78cad2c2fc02271856ce297c3168da3"
+  },
+  "train_rows": 6549970,
+  "validation_rows": 60025,
+  "validation_listeners": 170,
+  "onboarding_seed_fields": 0,
+  "warm_listeners": 138,
+  "cold_listeners": 32,
+  "cold_support": {
+    "repeat_allowed": {
+      "listeners": 14,
+      "pairs": 277
+    },
+    "novel": {
+      "listeners": 14,
+      "pairs": 277
+    }
+  },
+  "warm_frozen_support": {
+    "repeat_allowed": {
+      "listeners": 134,
+      "pairs": 24595
+    },
+    "novel": {
+      "listeners": 109,
+      "pairs": 3561
+    }
+  },
+  "frozen_catalog": 1369130,
+  "direct_validation_rows_differing_from_frozen_index": 1835,
+  "folds": [
+    {
+      "fold": 0,
+      "excluded_listeners": 28,
+      "donor_listeners": 160,
+      "donor_catalog": 1075237
+    },
+    {
+      "fold": 1,
+      "excluded_listeners": 28,
+      "donor_listeners": 160,
+      "donor_catalog": 1148692
+    },
+    {
+      "fold": 2,
+      "excluded_listeners": 28,
+      "donor_listeners": 160,
+      "donor_catalog": 1251340
+    },
+    {
+      "fold": 3,
+      "excluded_listeners": 27,
+      "donor_listeners": 161,
+      "donor_catalog": 1069884
+    },
+    {
+      "fold": 4,
+      "excluded_listeners": 27,
+      "donor_listeners": 161,
+      "donor_catalog": 1214985
+    }
+  ],
+  "proxy": {
+    "1": {
+      "usable_prefix_listeners": 51,
+      "direct_key_support": {
+        "repeat_allowed": {
+          "listeners": 50,
+          "pairs": 4304
+        },
+        "novel": {
+          "listeners": 50,
+          "pairs": 4302
+        }
+      },
+      "full_training_alias_sensitivity": {
+        "repeat_allowed": {
+          "listeners": 50,
+          "pairs": 4295
+        },
+        "novel": {
+          "listeners": 50,
+          "pairs": 4293
+        }
+      },
+      "per_fold": [
+        {
+          "fold": 0,
+          "usable_prefix_listeners": 12,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 12,
+              "pairs": 1180
+            },
+            "novel": {
+              "listeners": 12,
+              "pairs": 1179
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "usable_prefix_listeners": 9,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 9,
+              "pairs": 1044
+            },
+            "novel": {
+              "listeners": 9,
+              "pairs": 1044
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "usable_prefix_listeners": 14,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 13,
+              "pairs": 784
+            },
+            "novel": {
+              "listeners": 13,
+              "pairs": 784
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "usable_prefix_listeners": 9,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 9,
+              "pairs": 351
+            },
+            "novel": {
+              "listeners": 9,
+              "pairs": 351
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "usable_prefix_listeners": 7,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 7,
+              "pairs": 945
+            },
+            "novel": {
+              "listeners": 7,
+              "pairs": 944
+            }
+          }
+        }
+      ]
+    },
+    "3": {
+      "usable_prefix_listeners": 16,
+      "direct_key_support": {
+        "repeat_allowed": {
+          "listeners": 16,
+          "pairs": 1630
+        },
+        "novel": {
+          "listeners": 16,
+          "pairs": 1625
+        }
+      },
+      "full_training_alias_sensitivity": {
+        "repeat_allowed": {
+          "listeners": 16,
+          "pairs": 1623
+        },
+        "novel": {
+          "listeners": 16,
+          "pairs": 1618
+        }
+      },
+      "per_fold": [
+        {
+          "fold": 0,
+          "usable_prefix_listeners": 3,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 3,
+              "pairs": 533
+            },
+            "novel": {
+              "listeners": 3,
+              "pairs": 531
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "usable_prefix_listeners": 2,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 2,
+              "pairs": 119
+            },
+            "novel": {
+              "listeners": 2,
+              "pairs": 119
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "usable_prefix_listeners": 4,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 4,
+              "pairs": 159
+            },
+            "novel": {
+              "listeners": 4,
+              "pairs": 159
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "usable_prefix_listeners": 4,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 4,
+              "pairs": 276
+            },
+            "novel": {
+              "listeners": 4,
+              "pairs": 276
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "usable_prefix_listeners": 3,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 3,
+              "pairs": 543
+            },
+            "novel": {
+              "listeners": 3,
+              "pairs": 540
+            }
+          }
+        }
+      ]
+    },
+    "5": {
+      "usable_prefix_listeners": 7,
+      "direct_key_support": {
+        "repeat_allowed": {
+          "listeners": 7,
+          "pairs": 668
+        },
+        "novel": {
+          "listeners": 7,
+          "pairs": 666
+        }
+      },
+      "full_training_alias_sensitivity": {
+        "repeat_allowed": {
+          "listeners": 7,
+          "pairs": 657
+        },
+        "novel": {
+          "listeners": 7,
+          "pairs": 655
+        }
+      },
+      "per_fold": [
+        {
+          "fold": 0,
+          "usable_prefix_listeners": 3,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 3,
+              "pairs": 533
+            },
+            "novel": {
+              "listeners": 3,
+              "pairs": 531
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "usable_prefix_listeners": 2,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 2,
+              "pairs": 119
+            },
+            "novel": {
+              "listeners": 2,
+              "pairs": 119
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "usable_prefix_listeners": 1,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 1,
+              "pairs": 3
+            },
+            "novel": {
+              "listeners": 1,
+              "pairs": 3
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "usable_prefix_listeners": 1,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 1,
+              "pairs": 13
+            },
+            "novel": {
+              "listeners": 1,
+              "pairs": 13
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "usable_prefix_listeners": 0,
+          "direct_key_support": {
+            "repeat_allowed": {
+              "listeners": 0,
+              "pairs": 0
+            },
+            "novel": {
+              "listeners": 0,
+              "pairs": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "input_bytes": {
+    "train.parquet": 330306800,
+    "validation.parquet": 4534218
+  },
+  "private_filesystem_free_bytes": 1018464407552,
+  "wsl_memory_available_kib": 6832232,
+  "elapsed_seconds": 14.04,
+  "peak_rss_kib": 491332
+}

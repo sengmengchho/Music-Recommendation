@@ -1,0 +1,27 @@
+{
+  "configuration_sha256": "0a0087c32a112b0b9ef50d78086f09d780c591b31629ef2d3fa4fa225cb62157",
+  "execution_sha256": {
+    "scripts/hybrid_h03.py": "3f73bb229fb65d9996b4a38e74b99eb7ac0f1ef69a93cc9a033b855910136656",
+    "src/evaluation/hybrid_h03.py": "98a6ecf352fa355a49470d2cf91dae79c641371a95bbae74ee346384d739021f",
+    "tests/test_hybrid_h03.py": "985d2a782b288988abde89b4783aaddc6c28bd66af3fd0f68c6b3518f3c2025a",
+    "scripts/hybrid_h01.py": "0ebb790436a1b4740ff0cc6ef45b5268d5821b7b7cb44e8493a59f96acf506c5",
+    "scripts/hybrid_h02.py": "18514d33fd0a6d1a6745a7642b00a70d5b64581e6471ef505aefd5708864f7ae",
+    "scripts/verify_phase06.py": "73528eaa26a50aac21889ef691f6e705f1c4b12cc13a0e20221b5b35942a12a4",
+    "scripts/select_deployment.py": "7590dc5fef955e558f0020710c648cb67a1860e1f8f21e68ed5c4b4244ff5646",
+    "src/evaluation/hybrid_h01.py": "9dc67cca6b2061497330e65422e2b0eba9bb922566aacec41cb01c5745302e1f",
+    "src/evaluation/hybrid_h02.py": "754339ce27f09c80e8cf0272793e93f488f51c686e42302367424a8a14b25edc",
+    "src/evaluation/hybrid_validation.py": "53879d42074c95ecd04642c80a420400df353fd9172c2390021301c3ed67892b",
+    "src/evaluation/benchmark.py": "d45ded050bf59a4ecb3a8d858383d3fad45dc4c6adfa3c52c8643dadc083307a",
+    "src/evaluation/metrics.py": "9b4d271ac19397c93736631c022dbc8b41f659ed98423feb47c0baededea0104",
+    "src/evaluation/phase06_lock.py": "8ca7f1d4b3e4edc2ecaf4f97b1bfb7d6216cacc208c95ca5aad6492bc1915bc7",
+    "src/models/bundle.py": "406c59841085ea43a539bdd840cc94d35f591be0db7aeb27bd60a0b83f4a6efe",
+    "src/models/contracts.py": "d970348590a9da8c79e75a6b5697b50c98b1cba6bb2f9c8e07b2a4926e2ee45a",
+    "src/models/verification.py": "c297666f7c0e0b3b215d9830e51484609d2afcbc25e753605f43c804594b8699",
+    "src/models/hybrid.py": "2c00ad1fabe910f5335b9a9f510d4214dbd0fdf5f346227c79ae57c1f1ad3295",
+    "src/models/popularity.py": "228d03715f07925f52df15426c3b0395f56d480b519b0d81342161fe770aac68",
+    "src/models/content_based.py": "843b86ffed2dfc261bc3b422293fd75c2dc6f93c1e49ec5b705cf2ed18ab5522",
+    "src/models/item_knn.py": "14f0fad0283de578ebf81a1e9cab2b4cd6a31fdd35e8659049c4de2f7da882f4",
+    "src/models/als.py": "54c65ead012cb7647210a6d0e35003a438f711a7ff59f5295a7c12ec66c6ebb7",
+    "src/features/bundle.py": "a8814192586d8143096e1b2eef9e01fd7d6e73e2c8c9dc93e0e4a8687033519c"
+  }
+}

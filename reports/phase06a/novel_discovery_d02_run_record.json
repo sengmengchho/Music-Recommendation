@@ -1,0 +1,11 @@
+{
+  "execution_sha256": "e049a55bd10a59c0e63cd083e68af6d903f21203728d3caad77799b4b8c4cb09",
+  "evidence_sha256": "f0c0bbace68c6c04e1648bf0ef4e5ca2f82b19e95c2adb40833eb1f7a7ae1c26",
+  "peak_tree_bytes": 1154662400,
+  "peak_scratch_bytes": 315392,
+  "elapsed": 120.422178669,
+  "wrapper_window_start": "2026-12-15T21:31:35.6159793+07:00",
+  "wrapper_window_end": "2026-12-15T21:33:43.9114895+07:00",
+  "host_free_prelaunch_bytes": 34130341888,
+  "exit_code": 0
+}

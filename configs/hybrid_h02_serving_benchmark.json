@@ -1,0 +1,89 @@
+{
+  "experiment": "P06A4-H02-serving",
+  "public_pins": {
+    "requirements.lock": "430a67c426a606fc2c08d5956513de7cc841d851dd4bd0010f662a13ea9a2d8c",
+    "reports/phase06_evaluation_lock.json": "f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472",
+    "reports/phase06a/hybrid_h02_results.json": "1dba23811ea9cdf433d8d86df42173c94cc473dc342364442714362946b46e75",
+    "configs/hybrid_h02.json": "31a737d305d7fb96bb8e61638b87d9e06c23a8b09403e84c96ab0c2dfff1187f",
+    "scripts/hybrid_h01.py": "0ebb790436a1b4740ff0cc6ef45b5268d5821b7b7cb44e8493a59f96acf506c5",
+    "configs/hybrid.yaml": "28b53055f6345ff98c31a961d66971b50e7c041337b5cf5e78dabd316e29ec87"
+  },
+  "model_deployment_sha256": "3aaaa923aa38c94ff1004ce6706695daf68fbcd4a130c3be1231a6cea7b6ca57",
+  "frozen_policy": {
+    "candidate_limit_per_source": 256,
+    "component_order": [
+      "popularity",
+      "content_based",
+      "item_knn",
+      "als"
+    ],
+    "parameters": {
+      "name": "adaptive_10000_minmax",
+      "normalizer": "minmax",
+      "short_history_max": 10000,
+      "short_weights": [
+        0.1,
+        0.4,
+        0.1,
+        0.4
+      ],
+      "weights": [
+        0.1,
+        0.2,
+        0.4,
+        0.3
+      ]
+    },
+    "seed": 42,
+    "selection_rule": {
+      "k": 10,
+      "metric": "ndcg",
+      "population": "eligible_queries",
+      "protocol": "repeat_allowed",
+      "tie_break": "configuration_order"
+    }
+  },
+  "artifacts": {
+    "hybrid_private_manifest": "cc44d876caef085dc9b76d013ffa3b07825656ce2a73594a7ae024569baa7570",
+    "hybrid_validation": "cc44d876caef085dc9b76d013ffa3b07825656ce2a73594a7ae024569baa7570",
+    "phase03_split": "6229d4db2ac79ace1be1677b59e501fbb6d5714d2f0a184066565a4b1f08344e",
+    "phase04_feature_manifest": "3ed759e2fb9bc19bf079e8442b3cc9c6890c5d65d3dca00d6602b366a1d9bed5",
+    "phase05_model_manifest": "801eef7f0c65c3c9d87d3151409ca4e0d862b3139aff1791bc4f772271275fc8",
+    "phase05_validation_baseline": "705d3ed04e885f0ea0f7d56dba554f04790b5fbb5004168f7f5fb4d014413dd6"
+  },
+  "limits": {
+    "seconds": 21600,
+    "rss_bytes": 2147483648,
+    "scratch_bytes": 1073741824,
+    "free_bytes": 8589934592,
+    "swap_growth": 0
+  },
+  "arms": [
+    256,
+    512
+  ],
+  "scenarios": {
+    "warm_uncached_seq": 1,
+    "warm_cache_hit_seq": 1,
+    "cold_cache_hit_seq": 1,
+    "warm_uncached_c2": 2,
+    "warm_uncached_c4": 4
+  },
+  "restarts": 5,
+  "measured_per_restart": 1000,
+  "cold_observations": 30,
+  "warm_keys": 16,
+  "warm_seed": 42,
+  "warmup_count": 32,
+  "protocols": [
+    "repeat_allowed",
+    "novel"
+  ],
+  "k": 20,
+  "cache_max_entries": 32,
+  "paths": {
+    "private_parent": "~/.local/share/music_recommendation/phase06a",
+    "preflight": "p06a4-h02-serving-preflight-v1",
+    "full": "p06a4-h02-serving-v1"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "lock": "6ecc91c10744857714cbdacc2fc590cfde532d8985389edaa9e846a8902662e3",
+  "python": "3.12.9",
+  "host": "c",
+  "tests": [
+    "altered execution digest",
+    "UTC boundaries and ties",
+    "late arrival excluded in strict, retained in event",
+    "unknown arrival fails strict",
+    "unknown arrival event-time label",
+    "invalid arrival order",
+    "strict NI boundary and zero",
+    "exact synthetic whitelist",
+    "outcome mixing rejected by stage pins",
+    "strict route parity for timely records",
+    "invalid signed authority",
+    "wrong manifest grant",
+    "spent grant replay",
+    "validation denied to training",
+    "evaluation denied to training",
+    "evaluation denied to validation",
+    "A cannot unlock evaluation",
+    "B cannot unlock evaluation",
+    "invalid descriptor digest",
+    "unregistered fixture",
+    "publication failure",
+    "failed output removed",
+    "overwrite denied",
+    "original receipt intact",
+    "unsafe output mode",
+    "scratch cleanup",
+    "real worker stop wall",
+    "real worker stop cpu",
+    "real worker stop rss",
+    "real worker stop cancel",
+    "bounded scratch write",
+    "storage prevents overflow",
+    "swap sentinel",
+    "missing telemetry",
+    "low storage sentinel",
+    "monitor stall",
+    "routed partitions match fixture False",
+    "training-only sparse and metadata False",
+    "tamper origin",
+    "tamper alias",
+    "tamper artifact",
+    "inadequate support",
+    "mismatched denominators",
+    "receipt tamper",
+    "unrelated release key False",
+    "spent release False",
+    "selection from suffix denied False",
+    "five arms, cold fallback and both protocols False",
+    "routed partitions match fixture True",
+    "training-only sparse and metadata True",
+    "unrelated release key True",
+    "spent release True",
+    "selection from suffix denied True",
+    "five arms, cold fallback and both protocols True",
+    "independent synthetic replay and future injection parity"
+  ],
+  "checks": 55,
+  "stress": {
+    "wall": {
+      "limit": 0.35,
+      "observed": {
+        "rss": 47230976,
+        "wall": 0.35268812900000057,
+        "cpu": 0.08896799999999999,
+        "storage": 0,
+        "swap": 0,
+        "free": 13948211200,
+        "samples": 39,
+        "max_gap_ms": 14.736355999986017,
+        "available_at_start": 7225675776
+      },
+      "reaped": true
+    },
+    "cpu": {
+      "limit": 0.25,
+      "observed": {
+        "rss": 47222784,
+        "wall": 0.40024748100000807,
+        "cpu": 0.25012899999999993,
+        "storage": 0,
+        "swap": 0,
+        "free": 13948211200,
+        "samples": 44,
+        "max_gap_ms": 13.024080000008098,
+        "available_at_start": 7225417728
+      },
+      "reaped": true
+    },
+    "rss": {
+      "limit": 58720256,
+      "observed": {
+        "rss": 64827392,
+        "wall": 0.25192250800000693,
+        "cpu": 0.09801200000000003,
+        "storage": 0,
+        "swap": 0,
+        "free": 13948219392,
+        "samples": 27,
+        "max_gap_ms": 14.778516999996327,
+        "available_at_start": 7227920384
+      },
+      "reaped": true
+    },
+    "cancel": {
+      "limit": null,
+      "observed": {
+        "rss": 46936064,
+        "wall": 0.18255828200000224,
+        "cpu": 0.06256799999999992,
+        "storage": 0,
+        "swap": 0,
+        "free": 13939847168,
+        "samples": 21,
+        "max_gap_ms": 14.99635199999716,
+        "available_at_start": 7221264384
+      },
+      "reaped": true
+    },
+    "storage": {
+      "limit": 4096,
+      "observed": {
+        "rss": 24989696,
+        "wall": 0.005569218000005094,
+        "cpu": 0.0019939999999998292,
+        "storage": 3513,
+        "swap": 0,
+        "free": 13939847168,
+        "samples": 4,
+        "max_gap_ms": 3.704056000003675,
+        "available_at_start": 7228710912
+      },
+      "blocked_next_write": true
+    }
+  },
+  "successful_sequences": [
+    {
+      "rss": 225226752,
+      "wall": 45.217994972000014,
+      "cpu": 15.582502999999999,
+      "storage": 22034,
+      "swap": 0,
+      "free": 13926170624,
+      "samples": 4819,
+      "max_gap_ms": 41.14901699998086,
+      "available_at_start": 7229452288
+    },
+    {
+      "rss": 226054144,
+      "wall": 45.94934317300002,
+      "cpu": 16.162435999999996,
+      "storage": 22034,
+      "swap": 0,
+      "free": 13936824320,
+      "samples": 4870,
+      "max_gap_ms": 35.578514999997424,
+      "available_at_start": 7328575488
+    }
+  ],
+  "deterministic": {
+    "model_hash": "a7fc77b797402060113cb8f5566becd6b62b709c177437158e1a519eb2277133",
+    "selection_digest": "737e98f585a06e47f4cf9571831479fd497f4c2d26f4b962682b05d1c5028a3f",
+    "validation_hash": "0f7e1d6c9798b7f015ce58bf6a7b4107e9d68e8cd0b0537c3397996bfd0ffdca",
+    "evaluation_hash": "71408f05ab9832c7c2583ae34ab62a418b2bd9861a55e28e46e27b7f8ccaf11e",
+    "support": {
+      "novel": [
+        120,
+        120
+      ],
+      "repeat_allowed": [
+        120,
+        241
+      ]
+    },
+    "arms": [
+      "popularity",
+      "content",
+      "item_knn",
+      "als",
+      "hybrid"
+    ],
+    "sandbox_denials_per_worker": [
+      "open",
+      "socket",
+      "fork"
+    ]
+  },
+  "scope": "artificial only",
+  "status": "PASS"
+}

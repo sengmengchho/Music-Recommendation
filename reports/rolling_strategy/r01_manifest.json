@@ -1,0 +1,110 @@
+{
+  "command": ".venv/bin/python -I -B -S experiments/rolling_r01/test_contract.py",
+  "date": "2026-12-19",
+  "exit_code": 0,
+  "failures": 0,
+  "files_sha256": {
+    "experiments/rolling_r01/contract.py": "6c1a64c1559f2db6d7907c3db7788add5ab6bae4c4a9b76faf5e657a3f96ff0c",
+    "experiments/rolling_r01/test_contract.py": "01575f2e89da3c0f61521af65168ed0209d9cdc0e14cfb99742a6747046d7b61",
+    "reports/rolling_strategy/evaluation_plan.md": "af6d7b4d56cb23b21f6563e8c59ec053675da874394590052fc9cf69e554e67b",
+    "reports/rolling_strategy/feature_engineering_contract.md": "cfbc8fe6f4419f75b14cba0be903a1d3481ad33256f6fd4cd2e1f690ac5aaf4d",
+    "reports/rolling_strategy/r02_one_window_authorization.md": "c6637b8b90c42fb0bf28de8b01884459d7fb4a76ef05d4de17bf25053d61dd37",
+    "reports/rolling_strategy/resource_estimates.md": "482df8011d8ba770c68ab26a88a7564c15210e501c15ccd128780a24d87c68c7",
+    "reports/rolling_strategy/rolling_protocol.md": "2345f4f003c1febca0c1d3f88c42e1b645cf0ae1d1cde0730f36f91f256b0d5a",
+    "reports/rolling_strategy/temporal_leakage_safeguards.md": "b94d2dda36b74bef87951d0286945953a339bc736e3c62beb46594c4914307c3"
+  },
+  "log": "test_arrival (__main__.Protocol.test_arrival) ... ok\ntest_calendar (__main__.Protocol.test_calendar) ... ok\ntest_cluster_weight (__main__.Protocol.test_cluster_weight) ... ok\ntest_cold_user_and_unsupported (__main__.Protocol.test_cold_user_and_unsupported) ... ok\ntest_common_denominators (__main__.Protocol.test_common_denominators) ... ok\ntest_confidence_no_double_scaling (__main__.Protocol.test_confidence_no_double_scaling) ... ok\ntest_df_gates (__main__.Protocol.test_df_gates) ... ok\ntest_donors_not_screened_on_lifetime (__main__.Protocol.test_donors_not_screened_on_lifetime) ... ok\ntest_duplicate_cluster_window (__main__.Protocol.test_duplicate_cluster_window) ... ok\ntest_equal_times_never_split (__main__.Protocol.test_equal_times_never_split) ... ok\ntest_expansion_and_overlap (__main__.Protocol.test_expansion_and_overlap) ... ok\ntest_fallback_and_unknown_index (__main__.Protocol.test_fallback_and_unknown_index) ... ok\ntest_field_time_and_tie (__main__.Protocol.test_field_time_and_tie) ... ok\ntest_future_donor_never_changes_catalog (__main__.Protocol.test_future_donor_never_changes_catalog) ... ok\ntest_historical_boundary (__main__.Protocol.test_historical_boundary) ... ok\ntest_metric_arithmetic (__main__.Protocol.test_metric_arithmetic) ... ok\ntest_minimum_not_pooled (__main__.Protocol.test_minimum_not_pooled) ... ok\ntest_multiplicity (__main__.Protocol.test_multiplicity) ... ok\ntest_ni_margins (__main__.Protocol.test_ni_margins) ... ok\ntest_open_blocked (__main__.Protocol.test_open_blocked) ... ok\ntest_prefix_frozen_novel_binary (__main__.Protocol.test_prefix_frozen_novel_binary) ... ok\ntest_quality_screen (__main__.Protocol.test_quality_screen) ... ok\ntest_repeat_allowed (__main__.Protocol.test_repeat_allowed) ... ok\ntest_synthetic_stop_counters (__main__.Protocol.test_synthetic_stop_counters) ... ok\ntest_time_local_alias_and_direct_priority (__main__.Protocol.test_time_local_alias_and_direct_priority) ... ok\ntest_validation_only_and_ties (__main__.Protocol.test_validation_only_and_ties) ... ok\ntest_wrong_snapshot_or_future_provenance (__main__.Protocol.test_wrong_snapshot_or_future_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 0.009s\n\nOK\n",
+  "public_files_checked": 227,
+  "public_reference_sha256": {
+    "configs/data.yaml": "3f1a77de50fa4099c6902c4925a79c986ece545a770e9fe5a6cf4e3a0d0c2f95",
+    "configs/diversity_w3_supplement.json": "56ea74d545ace99dc93b29c3f9267bb0612a9df63d54a027a9e0651443652173",
+    "configs/hybrid.yaml": "28b53055f6345ff98c31a961d66971b50e7c041337b5cf5e78dabd316e29ec87",
+    "configs/models.yaml": "b3168a1ad7c79956ce172711619996de776678de6d1fa04c56879aa6c79fb292",
+    "configs/standalone.yaml": "a3d7c60972f76972cbfbe85ded84185d96208fb45c6c55b7b154f742c498772a",
+    "experiments/discovery_d02/isolation.py": "6f3a7b6448a404ab7e784d3c74667909812d13d57a5084f3ada6a10a6754c22c",
+    "reports/phase06_evaluation_lock.json": "f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472",
+    "reports/phase06a/evaluation_plan.md": "fc2db7aeec6114fda0e45ef4cb300de7985a7e7148b4545021369b66e24e5747",
+    "reports/split_strategy/personalized_experiment_authorization.md": "96b6b8e6884c98662aff8d0e236e8e7de15a1a7e58d29069283b0b29b4f920b4",
+    "reports/split_strategy/split_feasibility_registry.md": "7017649f29f94c4649083047d07ad55bd8eb43e667346816fee68b1d36425aac",
+    "reports/split_strategy/split_feasibility_results.json": "fc60bf6c3d471acb3814de1a6c7a838e070a61c97c408504be85f1d01b2dd507",
+    "requirements.lock": "430a67c426a606fc2c08d5956513de7cc841d851dd4bd0010f662a13ea9a2d8c"
+  },
+  "public_tree_sha256": "d2698aed5fd415e1e106647936e3354af745ae46b1813db67d2de5219efcc6c6",
+  "python": "3.12.9",
+  "scope": "R01 synthetic builder verification only",
+  "skips": 0,
+  "tests_passed": [
+    "test_arrival",
+    "test_calendar",
+    "test_cluster_weight",
+    "test_cold_user_and_unsupported",
+    "test_common_denominators",
+    "test_confidence_no_double_scaling",
+    "test_df_gates",
+    "test_donors_not_screened_on_lifetime",
+    "test_duplicate_cluster_window",
+    "test_equal_times_never_split",
+    "test_expansion_and_overlap",
+    "test_fallback_and_unknown_index",
+    "test_field_time_and_tie",
+    "test_future_donor_never_changes_catalog",
+    "test_historical_boundary",
+    "test_metric_arithmetic",
+    "test_minimum_not_pooled",
+    "test_multiplicity",
+    "test_ni_margins",
+    "test_open_blocked",
+    "test_prefix_frozen_novel_binary",
+    "test_quality_screen",
+    "test_repeat_allowed",
+    "test_synthetic_stop_counters",
+    "test_time_local_alias_and_direct_priority",
+    "test_validation_only_and_ties",
+    "test_wrong_snapshot_or_future_provenance"
+  ],
+  "unittest_seconds": 0.009,
+  "windows": [
+    {
+      "origin": "W1",
+      "s01_counts": [
+        6378617,
+        56596,
+        55966,
+        118816
+      ],
+      "utc_midnight": [
+        "2026-09-22",
+        "2026-10-06",
+        "2026-10-20"
+      ]
+    },
+    {
+      "origin": "W2",
+      "s01_counts": [
+        6435213,
+        55966,
+        58791,
+        60025
+      ],
+      "utc_midnight": [
+        "2026-10-06",
+        "2026-10-20",
+        "2026-11-03"
+      ]
+    },
+    {
+      "origin": "W3-roll",
+      "s01_counts": [
+        6491179,
+        58791,
+        60025,
+        0
+      ],
+      "utc_midnight": [
+        "2026-10-20",
+        "2026-11-03",
+        "2026-11-17"
+      ]
+    }
+  ]
+}

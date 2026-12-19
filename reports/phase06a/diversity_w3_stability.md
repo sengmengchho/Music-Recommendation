@@ -1,0 +1,14 @@
+# W3 synthetic supplement · Stability and power policy
+
+17 December 2026 · W3-PREP-03 · Synthetic only. Supersedes no v1 threshold.
+
+Use the [locked](diversity_w3_lock.md) one-sided paired lower bound for each original route versus its own matched Frozen comparator. Equal listener weights, warm eligible listeners, original minus Frozen NDCG@10. Preserve PCG64 reset at 42, 10,000 paired draws within fixed long then short strata, 1,000-draw blocks and float64 linear percentiles. Use ≥100 paired eligible listeners and ≥100 unique eligible positives separately per protocol. Report counts and mark insufficient_support below either minimum. Never pool protocols.
+
+Use the same full-sample floor throughout. Repeat uses −min(0.05 × Frozen mean, 0.002). Novel uses −min(0.05 × Frozen mean, 0.001). At zero permit no loss. The full fifth percentile must meet or exceed the floor without rounding or tolerance. Report both means, difference, nonzero differences, fifth percentile and two-sided 2.5th/97.5th percentiles.
+
+1. Split the ordered bootstrap **draws** into the first 5,000 and final 5,000. Keep the same paired sample and reference floor. No split of the listener cohort or new RNG stream. Report each fifth percentile and pass indicator. Exactly one meeting the floor means split_disagreement. This is a Monte Carlo sensitivity diagnostic only.
+2. Equal full-sample linear 2.5th and 97.5th percentiles mean collapsed, even for a favorable point estimate. Either flag makes the bound inconclusive. Reject non-finite or incomplete data as an integrity error. Otherwise report the full lower-bound pass or fail. Retain all flags.
+3. Separately label design power adequate, underpowered or unverified. Require independent prospective justification under an owner-approved design before using adequate, including a target effect, variance assumptions, support and power criterion for each protocol. Underpowered means the prospective design misses its approved criterion. Missing assumptions, insufficient evidence or no approved design mean unverified. There is no approved numerical power target in v1. Do not infer power from a passing interval, minimum support, observed effect or simulation stability. Report sparse discordance and uncertainty. Never perform post-hoc power calculations as confirmation.
+4. Only stable passage **and** documented adequate power could qualify a route for further consideration. Underpowered or unverified power blocks advancement even if the numerical bound passes. Inconclusive, invalid, failed or insufficient results always block. Synthetic power labels test branches only. Both routes must clear. The integrated fixture always records unverified power and advance=false. No current outcome or opportunity decision follows.
+
+These conditions leave v1 margins unchanged. Independent review and explicit approval are required before applying the policy to any real evidence.

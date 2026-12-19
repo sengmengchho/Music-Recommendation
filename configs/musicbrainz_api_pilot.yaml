@@ -1,0 +1,10 @@
+version: 1
+run_id: musicbrainz-api-v1
+private_directory: ~/.local/share/music_recommendation/phase06a/p06a2/musicbrainz
+per_stratum: 25
+request_cap: 120
+minimum_interval_seconds: 1.1
+request_deadline_seconds: 12
+max_response_bytes: 131072
+transport_retries: 1
+contact_environment_variable: MUSICBRAINZ_PILOT_CONTACT

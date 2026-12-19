@@ -1,0 +1,103 @@
+{
+  "experiment": "P06A4-H03-serving",
+  "public_pins": {
+    "requirements.lock": "430a67c426a606fc2c08d5956513de7cc841d851dd4bd0010f662a13ea9a2d8c",
+    "reports/phase06_evaluation_lock.json": "f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472",
+    "reports/phase06a/hybrid_h02_results.json": "1dba23811ea9cdf433d8d86df42173c94cc473dc342364442714362946b46e75",
+    "configs/hybrid_h02.json": "31a737d305d7fb96bb8e61638b87d9e06c23a8b09403e84c96ab0c2dfff1187f",
+    "scripts/hybrid_h01.py": "0ebb790436a1b4740ff0cc6ef45b5268d5821b7b7cb44e8493a59f96acf506c5",
+    "configs/hybrid.yaml": "28b53055f6345ff98c31a961d66971b50e7c041337b5cf5e78dabd316e29ec87",
+    "configs/hybrid_h02_serving_benchmark.json": "80fcb8519830ccc78fb7c06b784ce81599c6d6dac662214ff01ed08bfdcb12b2",
+    "configs/hybrid_h03.json": "0a0087c32a112b0b9ef50d78086f09d780c591b31629ef2d3fa4fa225cb62157",
+    "configs/hybrid_h03_execution_pins.json": "b0f9c700f2c8ef787a6777d9a8dc1a5f1a5a45cf7a4e71df34620ecf935464a6",
+    "reports/phase06a/hybrid_h02_serving_benchmark_results.json": "157471e36b5e963d28ad355f702c26181271667cc6a6508dcd8c37a8e38c2959",
+    "reports/phase06a/hybrid_h03_results.json": "150a9164f51d398c059691c94a1911890b4f1e9dd10bf8338802d677de40c24a",
+    "reports/phase06a/hybrid_h03_review.md": "c1a55062e5bbf13facbff9d10c723de8c7348df877aac71baea6c2533db525a9",
+    "reports/phase06a/hybrid_retrieval_diagnostics.json": "daac4f9810dd65c8b42f2accce633dbdc523a1ae329c1af67f2ac7d8555ca29d",
+    "scripts/hybrid_h02_serving_benchmark.py": "9084976e0b323456b24016400fa1be9359806a2205de463bd05fbd9f10e57b87",
+    "scripts/hybrid_h02_serving_worker.py": "c30a64fd9374b1f45ee2a194984078aefb44458c43b03ffe8a1e09ac43797a7e",
+    "src/evaluation/hybrid_h02_serving.py": "51977e06c8a14d0390ef6a01c1eef207b9a404ad5479f86e95490247540b24d3",
+    "src/evaluation/hybrid_h03.py": "98a6ecf352fa355a49470d2cf91dae79c641371a95bbae74ee346384d739021f"
+  },
+  "model_deployment_sha256": "3aaaa923aa38c94ff1004ce6706695daf68fbcd4a130c3be1231a6cea7b6ca57",
+  "frozen_policy": {
+    "candidate_limit_per_source": 256,
+    "component_order": [
+      "popularity",
+      "content_based",
+      "item_knn",
+      "als"
+    ],
+    "parameters": {
+      "name": "adaptive_10000_minmax",
+      "normalizer": "minmax",
+      "short_history_max": 10000,
+      "short_weights": [
+        0.1,
+        0.4,
+        0.1,
+        0.4
+      ],
+      "weights": [
+        0.1,
+        0.2,
+        0.4,
+        0.3
+      ]
+    },
+    "seed": 42,
+    "selection_rule": {
+      "k": 10,
+      "metric": "ndcg",
+      "population": "eligible_queries",
+      "protocol": "repeat_allowed",
+      "tie_break": "configuration_order"
+    }
+  },
+  "artifacts": {
+    "hybrid_private_manifest": "cc44d876caef085dc9b76d013ffa3b07825656ce2a73594a7ae024569baa7570",
+    "hybrid_validation": "cc44d876caef085dc9b76d013ffa3b07825656ce2a73594a7ae024569baa7570",
+    "phase03_split": "6229d4db2ac79ace1be1677b59e501fbb6d5714d2f0a184066565a4b1f08344e",
+    "phase04_feature_manifest": "3ed759e2fb9bc19bf079e8442b3cc9c6890c5d65d3dca00d6602b366a1d9bed5",
+    "phase05_model_manifest": "801eef7f0c65c3c9d87d3151409ca4e0d862b3139aff1791bc4f772271275fc8",
+    "phase05_validation_baseline": "705d3ed04e885f0ea0f7d56dba554f04790b5fbb5004168f7f5fb4d014413dd6"
+  },
+  "limits": {
+    "seconds": 21600,
+    "rss_bytes": 2147483648,
+    "scratch_bytes": 1073741824,
+    "free_bytes": 8589934592,
+    "swap_growth": 0
+  },
+  "arms": [
+    "minmax256",
+    "rrf60_256"
+  ],
+  "scenarios": {
+    "warm_uncached_seq": 1,
+    "warm_cache_hit_seq": 1,
+    "cold_cache_hit_seq": 1,
+    "warm_uncached_c2": 2,
+    "warm_uncached_c4": 4
+  },
+  "restarts": 5,
+  "measured_per_restart": 1000,
+  "cold_observations": 30,
+  "warm_keys": 16,
+  "warm_seed": 42,
+  "warmup_count": 32,
+  "protocols": [
+    "repeat_allowed",
+    "novel"
+  ],
+  "k": 20,
+  "cache_max_entries": 32,
+  "paths": {
+    "private_parent": "~/.local/share/music_recommendation/phase06a",
+    "preflight": "p06a4-h03-serving-preflight-v1",
+    "full": "p06a4-h03-serving-v1"
+  },
+  "head_limit": 256,
+  "rrf_constant": 60,
+  "historical_fixture_sha256": "841805686f4b01802d86b3bf35f5155d73284ad23d95cbf5969755e44dcbbba7"
+}

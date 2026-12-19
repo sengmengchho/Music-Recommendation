@@ -1,0 +1,477 @@
+{
+  "task": "R02-A.2.3",
+  "status": "BLOCKED",
+  "issue": "R023-01",
+  "execution_lock": "246635871ac82785f1408f4334eb6a5ebaf913347e11b32ac7916e5d99592e0a",
+  "previous_remediation": "5b55c75171fae684778a5f6d754db9ad10c57ee836690d07ae059ce79a3bc965",
+  "original_lock": "6ecc91c10744857714cbdacc2fc590cfde532d8985389edaa9e846a8902662e3",
+  "verify": {
+    "run": "41462cca531b45d7847435b0aa414ffb",
+    "exit": 0,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "note": "Includes grouped mode checks and nested subchecks. Durations overlap.",
+    "checks": [
+      {
+        "case": "empty",
+        "status": "PASS",
+        "seconds": 0.00009608
+      },
+      {
+        "case": "missing",
+        "status": "PASS",
+        "seconds": 0.00001502
+      },
+      {
+        "case": "enumeration_failure",
+        "status": "PASS",
+        "seconds": 0.0000701
+      },
+      {
+        "case": "inaccessible",
+        "status": "PASS",
+        "seconds": 0.00004101
+      },
+      {
+        "case": "symlink",
+        "status": "PASS",
+        "seconds": 0.00001907
+      },
+      {
+        "case": "redirected_parent",
+        "status": "PASS",
+        "seconds": 0.00008702
+      },
+      {
+        "case": "nonempty",
+        "status": "PASS",
+        "seconds": 0.00005913
+      },
+      {
+        "case": "active_lease",
+        "status": "PASS",
+        "seconds": 0.00004792
+      },
+      {
+        "case": "dependency_drift",
+        "status": "PASS",
+        "seconds": 16.2806
+      },
+      {
+        "case": "abrupt_recovery",
+        "status": "PASS",
+        "seconds": 0.372044
+      },
+      {
+        "case": "incomplete_stdio",
+        "status": "PASS",
+        "seconds": 0.04175750600001038
+      },
+      {
+        "case": "unexpected_fd",
+        "status": "PASS",
+        "seconds": 0.04540447699997685
+      },
+      {
+        "case": "unsealed_fd",
+        "status": "PASS",
+        "seconds": 0.045021469000005254
+      },
+      {
+        "case": "child_stdio_only",
+        "status": "PASS",
+        "seconds": 0.08080054499998823
+      },
+      {
+        "case": "sealed_worker",
+        "status": "PASS",
+        "seconds": 0.1525565340000128
+      },
+      {
+        "case": "worker_cancel_cleanup",
+        "status": "PASS",
+        "seconds": 0.25509230999998067
+      },
+      {
+        "case": "check",
+        "status": "PASS",
+        "seconds": 5.90589
+      },
+      {
+        "case": "fault",
+        "status": "PASS",
+        "seconds": 0.124921
+      },
+      {
+        "case": "tamper",
+        "status": "PASS",
+        "seconds": 0.10673
+      }
+    ],
+    "negative_controls": {
+      "fault": 1,
+      "tamper": 65
+    }
+  },
+  "regression": {
+    "run": "54da42b533d04d198a9526897424a635",
+    "exit": 1,
+    "scope": "historical artificial replay only",
+    "status": "STOPPED",
+    "gate": "sampling interval > 100 ms",
+    "actual_gap_ms": null,
+    "prechecks": [
+      {
+        "case": "incomplete_stdio",
+        "status": "PASS",
+        "seconds": 0.05016565400001127
+      },
+      {
+        "case": "unexpected_fd",
+        "status": "PASS",
+        "seconds": 0.04325532099994689
+      },
+      {
+        "case": "unsealed_fd",
+        "status": "PASS",
+        "seconds": 0.04321170600002233
+      },
+      {
+        "case": "child_stdio_only",
+        "status": "PASS",
+        "seconds": 0.07170412199997145
+      },
+      {
+        "case": "sealed_worker",
+        "status": "PASS",
+        "seconds": 0.16557127999999466
+      },
+      {
+        "case": "worker_cancel_cleanup",
+        "status": "PASS",
+        "seconds": 0.25682012600003645
+      }
+    ],
+    "named_pass": 46,
+    "named_failure_observed": 0,
+    "execution_failure": 1,
+    "unverified": 9,
+    "interval_definition": "Nanoseconds from entry into runner.main or previous completed ok/expect. Includes intervening work. No isolated assertion runtime measured.",
+    "checks": [
+      {
+        "name": "altered execution digest",
+        "status": "PASS",
+        "interval_ns": 24914982
+      },
+      {
+        "name": "UTC boundaries and ties",
+        "status": "PASS",
+        "interval_ns": 5255338
+      },
+      {
+        "name": "late arrival excluded in strict, retained in event",
+        "status": "PASS",
+        "interval_ns": 15899
+      },
+      {
+        "name": "unknown arrival fails strict",
+        "status": "PASS",
+        "interval_ns": 12123
+      },
+      {
+        "name": "unknown arrival event-time label",
+        "status": "PASS",
+        "interval_ns": 6061
+      },
+      {
+        "name": "invalid arrival order",
+        "status": "PASS",
+        "interval_ns": 7054
+      },
+      {
+        "name": "strict NI boundary and zero",
+        "status": "PASS",
+        "interval_ns": 13645
+      },
+      {
+        "name": "exact synthetic whitelist",
+        "status": "PASS",
+        "interval_ns": 10373850
+      },
+      {
+        "name": "outcome mixing rejected by stage pins",
+        "status": "PASS",
+        "interval_ns": 3785937
+      },
+      {
+        "name": "strict route parity for timely records",
+        "status": "PASS",
+        "interval_ns": 723575
+      },
+      {
+        "name": "invalid signed authority",
+        "status": "PASS",
+        "interval_ns": 1579166
+      },
+      {
+        "name": "wrong manifest grant",
+        "status": "PASS",
+        "interval_ns": 91461
+      },
+      {
+        "name": "spent grant replay",
+        "status": "PASS",
+        "interval_ns": 43564183
+      },
+      {
+        "name": "validation denied to training",
+        "status": "PASS",
+        "interval_ns": 1825938
+      },
+      {
+        "name": "evaluation denied to training",
+        "status": "PASS",
+        "interval_ns": 9498
+      },
+      {
+        "name": "evaluation denied to validation",
+        "status": "PASS",
+        "interval_ns": 5440
+      },
+      {
+        "name": "A cannot unlock evaluation",
+        "status": "PASS",
+        "interval_ns": 6743
+      },
+      {
+        "name": "B cannot unlock evaluation",
+        "status": "PASS",
+        "interval_ns": 5219
+      },
+      {
+        "name": "invalid descriptor digest",
+        "status": "PASS",
+        "interval_ns": 107313064
+      },
+      {
+        "name": "unregistered fixture",
+        "status": "PASS",
+        "interval_ns": 105085382
+      },
+      {
+        "name": "publication failure",
+        "status": "PASS",
+        "interval_ns": 35183755
+      },
+      {
+        "name": "failed output removed",
+        "status": "PASS",
+        "interval_ns": 117430
+      },
+      {
+        "name": "overwrite denied",
+        "status": "PASS",
+        "interval_ns": 10383778
+      },
+      {
+        "name": "original receipt intact",
+        "status": "PASS",
+        "interval_ns": 87604
+      },
+      {
+        "name": "unsafe output mode",
+        "status": "PASS",
+        "interval_ns": 74630
+      },
+      {
+        "name": "scratch cleanup",
+        "status": "PASS",
+        "interval_ns": 331160
+      },
+      {
+        "name": "real worker stop wall",
+        "status": "PASS",
+        "interval_ns": 361097582
+      },
+      {
+        "name": "real worker stop cpu",
+        "status": "PASS",
+        "interval_ns": 273942106
+      },
+      {
+        "name": "real worker stop rss",
+        "status": "PASS",
+        "interval_ns": 19128849
+      },
+      {
+        "name": "real worker stop cancel",
+        "status": "PASS",
+        "interval_ns": 189450046
+      },
+      {
+        "name": "bounded scratch write",
+        "status": "PASS",
+        "interval_ns": 39443940
+      },
+      {
+        "name": "storage prevents overflow",
+        "status": "PASS",
+        "interval_ns": 56335
+      },
+      {
+        "name": "swap sentinel",
+        "status": "PASS",
+        "interval_ns": 12634
+      },
+      {
+        "name": "missing telemetry",
+        "status": "PASS",
+        "interval_ns": 4939
+      },
+      {
+        "name": "low storage sentinel",
+        "status": "PASS",
+        "interval_ns": 4889
+      },
+      {
+        "name": "monitor stall",
+        "status": "PASS",
+        "interval_ns": 6282
+      },
+      {
+        "name": "routed partitions match fixture False",
+        "status": "PASS",
+        "interval_ns": 142750633
+      },
+      {
+        "name": "training-only sparse and metadata False",
+        "status": "PASS",
+        "interval_ns": 5915348035
+      },
+      {
+        "name": "tamper origin",
+        "status": "PASS",
+        "interval_ns": 15860423
+      },
+      {
+        "name": "tamper alias",
+        "status": "PASS",
+        "interval_ns": 43141
+      },
+      {
+        "name": "tamper artifact",
+        "status": "PASS",
+        "interval_ns": 7384043
+      },
+      {
+        "name": "inadequate support",
+        "status": "PASS",
+        "interval_ns": 6034687489
+      },
+      {
+        "name": "mismatched denominators",
+        "status": "PASS",
+        "interval_ns": 22021
+      },
+      {
+        "name": "receipt tamper",
+        "status": "PASS",
+        "interval_ns": 10791940
+      },
+      {
+        "name": "unrelated release key False",
+        "status": "PASS",
+        "interval_ns": 317785
+      },
+      {
+        "name": "spent release False",
+        "status": "PASS",
+        "interval_ns": 3143388
+      },
+      {
+        "name": "selection from suffix denied False",
+        "status": "UNVERIFIED",
+        "interval_ns": null
+      },
+      {
+        "name": "five arms, cold fallback and both protocols False",
+        "status": "UNVERIFIED",
+        "interval_ns": null
+      },
+      {
+        "name": "routed partitions match fixture True",
+        "status": "UNVERIFIED",
+        "interval_ns": null
+      },
+      {
+        "name": "training-only sparse and metadata True",
+        "status": "UNVERIFIED",
+        "interval_ns": null
+      },
+      {
+        "name": "unrelated release key True",
+        "status": "UNVERIFIED",
+        "interval_ns": null
+      },
+      {
+        "name": "spent release True",
+        "status": "UNVERIFIED",
+        "interval_ns": null
+      },
+      {
+        "name": "selection from suffix denied True",
+        "status": "UNVERIFIED",
+        "interval_ns": null
+      },
+      {
+        "name": "five arms, cold fallback and both protocols True",
+        "status": "UNVERIFIED",
+        "interval_ns": null
+      },
+      {
+        "name": "independent synthetic replay and future injection parity",
+        "status": "UNVERIFIED",
+        "interval_ns": null
+      }
+    ],
+    "deterministic_comparison": "UNVERIFIED",
+    "historical_expected_only": {
+      "model_hash": "a7fc77b797402060113cb8f5566becd6b62b709c177437158e1a519eb2277133",
+      "selection_digest": "737e98f585a06e47f4cf9571831479fd497f4c2d26f4b962682b05d1c5028a3f",
+      "validation_hash": "0f7e1d6c9798b7f015ce58bf6a7b4107e9d68e8cd0b0537c3397996bfd0ffdca",
+      "evaluation_hash": "71408f05ab9832c7c2583ae34ab62a418b2bd9861a55e28e46e27b7f8ccaf11e",
+      "support": {
+        "novel": [
+          120,
+          120
+        ],
+        "repeat_allowed": [
+          120,
+          241
+        ]
+      },
+      "arms": [
+        "popularity",
+        "content",
+        "item_knn",
+        "als",
+        "hybrid"
+      ],
+      "sandbox_denials_per_worker": [
+        "open",
+        "socket",
+        "fork"
+      ]
+    },
+    "actual": null
+  },
+  "integrity": {
+    "v3_entries": 18,
+    "v1_entries": 8,
+    "public_entries": 87,
+    "original_pins": 86,
+    "mismatches": 0
+  },
+  "review": "Codex builder only. Independent review pending."
+}

@@ -1,0 +1,1400 @@
+{
+  "inputs": {
+    "train": [
+      "a0bf9f8f9524e94eb8cb0edd80d781d1f842b6a4d29cc3e5882855ddca121058",
+      6549970
+    ],
+    "validation": [
+      "5ed0a849fcda96cefed716e15e2bf60ef78cad2c2fc02271856ce297c3168da3",
+      60025
+    ]
+  },
+  "rows": 6609995,
+  "listeners": 220,
+  "pins_verified": true,
+  "registry": "7017649f29f94c4649083047d07ad55bd8eb43e667346816fee68b1d36425aac",
+  "per_user": [
+    {
+      "listeners": 187,
+      "events": [
+        5287853,
+        660960,
+        661006,
+        176
+      ],
+      "train_listeners": 187,
+      "train_items": 1158259,
+      "train_pairs": 1364774,
+      "sparsity_pct": 99.36989423915618,
+      "csr_bytes": 10918944,
+      "items_shared_2plus": 112732,
+      "items_shared_3plus": 39420,
+      "shared_pair_pct": 23.391931557898964,
+      "train_users_with_without_shared": [
+        177,
+        10
+      ],
+      "alias_unique": 21985,
+      "alias_conflict": 169,
+      "threshold": 20,
+      "qualifying": 187,
+      "short": 33,
+      "ties": 0,
+      "excluded": 33,
+      "history": {
+        "events": {
+          "p25": 2072,
+          "p50": 17294,
+          "p75": 48115.5
+        },
+        "items": {
+          "p25": 893,
+          "p50": 4745,
+          "p75": 12673.5
+        },
+        "timestamps": {
+          "p25": 2065.5,
+          "p50": 16051,
+          "p75": 47384
+        },
+        "days": {
+          "p25": 108,
+          "p50": 715,
+          "p75": 1316.5
+        }
+      },
+      "deviation_pp": [
+        -3e-05,
+        -0.00033,
+        0.00036
+      ],
+      "validation": {
+        "listeners": 187,
+        "warm_cold_users": [
+          187,
+          0
+        ],
+        "queries_exposed_clean": [
+          "suppressed",
+          "suppressed"
+        ],
+        "late_train_event_query_pairs": 104213837,
+        "nominal_event_query_pairs": 988828511,
+        "safe_train_events": {
+          "p25": 4539136.5,
+          "p50": 5014867,
+          "p75": 5268096
+        },
+        "exact_snapshots": 187,
+        "selection_fence_in_out": [
+          156,
+          31
+        ],
+        "pooled": {
+          "items": 245477,
+          "warm_only": 134826,
+          "cold_only": 110651,
+          "both": 0,
+          "pairs": 265834,
+          "warm_pairs": 153990,
+          "cold_pairs": 111844,
+          "allowed": {
+            "eligible_unsupported": [
+              175,
+              12
+            ],
+            "positive_pairs": 153990,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              169,
+              18
+            ],
+            "positive_pairs": 122164,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              160,
+              27
+            ],
+            "positive_pairs": 31826,
+            "floor": true
+          }
+        },
+        "fenced_support": {
+          "allowed": [
+            152,
+            147122
+          ],
+          "novel": [
+            145,
+            25064
+          ]
+        },
+        "safe": {
+          "items": 245917,
+          "warm_only": 130197,
+          "cold_only": 114380,
+          "both": 1340,
+          "pairs": 265843,
+          "warm_pairs": 148354,
+          "cold_pairs": 117489,
+          "allowed": {
+            "eligible_unsupported": [
+              175,
+              12
+            ],
+            "positive_pairs": 148354,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              169,
+              18
+            ],
+            "positive_pairs": 123052,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              160,
+              27
+            ],
+            "positive_pairs": 25302,
+            "floor": true
+          }
+        }
+      },
+      "suffix": {
+        "listeners": 187,
+        "warm_cold_users": [
+          187,
+          0
+        ],
+        "queries_exposed_clean": [
+          "suppressed",
+          "suppressed"
+        ],
+        "late_train_event_query_pairs": 55026823,
+        "nominal_event_query_pairs": 988828511,
+        "safe_train_events": {
+          "p25": 5018839.5,
+          "p50": 5212956,
+          "p75": 5278374.5
+        },
+        "exact_snapshots": 187,
+        "validation_at_or_after_first_suffix": 660820,
+        "suffix_queries_with_without_late_validation": [
+          "suppressed",
+          "suppressed"
+        ],
+        "global_selection_order": false,
+        "selection_fence_in_out": [
+          31,
+          156
+        ],
+        "pooled": {
+          "items": 248595,
+          "warm_only": 122666,
+          "cold_only": 125929,
+          "both": 0,
+          "pairs": 270172,
+          "warm_pairs": 142004,
+          "cold_pairs": 128168,
+          "allowed": {
+            "eligible_unsupported": [
+              175,
+              12
+            ],
+            "positive_pairs": 142004,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              167,
+              20
+            ],
+            "positive_pairs": 106561,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              158,
+              29
+            ],
+            "positive_pairs": 35443,
+            "floor": true
+          }
+        },
+        "fenced_support": {
+          "allowed": [
+            23,
+            1219
+          ],
+          "novel": [
+            14,
+            224
+          ]
+        },
+        "safe": {
+          "items": 248974,
+          "warm_only": 119951,
+          "cold_only": 128231,
+          "both": 792,
+          "pairs": 270172,
+          "warm_pairs": 138324,
+          "cold_pairs": 131848,
+          "allowed": {
+            "eligible_unsupported": [
+              175,
+              12
+            ],
+            "positive_pairs": 138324,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              167,
+              20
+            ],
+            "positive_pairs": 107002,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              156,
+              31
+            ],
+            "positive_pairs": 31322,
+            "floor": true
+          }
+        }
+      }
+    },
+    {
+      "listeners": 196,
+      "events": [
+        5287947,
+        660970,
+        661019,
+        59
+      ],
+      "train_listeners": 196,
+      "train_items": 1158339,
+      "train_pairs": 1364867,
+      "sparsity_pct": 99.39882822361527,
+      "csr_bytes": 10919724,
+      "items_shared_2plus": 112740,
+      "items_shared_3plus": 39422,
+      "shared_pair_pct": 23.39187627805493,
+      "train_users_with_without_shared": [
+        181,
+        15
+      ],
+      "alias_unique": 22009,
+      "alias_conflict": 169,
+      "threshold": 10,
+      "qualifying": 196,
+      "short": 24,
+      "ties": 0,
+      "excluded": 24,
+      "history": {
+        "events": {
+          "p25": 1052.25,
+          "p50": 15016,
+          "p75": 46532.25
+        },
+        "items": {
+          "p25": 578.25,
+          "p50": 4312.5,
+          "p75": 12557.5
+        },
+        "timestamps": {
+          "p25": 1052.25,
+          "p50": 14490.5,
+          "p75": 45599.25
+        },
+        "days": {
+          "p25": 79.75,
+          "p50": 664,
+          "p75": 1300.5
+        }
+      },
+      "deviation_pp": [
+        -3e-05,
+        -0.00036,
+        0.00038
+      ],
+      "validation": {
+        "listeners": 196,
+        "warm_cold_users": [
+          196,
+          0
+        ],
+        "queries_exposed_clean": [
+          "suppressed",
+          "suppressed"
+        ],
+        "late_train_event_query_pairs": 104582466,
+        "nominal_event_query_pairs": 1036437612,
+        "safe_train_events": {
+          "p25": 4575943.75,
+          "p50": 5031037,
+          "p75": 5277954
+        },
+        "exact_snapshots": 196,
+        "selection_fence_in_out": [
+          158,
+          38
+        ],
+        "pooled": {
+          "items": 245487,
+          "warm_only": 134826,
+          "cold_only": 110661,
+          "both": 0,
+          "pairs": 265844,
+          "warm_pairs": 153990,
+          "cold_pairs": 111854,
+          "allowed": {
+            "eligible_unsupported": [
+              175,
+              21
+            ],
+            "positive_pairs": 153990,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              169,
+              27
+            ],
+            "positive_pairs": 122164,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              160,
+              36
+            ],
+            "positive_pairs": 31826,
+            "floor": true
+          }
+        },
+        "fenced_support": {
+          "allowed": [
+            152,
+            147122
+          ],
+          "novel": [
+            145,
+            25064
+          ]
+        },
+        "safe": {
+          "items": 245927,
+          "warm_only": 130197,
+          "cold_only": 114390,
+          "both": 1340,
+          "pairs": 265853,
+          "warm_pairs": 148354,
+          "cold_pairs": 117499,
+          "allowed": {
+            "eligible_unsupported": [
+              175,
+              21
+            ],
+            "positive_pairs": 148354,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              169,
+              27
+            ],
+            "positive_pairs": 123052,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              160,
+              36
+            ],
+            "positive_pairs": 25302,
+            "floor": true
+          }
+        }
+      },
+      "suffix": {
+        "listeners": 196,
+        "warm_cold_users": [
+          196,
+          0
+        ],
+        "queries_exposed_clean": [
+          "suppressed",
+          "suppressed"
+        ],
+        "late_train_event_query_pairs": 55394656,
+        "nominal_event_query_pairs": 1036437612,
+        "safe_train_events": {
+          "p25": 5025574.5,
+          "p50": 5216591,
+          "p75": 5282309.25
+        },
+        "exact_snapshots": 196,
+        "validation_at_or_after_first_suffix": 660830,
+        "suffix_queries_with_without_late_validation": [
+          "suppressed",
+          "suppressed"
+        ],
+        "global_selection_order": false,
+        "selection_fence_in_out": [
+          38,
+          158
+        ],
+        "pooled": {
+          "items": 248608,
+          "warm_only": 122668,
+          "cold_only": 125940,
+          "both": 0,
+          "pairs": 270185,
+          "warm_pairs": 142006,
+          "cold_pairs": 128179,
+          "allowed": {
+            "eligible_unsupported": [
+              177,
+              19
+            ],
+            "positive_pairs": 142006,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              168,
+              28
+            ],
+            "positive_pairs": 106562,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              159,
+              37
+            ],
+            "positive_pairs": 35444,
+            "floor": true
+          }
+        },
+        "fenced_support": {
+          "allowed": [
+            24,
+            1220
+          ],
+          "novel": [
+            14,
+            224
+          ]
+        },
+        "safe": {
+          "items": 248987,
+          "warm_only": 119953,
+          "cold_only": 128242,
+          "both": 792,
+          "pairs": 270185,
+          "warm_pairs": 138326,
+          "cold_pairs": 131859,
+          "allowed": {
+            "eligible_unsupported": [
+              177,
+              19
+            ],
+            "positive_pairs": 138326,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              168,
+              28
+            ],
+            "positive_pairs": 107003,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              157,
+              39
+            ],
+            "positive_pairs": 31323,
+            "floor": true
+          }
+        }
+      }
+    },
+    {
+      "listeners": 180,
+      "events": [
+        5287675,
+        660939,
+        660983,
+        398
+      ],
+      "train_listeners": 180,
+      "train_items": 1158111,
+      "train_pairs": 1364608,
+      "sparsity_pct": 99.3453861024068,
+      "csr_bytes": 10917588,
+      "items_shared_2plus": 112721,
+      "items_shared_3plus": 39416,
+      "shared_pair_pct": 23.39265195572648,
+      "train_users_with_without_shared": [
+        173,
+        7
+      ],
+      "alias_unique": 21926,
+      "alias_conflict": 169,
+      "threshold": 50,
+      "qualifying": 180,
+      "short": 40,
+      "ties": 0,
+      "excluded": 40,
+      "history": {
+        "events": {
+          "p25": 3195.75,
+          "p50": 18367,
+          "p75": 49222.25
+        },
+        "items": {
+          "p25": 1295.5,
+          "p50": 5164,
+          "p75": 12734.5
+        },
+        "timestamps": {
+          "p25": 3179.25,
+          "p50": 17786.5,
+          "p75": 49161.5
+        },
+        "days": {
+          "p25": 142.25,
+          "p50": 736.5,
+          "p75": 1327.25
+        }
+      },
+      "deviation_pp": [
+        -4e-05,
+        -0.00031,
+        0.00035
+      ],
+      "validation": {
+        "listeners": 180,
+        "warm_cold_users": [
+          180,
+          0
+        ],
+        "queries_exposed_clean": [
+          "suppressed",
+          "suppressed"
+        ],
+        "late_train_event_query_pairs": 104159259,
+        "nominal_event_query_pairs": 951781500,
+        "safe_train_events": {
+          "p25": 4489437.25,
+          "p50": 4986139,
+          "p75": 5253128
+        },
+        "exact_snapshots": 180,
+        "selection_fence_in_out": [
+          154,
+          26
+        ],
+        "pooled": {
+          "items": 245456,
+          "warm_only": 134821,
+          "cold_only": 110635,
+          "both": 0,
+          "pairs": 265813,
+          "warm_pairs": 153985,
+          "cold_pairs": 111828,
+          "allowed": {
+            "eligible_unsupported": [
+              174,
+              6
+            ],
+            "positive_pairs": 153985,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              168,
+              12
+            ],
+            "positive_pairs": 122161,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              160,
+              20
+            ],
+            "positive_pairs": 31824,
+            "floor": true
+          }
+        },
+        "fenced_support": {
+          "allowed": [
+            152,
+            147122
+          ],
+          "novel": [
+            145,
+            25064
+          ]
+        },
+        "safe": {
+          "items": 245896,
+          "warm_only": 130194,
+          "cold_only": 114362,
+          "both": 1340,
+          "pairs": 265822,
+          "warm_pairs": 148351,
+          "cold_pairs": 117471,
+          "allowed": {
+            "eligible_unsupported": [
+              174,
+              6
+            ],
+            "positive_pairs": 148351,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              168,
+              12
+            ],
+            "positive_pairs": 123049,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              160,
+              20
+            ],
+            "positive_pairs": 25302,
+            "floor": true
+          }
+        }
+      },
+      "suffix": {
+        "listeners": 180,
+        "warm_cold_users": [
+          180,
+          0
+        ],
+        "queries_exposed_clean": [
+          "suppressed",
+          "suppressed"
+        ],
+        "late_train_event_query_pairs": 54977638,
+        "nominal_event_query_pairs": 951781500,
+        "safe_train_events": {
+          "p25": 5008957,
+          "p50": 5205384.5,
+          "p75": 5268835.75
+        },
+        "exact_snapshots": 180,
+        "validation_at_or_after_first_suffix": 660799,
+        "suffix_queries_with_without_late_validation": [
+          "suppressed",
+          "suppressed"
+        ],
+        "global_selection_order": false,
+        "selection_fence_in_out": [
+          26,
+          154
+        ],
+        "pooled": {
+          "items": 248574,
+          "warm_only": 122662,
+          "cold_only": 125912,
+          "both": 0,
+          "pairs": 270149,
+          "warm_pairs": 141999,
+          "cold_pairs": 128150,
+          "allowed": {
+            "eligible_unsupported": [
+              172,
+              8
+            ],
+            "positive_pairs": 141999,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              165,
+              15
+            ],
+            "positive_pairs": 106558,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              157,
+              23
+            ],
+            "positive_pairs": 35441,
+            "floor": true
+          }
+        },
+        "fenced_support": {
+          "allowed": [
+            20,
+            1215
+          ],
+          "novel": [
+            13,
+            223
+          ]
+        },
+        "safe": {
+          "items": 248953,
+          "warm_only": 119948,
+          "cold_only": 128213,
+          "both": 792,
+          "pairs": 270149,
+          "warm_pairs": 138320,
+          "cold_pairs": 131829,
+          "allowed": {
+            "eligible_unsupported": [
+              172,
+              8
+            ],
+            "positive_pairs": 138320,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              165,
+              15
+            ],
+            "positive_pairs": 106999,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              155,
+              25
+            ],
+            "positive_pairs": 31321,
+            "floor": true
+          }
+        }
+      }
+    }
+  ],
+  "rolling": {
+    "2026-10-20": {
+      "listeners": 179,
+      "events": [
+        6378617,
+        56596,
+        55966,
+        118816
+      ],
+      "train_listeners": 168,
+      "train_items": 1341551,
+      "train_pairs": 1595351,
+      "sparsity_pct": 99.29215237402366,
+      "csr_bytes": 12763484,
+      "items_shared_2plus": 135950,
+      "items_shared_3plus": 48478,
+      "shared_pair_pct": 24.430360466129397,
+      "train_users_with_without_shared": [
+        161,
+        7
+      ],
+      "alias_unique": 24334,
+      "alias_conflict": 219,
+      "validation": {
+        "listeners": 128,
+        "warm_cold_users": [
+          123,
+          5
+        ],
+        "queries_exposed_clean": [
+          0,
+          128
+        ],
+        "late_train_event_query_pairs": 0,
+        "nominal_event_query_pairs": 816462976,
+        "safe_train_events": {
+          "p25": 6378617,
+          "p50": 6378617,
+          "p75": 6378617
+        },
+        "exact_snapshots": 1,
+        "pooled": {
+          "items": 32445,
+          "warm_only": 23644,
+          "cold_only": 8801,
+          "both": 0,
+          "pairs": 33210,
+          "warm_pairs": 24354,
+          "cold_pairs": 8856,
+          "allowed": {
+            "eligible_unsupported": [
+              122,
+              6
+            ],
+            "positive_pairs": 24345,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              120,
+              8
+            ],
+            "positive_pairs": 21107,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              110,
+              18
+            ],
+            "positive_pairs": 3238,
+            "floor": true
+          }
+        },
+        "safe": {
+          "items": 32445,
+          "warm_only": 23644,
+          "cold_only": 8801,
+          "both": 0,
+          "pairs": 33210,
+          "warm_pairs": 24354,
+          "cold_pairs": 8856,
+          "allowed": {
+            "eligible_unsupported": [
+              122,
+              6
+            ],
+            "positive_pairs": 24345,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              120,
+              8
+            ],
+            "positive_pairs": 21107,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              110,
+              18
+            ],
+            "positive_pairs": 3238,
+            "floor": true
+          }
+        }
+      },
+      "suffix": {
+        "listeners": 135,
+        "warm_cold_users": [
+          127,
+          8
+        ],
+        "queries_exposed_clean": [
+          0,
+          135
+        ],
+        "late_train_event_query_pairs": 0,
+        "nominal_event_query_pairs": 861113295,
+        "safe_train_events": {
+          "p25": 6378617,
+          "p50": 6378617,
+          "p75": 6378617
+        },
+        "exact_snapshots": 1,
+        "validation_at_or_after_first_suffix": 0,
+        "suffix_queries_with_without_late_validation": [
+          0,
+          135
+        ],
+        "global_selection_order": true,
+        "pooled": {
+          "items": 33837,
+          "warm_only": 24267,
+          "cold_only": 9570,
+          "both": 0,
+          "pairs": 34682,
+          "warm_pairs": 24952,
+          "cold_pairs": 9730,
+          "allowed": {
+            "eligible_unsupported": [
+              122,
+              13
+            ],
+            "positive_pairs": 24932,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              120,
+              15
+            ],
+            "positive_pairs": 21600,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              102,
+              33
+            ],
+            "positive_pairs": 3332,
+            "floor": true
+          }
+        },
+        "safe": {
+          "items": 33837,
+          "warm_only": 24267,
+          "cold_only": 9570,
+          "both": 0,
+          "pairs": 34682,
+          "warm_pairs": 24952,
+          "cold_pairs": 9730,
+          "allowed": {
+            "eligible_unsupported": [
+              122,
+              13
+            ],
+            "positive_pairs": 24932,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              120,
+              15
+            ],
+            "positive_pairs": 21600,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              102,
+              33
+            ],
+            "positive_pairs": 3332,
+            "floor": true
+          }
+        }
+      }
+    },
+    "2026-11-03": {
+      "listeners": 188,
+      "events": [
+        6435213,
+        55966,
+        58791,
+        60025
+      ],
+      "train_listeners": 173,
+      "train_items": 1350369,
+      "train_pairs": 1606637,
+      "sparsity_pct": 99.31226804857454,
+      "csr_bytes": 12853792,
+      "items_shared_2plus": 137086,
+      "items_shared_3plus": 48940,
+      "shared_pair_pct": 24.483066181097534,
+      "train_users_with_without_shared": [
+        165,
+        8
+      ],
+      "alias_unique": 24424,
+      "alias_conflict": 223,
+      "validation": {
+        "listeners": 135,
+        "warm_cold_users": [
+          129,
+          6
+        ],
+        "queries_exposed_clean": [
+          0,
+          135
+        ],
+        "late_train_event_query_pairs": 0,
+        "nominal_event_query_pairs": 868753755,
+        "safe_train_events": {
+          "p25": 6435213,
+          "p50": 6435213,
+          "p75": 6435213
+        },
+        "exact_snapshots": 1,
+        "pooled": {
+          "items": 33835,
+          "warm_only": 25348,
+          "cold_only": 8487,
+          "both": 0,
+          "pairs": 34682,
+          "warm_pairs": 26105,
+          "cold_pairs": 8577,
+          "allowed": {
+            "eligible_unsupported": [
+              123,
+              12
+            ],
+            "positive_pairs": 26082,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              122,
+              13
+            ],
+            "positive_pairs": 22862,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              102,
+              33
+            ],
+            "positive_pairs": 3220,
+            "floor": true
+          }
+        },
+        "safe": {
+          "items": 33835,
+          "warm_only": 25348,
+          "cold_only": 8487,
+          "both": 0,
+          "pairs": 34682,
+          "warm_pairs": 26105,
+          "cold_pairs": 8577,
+          "allowed": {
+            "eligible_unsupported": [
+              123,
+              12
+            ],
+            "positive_pairs": 26082,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              122,
+              13
+            ],
+            "positive_pairs": 22862,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              102,
+              33
+            ],
+            "positive_pairs": 3220,
+            "floor": true
+          }
+        }
+      },
+      "suffix": {
+        "listeners": 142,
+        "warm_cold_users": [
+          130,
+          12
+        ],
+        "queries_exposed_clean": [
+          0,
+          142
+        ],
+        "late_train_event_query_pairs": 0,
+        "nominal_event_query_pairs": 913800246,
+        "safe_train_events": {
+          "p25": 6435213,
+          "p50": 6435213,
+          "p75": 6435213
+        },
+        "exact_snapshots": 1,
+        "validation_at_or_after_first_suffix": 0,
+        "suffix_queries_with_without_late_validation": [
+          0,
+          142
+        ],
+        "global_selection_order": true,
+        "pooled": {
+          "items": 35001,
+          "warm_only": 23698,
+          "cold_only": 11303,
+          "both": 0,
+          "pairs": 35901,
+          "warm_pairs": 24449,
+          "cold_pairs": 11452,
+          "allowed": {
+            "eligible_unsupported": [
+              124,
+              18
+            ],
+            "positive_pairs": 24251,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              121,
+              21
+            ],
+            "positive_pairs": 20827,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              108,
+              34
+            ],
+            "positive_pairs": 3424,
+            "floor": true
+          }
+        },
+        "safe": {
+          "items": 35001,
+          "warm_only": 23698,
+          "cold_only": 11303,
+          "both": 0,
+          "pairs": 35901,
+          "warm_pairs": 24449,
+          "cold_pairs": 11452,
+          "allowed": {
+            "eligible_unsupported": [
+              124,
+              18
+            ],
+            "positive_pairs": 24251,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              121,
+              21
+            ],
+            "positive_pairs": 20827,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              108,
+              34
+            ],
+            "positive_pairs": 3424,
+            "floor": true
+          }
+        }
+      }
+    },
+    "2026-11-17": {
+      "listeners": 220,
+      "events": [
+        6491179,
+        58791,
+        60025,
+        0
+      ],
+      "train_listeners": 179,
+      "train_items": 1358871,
+      "train_pairs": 1617706,
+      "sparsity_pct": 99.33492850409267,
+      "csr_bytes": 12942368,
+      "items_shared_2plus": 138216,
+      "items_shared_3plus": 49368,
+      "shared_pair_pct": 24.54407661219035,
+      "train_users_with_without_shared": [
+        169,
+        10
+      ],
+      "alias_unique": 24750,
+      "alias_conflict": 228,
+      "validation": {
+        "listeners": 142,
+        "warm_cold_users": [
+          133,
+          9
+        ],
+        "queries_exposed_clean": [
+          0,
+          142
+        ],
+        "late_train_event_query_pairs": 0,
+        "nominal_event_query_pairs": 921747418,
+        "safe_train_events": {
+          "p25": 6491179,
+          "p50": 6491179,
+          "p75": 6491179
+        },
+        "exact_snapshots": 1,
+        "pooled": {
+          "items": 35000,
+          "warm_only": 24769,
+          "cold_only": 10231,
+          "both": 0,
+          "pairs": 35901,
+          "warm_pairs": 25617,
+          "cold_pairs": 10284,
+          "allowed": {
+            "eligible_unsupported": [
+              128,
+              14
+            ],
+            "positive_pairs": 25575,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              124,
+              18
+            ],
+            "positive_pairs": 22097,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              111,
+              31
+            ],
+            "positive_pairs": 3478,
+            "floor": true
+          }
+        },
+        "safe": {
+          "items": 35000,
+          "warm_only": 24769,
+          "cold_only": 10231,
+          "both": 0,
+          "pairs": 35901,
+          "warm_pairs": 25617,
+          "cold_pairs": 10284,
+          "allowed": {
+            "eligible_unsupported": [
+              128,
+              14
+            ],
+            "positive_pairs": 25575,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              124,
+              18
+            ],
+            "positive_pairs": 22097,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              111,
+              31
+            ],
+            "positive_pairs": 3478,
+            "floor": true
+          }
+        }
+      },
+      "suffix": {
+        "listeners": 170,
+        "warm_cold_users": [
+          132,
+          38
+        ],
+        "queries_exposed_clean": [
+          0,
+          170
+        ],
+        "late_train_event_query_pairs": 0,
+        "nominal_event_query_pairs": 1103500430,
+        "safe_train_events": {
+          "p25": 6491179,
+          "p50": 6491179,
+          "p75": 6491179
+        },
+        "exact_snapshots": 1,
+        "validation_at_or_after_first_suffix": 0,
+        "suffix_queries_with_without_late_validation": [
+          0,
+          170
+        ],
+        "global_selection_order": true,
+        "pooled": {
+          "items": 36021,
+          "warm_only": 23001,
+          "cold_only": 13020,
+          "both": 0,
+          "pairs": 36745,
+          "warm_pairs": 23661,
+          "cold_pairs": 13084,
+          "allowed": {
+            "eligible_unsupported": [
+              128,
+              42
+            ],
+            "positive_pairs": 23350,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              121,
+              49
+            ],
+            "positive_pairs": 19654,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              106,
+              64
+            ],
+            "positive_pairs": 3696,
+            "floor": true
+          }
+        },
+        "safe": {
+          "items": 36021,
+          "warm_only": 23001,
+          "cold_only": 13020,
+          "both": 0,
+          "pairs": 36745,
+          "warm_pairs": 23661,
+          "cold_pairs": 13084,
+          "allowed": {
+            "eligible_unsupported": [
+              128,
+              42
+            ],
+            "positive_pairs": 23350,
+            "floor": true
+          },
+          "repeat": {
+            "eligible_unsupported": [
+              121,
+              49
+            ],
+            "positive_pairs": 19654,
+            "floor": true
+          },
+          "novel": {
+            "eligible_unsupported": [
+              106,
+              64
+            ],
+            "positive_pairs": 3696,
+            "floor": true
+          }
+        }
+      }
+    }
+  },
+  "wall_seconds": 41.48,
+  "cpu_seconds": 37.144,
+  "peak_kib": 525376,
+  "python": "3.12.9",
+  "numpy": "2.5.5",
+  "arrow": "26.0.1"
+}

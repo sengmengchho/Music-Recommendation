@@ -1,0 +1,51 @@
+{
+  "id": "P06A4-H03",
+  "public_pins": {
+    "requirements.lock": "430a67c426a606fc2c08d5956513de7cc841d851dd4bd0010f662a13ea9a2d8c",
+    "reports/phase06_evaluation_lock.json": "f672b8822c0ea5446787cf91a798c879b33083925e9efe8e53e15d548c7e9472",
+    "reports/phase06_hybrid_validation.json": "cc44d876caef085dc9b76d013ffa3b07825656ce2a73594a7ae024569baa7570",
+    "reports/phase05_model_comparison.json": "705d3ed04e885f0ea0f7d56dba554f04790b5fbb5004168f7f5fb4d014413dd6",
+    "configs/hybrid.yaml": "28b53055f6345ff98c31a961d66971b50e7c041337b5cf5e78dabd316e29ec87",
+    "scripts/hybrid_h01.py": "0ebb790436a1b4740ff0cc6ef45b5268d5821b7b7cb44e8493a59f96acf506c5",
+    "src/evaluation/hybrid_h01.py": "9dc67cca6b2061497330e65422e2b0eba9bb922566aacec41cb01c5745302e1f",
+    "scripts/hybrid_h02.py": "18514d33fd0a6d1a6745a7642b00a70d5b64581e6471ef505aefd5708864f7ae",
+    "src/evaluation/hybrid_h02.py": "754339ce27f09c80e8cf0272793e93f488f51c686e42302367424a8a14b25edc",
+    "reports/phase06a/evaluation_plan.md": "fc2db7aeec6114fda0e45ef4cb300de7985a7e7148b4545021369b66e24e5747",
+    "reports/phase06a/hybrid_quality_improvement_plan.md": "e536aeb7edc4758039b5e8cb5de5eb3ead47c0bfb110804feb7d22cde481891c",
+    "reports/phase06a/hybrid_h02_results.json": "1dba23811ea9cdf433d8d86df42173c94cc473dc342364442714362946b46e75",
+    "reports/phase06a/hybrid_h02_serving_benchmark_results.json": "157471e36b5e963d28ad355f702c26181271667cc6a6508dcd8c37a8e38c2959"
+  },
+  "deployment_sha256": "3aaaa923aa38c94ff1004ce6706695daf68fbcd4a130c3be1231a6cea7b6ca57",
+  "validation_input_sha256": {
+    "validation_queries.parquet": "8637cd3acb94dd37ddc28b0fb70b51bc21ee9191a1dc7b2291a6d0035964b2b8",
+    "validation_relevance.parquet": "f6108be63bf053f602f9c47e930f19f713dec08c4861ae160799fee20191df09"
+  },
+  "frozen_ranking_sha256": "18e921b2bc04fa634dbc258bf9bdc9fe4afeb86165a2884139fda3162dbb3e7e",
+  "protocols": [
+    "repeat_allowed",
+    "novel"
+  ],
+  "cutoffs": [
+    5,
+    10,
+    20
+  ],
+  "head_limit": 256,
+  "rrf_constant": 60,
+  "h02_raw_p": 0.008439915600843992,
+  "support_floor": [
+    100,
+    100
+  ],
+  "seed": 42,
+  "bootstrap_replicates": 10000,
+  "permutation_replicates": 100000,
+  "artifact_directory": "~/.local/share/music_recommendation/phase06a/p06a4-h03-v1",
+  "ceilings": {
+    "seconds": 900,
+    "rss_bytes": 2147483648,
+    "scratch_bytes": 1073741824,
+    "free_bytes_per_volume": 8589934592,
+    "blas_threads": 1
+  }
+}
