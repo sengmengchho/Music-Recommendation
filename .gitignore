@@ -83,4 +83,7 @@ opencode.json
 Plan.md
 Tracking.md
 UPDATE.md
+.codex/
+.opencode/
+.opencode/agents/
 
